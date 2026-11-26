@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oran Dental Diş Kliniği — Lefkoşa</title>
+<meta name="description" content="Oran Dental Diş Kliniği · Lefkoşa">
+<style>
+  :root { --accent: #0e7c86; --ink:#1d2430; --muted:#5b6575; --bg:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid #e6e8ec; z-index:5; }
+  .wrap { max-width: 1040px; margin:0 auto; padding: 0 20px; }
+  nav { display:flex; align-items:center; justify-content:space-between; height:64px; gap:12px; }
+  .brand { font-weight:700; font-size:1.1rem; }
+  .langs { display:flex; gap:4px; margin-left:auto; }
+  .langs button { border:1px solid #d7dbe2; background:#fff; border-radius:6px; padding:4px 8px; cursor:pointer; font:inherit; font-size:.8rem; }
+  .langs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:11px 20px; border-radius:8px; text-decoration:none; font-weight:600; border:0; cursor:pointer; font-size:1rem; }
+  .btn.ghost { background:transparent; color:var(--accent); border:1.5px solid var(--accent); }
+  .hero { background:var(--bg); padding: 72px 0 56px; }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin:0 0 12px; line-height:1.15; }
+  .hero p { color:var(--muted); font-size:1.1rem; max-width:580px; margin:0 0 24px; }
+  .rating { margin-top:20px; color:var(--muted); font-size:.95rem; }
+  .rating b { color:var(--ink); }
+  section { padding: 56px 0; }
+  h2 { font-size:1.5rem; margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:16px; }
+  .card { border:1px solid #e6e8ec; border-radius:12px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .hours td { padding:6px 16px 6px 0; }
+  form { display:grid; gap:12px; max-width:480px; }
+  input, select { padding:11px 12px; border:1px solid #cfd4dc; border-radius:8px; font-size:1rem; font-family:inherit; width:100%; }
+  label { font-size:.9rem; color:var(--muted); }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap:32px; }
+  @media (max-width: 720px) { .two { grid-template-columns:1fr; } .btn.nav-cta { display:none; } }
+  footer { background:var(--ink); color:#c9cfd8; padding:28px 0; font-size:.9rem; }
+  footer a { color:#fff; }
+  .wa { position:fixed; right:18px; bottom:18px; background:#1fa855; color:#fff; padding:12px 18px; border-radius:999px; text-decoration:none; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  .demo-flag { background:#fff4d6; color:#6b5200; text-align:center; font-size:.85rem; padding:6px; }
+  #ok { display:none; color:#1a7f3c; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="demo-flag" data-t="demoFlag"></div>
+<header><div class="wrap"><nav>
+  <div class="brand">Oran Dental Diş Kliniği</div>
+  <div class="langs" id="langs"></div>
+  <a class="btn nav-cta" href="#randevu" data-t="book"></a>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 data-t="headline"></h1>
+  <p data-t="tagline"></p>
+  <a class="btn" href="#randevu" data-t="bookOnline"></a>
+  <a class="btn ghost" href="tel:+905428824485"><span data-t="call"></span> +90 542 882 44 85</a>
+  <div class="rating" id="rating"></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 data-t="services"></h2>
+  <div class="grid" id="services"></div>
+</div></section>
+
+<section style="background:var(--bg)"><div class="wrap two">
+  <div>
+    <h2 data-t="hoursTitle"></h2>
+    <table class="hours" id="hours"></table>
+    <p style="margin-top:20px">Mehmet Akif Cd., Hakkı Ziyad İş Hanı, Kat 3, D:8, Lefkoşa<br><a href="https://www.google.com/maps/place/Oran+Dental+Di%C5%9F+Klini%C4%9Fi+LEFKO%C5%9EA" target="_blank" rel="noopener" data-t="directions"></a></p>
+  </div>
+  <div id="randevu">
+    <h2 data-t="formTitle"></h2>
+    <form onsubmit="event.preventDefault(); document.getElementById('ok').style.display='block'; this.reset();">
+      <label><span data-t="fName"></span> <input required name="ad" autocomplete="name"></label>
+      <label><span data-t="fPhone"></span> <input required name="tel" type="tel" autocomplete="tel"></label>
+      <label><span data-t="fService"></span> <select name="hizmet" id="svcSelect"></select></label>
+      <label><span data-t="fDay"></span> <input name="gun" type="date"></label>
+      <label style="font-size:.8rem"><input type="checkbox" required style="width:auto"> <span data-t="consent"></span></label>
+      <button class="btn" type="submit" data-t="send"></button>
+      <div id="ok" data-t="ok"></div>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Oran Dental Diş Kliniği · Mehmet Akif Cd., Hakkı Ziyad İş Hanı, Kat 3, D:8, Lefkoşa · +90 542 882 44 85<br>
+  <span data-t="privacy"></span>
+</div></footer>
+<a class="wa" href="https://wa.me/905428824485" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+const T = {"tr":{"demoFlag":"Bu sayfa Oran Dental Diş Kliniği için hazırlanmış bir örnek tasarımdır; işletme tarafından yayımlanmamıştır.","book":"Randevu al","bookOnline":"Online randevu","call":"Ara:","reviews":"değerlendirme","services":"Tedaviler","hoursTitle":"Çalışma saatleri","directions":"Yol tarifi al →","formTitle":"Randevu talebi","fName":"Ad soyad","fPhone":"Telefon (WhatsApp)","fService":"Tedavi","fDay":"Tercih edilen gün","consent":"Bilgilerimin randevu için kullanılmasını kabul ediyorum.","send":"Talep gönder","ok":"Talebiniz alındı (demo — gerçekte gönderilmez).","privacy":"Formdaki ad ve telefon yalnızca randevu oluşturmak için kullanılır.","headline":"Lefkoşa bölgesinde planlı, ağrısız diş tedavisi","tagline":"Muayeneden tedaviye her adımı ve fiyatı önceden bilirsiniz. WhatsApp ile randevu, Türkçe · English · Русский."},"en":{"demoFlag":"This is a sample design prepared for Oran Dental Diş Kliniği; it has not been published by the business.","book":"Book now","bookOnline":"Book online","call":"Call:","reviews":"reviews","services":"Treatments","hoursTitle":"Opening hours","directions":"Get directions →","formTitle":"Appointment request","fName":"Full name","fPhone":"Phone (WhatsApp)","fService":"Treatment","fDay":"Preferred day","consent":"I agree that my details are used to arrange my appointment.","send":"Send request","ok":"Request received (demo — nothing is actually sent).","privacy":"Your name and phone number are only used to arrange your appointment.","headline":"Planned, comfortable dental care in Lefkoşa","tagline":"Know every step and the price before treatment starts. Book on WhatsApp — English, Türkçe, Русский spoken."},"ru":{"demoFlag":"Это пример дизайна, подготовленный для Oran Dental Diş Kliniği; страница не опубликована клиникой.","book":"Записаться","bookOnline":"Онлайн-запись","call":"Звонок:","reviews":"отзывов","services":"Лечение","hoursTitle":"Часы работы","directions":"Как добраться →","formTitle":"Заявка на приём","fName":"Имя и фамилия","fPhone":"Телефон (WhatsApp)","fService":"Услуга","fDay":"Желаемый день","consent":"Я согласен(на) на использование моих данных для записи.","send":"Отправить","ok":"Заявка получена (демо — ничего не отправляется).","privacy":"Имя и телефон используются только для записи на приём.","headline":"Комфортное лечение зубов в Lefkoşa","tagline":"Все этапы и стоимость известны заранее. Запись через WhatsApp — говорим по-русски, по-английски и по-турецки."}};
+const D = {"defaultLang":"tr","rating":"4,9","reviewCount":153,"services":[{"name":{"tr":"Muayene ve röntgen","en":"Check-up & X-ray","ru":"Осмотр и рентген"},"desc":{"tr":"İlk değerlendirme ve tedavi planı.","en":"First assessment and a written treatment plan.","ru":"Первичный осмотр и план лечения."}},{"name":{"tr":"İmplant","en":"Dental implants","ru":"Имплантация"},"desc":{"tr":"Süre ve plan muayenede netleşir.","en":"Timeline confirmed at your consultation.","ru":"Сроки уточняются на консультации."}},{"name":{"tr":"Zirkonyum / kaplama","en":"Zirconia crowns","ru":"Циркониевые коронки"},"desc":{"tr":"Doğal görünümlü estetik kaplamalar.","en":"Natural-looking aesthetic crowns.","ru":"Эстетичные коронки естественного вида."}},{"name":{"tr":"Temizlik ve beyazlatma","en":"Cleaning & whitening","ru":"Чистка и отбеливание"},"desc":{"tr":"Profesyonel temizlik, klinikte beyazlatma.","en":"Professional cleaning and in-clinic whitening.","ru":"Профессиональная чистка и отбеливание."}}],"hours":[[{"tr":"Randevu","en":"Appointments","ru":"Запись"},{"tr":"WhatsApp veya telefon","en":"WhatsApp or phone","ru":"WhatsApp или телефон"}]]};
+function setLang(l) {
+  const t = T[l]; document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t] ?? ''; });
+  document.getElementById('rating').innerHTML = D.rating ? `Google · <b>${D.rating} ★</b> · ${D.reviewCount} ${t.reviews}` : '';
+  const pick = (v) => (typeof v === 'object' && v ? (v[l] ?? v[D.defaultLang] ?? '') : (v ?? ''));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('services').innerHTML = D.services.map((s) => `<div class="card"><h3>${esc(pick(s.name))}</h3><p>${esc(pick(s.desc))}</p></div>`).join('');
+  document.getElementById('svcSelect').innerHTML = D.services.map((s) => `<option>${esc(pick(s.name))}</option>`).join('');
+  document.getElementById('hours').innerHTML = D.hours.map(([d, h]) => `<tr><td>${esc(pick(d))}</td><td>${esc(pick(h))}</td></tr>`).join('');
+  document.querySelectorAll('#langs button').forEach((b) => b.classList.toggle('on', b.dataset.l === l));
+}
+document.getElementById('langs').innerHTML = Object.keys(T).length > 1 ? Object.keys(T).map((l) => `<button data-l="${l}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('') : '';
+const want = (navigator.language || '').slice(0, 2);
+setLang(T[want] ? want : D.defaultLang);
+</script>
+</body>
+</html>

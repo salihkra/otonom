@@ -1,0 +1,185 @@
+{
+  "_kaynak": "Google Haritalar profil sayfaları, 2026-11-26 tek tek açılarak doğrulandı (oturumsuz sınırlı görünüm; görünen ilk ~3 yorumda işletme yanıtı kontrol edildi).",
+  "_amac": "Rent a car hattının ilk testi: 5 firma. Dönüş oranı %20'yi geçerse genişletilir.",
+  "adaylar": [
+    {
+      "name": "Arşi Rent a Car",
+      "city": "Gazimağusa",
+      "district": "Gazimağusa",
+      "rating": "4,9",
+      "reviewCount": 134,
+      "phone": "+90 533 885 10 02",
+      "address": "Birol Hostel, Barış Sk. No:3, Gazimağusa",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ar%C5%9Fi%20Rent%20a%20Car%20Gazima%C4%9Fusa",
+      "langs": [
+        "tr",
+        "en",
+        "ru"
+      ],
+      "acik7_24": true,
+      "paket": "rezervasyon",
+      "bulgular": [
+        "Profilde web sitesi yok (Google 'Web sitesi ekleyin' gösteriyor)",
+        "24 saat açık, 13 fotoğraf",
+        "Görünen yorumlarda işletme yanıtı yok",
+        "Yorumlarda: 7 kişilik araç, Güney'e geçiş izni, ilgili/hızlı iletişim (sahip adıyla anılıyor)"
+      ],
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok; sizi bulan müşteri yalnızca telefon numarasını görüyor",
+        "Araç sınıflarınızı görüp rezervasyon isteği bırakabileceği bir sayfa yok",
+        "Görünen son yorumlara yanıt verilmemiş; 130'dan fazla olumlu yorumu değerlendirmek için kolay bir fırsat"
+      ]
+    },
+    {
+      "name": "ASK Rent a Car",
+      "city": "Girne",
+      "district": "Girne",
+      "rating": "4,9",
+      "reviewCount": 75,
+      "phone": "+90 533 844 88 02",
+      "address": "Mücahitler Cd., Girne",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ASK%20Rent%20a%20car%20Girne",
+      "langs": [
+        "tr",
+        "en",
+        "ru"
+      ],
+      "paket": "rezervasyon",
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "Araç + motosiklet kiralama, ayrıca 'ASK Homes' konaklama (yorumdaki tanıtım metninden)",
+        "Profil adı anahtar kelimeyle doldurulmuş ('arac kiralama Girne / motor kiralama Girne'): Google işletme adı kurallarına aykırı, askıya alınma riski — İLK MESAJDA DEĞİL, görüşmede nazikçe söylenecek",
+        "Görünen yorumlarda işletme yanıtı yok"
+      ],
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "Hem araç hem motosiklet kiralıyorsunuz ama müşterinin ikisini birden görüp rezervasyon isteyebileceği bir sayfa yok",
+        "Görünen son yorumlara yanıt verilmemiş"
+      ],
+      "fleetAdd": [
+        {
+          "id": "pcx",
+          "name": "Honda PCX 125",
+          "cls": "moto",
+          "gear": "auto",
+          "fuel": "petrol",
+          "seats": 2,
+          "bags": 0,
+          "price": 18,
+          "deposit": 100,
+          "color": "#d64545"
+        },
+        {
+          "id": "scooter",
+          "name": "Yamaha NMAX 125",
+          "cls": "moto",
+          "gear": "auto",
+          "fuel": "petrol",
+          "seats": 2,
+          "bags": 0,
+          "price": 20,
+          "deposit": 100,
+          "color": "#1f2937"
+        }
+      ]
+    },
+    {
+      "name": "Real Rent a Car",
+      "city": "Girne",
+      "district": "Karaoğlanoğlu",
+      "rating": "4,9",
+      "reviewCount": 51,
+      "phone": "+90 533 862 84 25",
+      "address": "Karaoğlanoğlu Cd., Dikilitaş Mevkii D:1, Girne",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=REAL%20RENT%20A%20CAR%20VE%20S%C4%B0GORTA%20Girne",
+      "langs": [
+        "en",
+        "tr",
+        "ru"
+      ],
+      "paket": "rezervasyon",
+      "bulgular": [
+        "Profildeki web bağlantısı yalnızca Facebook sayfası",
+        "Google'daki adı 'Real Rent a Car ve Sigorta' — sigorta da yapıyorlar",
+        "Görünen yorumlarda işletme yanıtı yok",
+        "Bölgede İngilizce konuşan yerleşik yabancı çok — EN öncelikli demo"
+      ],
+      "mesajBulgular": [
+        "Google profilinizdeki web bağlantısı Facebook sayfanıza gidiyor; müşteri araçlarınızı ve nasıl rezervasyon yapacağını telefondan kolayca göremiyor",
+        "İngilizce/Rusça bilgi veren bir sayfa yok",
+        "Görünen son yorumlara yanıt verilmemiş"
+      ],
+      "fleetAdd": [
+        {
+          "id": "swift",
+          "name": "Suzuki Swift",
+          "cls": "eco",
+          "gear": "auto",
+          "fuel": "petrol",
+          "seats": 5,
+          "bags": 1,
+          "price": 29,
+          "deposit": 150,
+          "color": "#c0392b"
+        }
+      ]
+    },
+    {
+      "name": "Girne Rent a Car",
+      "city": "Girne",
+      "district": "Girne",
+      "rating": "4,6",
+      "reviewCount": 44,
+      "phone": "+90 539 121 55 55",
+      "address": "Ziya Rızkı Cd. No:01, Girne",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Girne%20Rent%20a%20car%20Ziya%20R%C4%B1zk%C4%B1",
+      "langs": [
+        "tr",
+        "en",
+        "ru"
+      ],
+      "acik7_24": true,
+      "paket": "rezervasyon",
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "24 saat açık",
+        "İşletme adı 'Girne rent a car' aramasıyla birebir aynı — taramada 11 farklı sorguda çıktı",
+        "Görünen yorumlarda işletme yanıtı yok"
+      ],
+      "mesajBulgular": [
+        "Adınız, turistlerin aradığı 'Girne rent a car' ifadesiyle birebir aynı; ama tıklayan müşterinin gideceği bir web sitesi yok",
+        "Araçlarınızı görüp rezervasyon isteği bırakabileceği bir sayfa yok",
+        "Görünen son yorumlara yanıt verilmemiş"
+      ]
+    },
+    {
+      "name": "Mel's Rent a Car",
+      "city": "İskele",
+      "district": "İskele",
+      "rating": "5,0",
+      "reviewCount": 19,
+      "phone": "+90 533 880 78 80",
+      "address": "Prof. Dr. Serdar Saydam Cd., 25. Sk. No:2/A, Yeni İskele",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MEL%E2%80%99S%20RENT%20A%20CAR%20%C4%B0skele",
+      "langs": [
+        "en",
+        "tr",
+        "ru"
+      ],
+      "paket": "rezervasyon",
+      "ingilizceEk": true,
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "Yorumlarda tekrar gelen müşteri ('3 yıldır her gelişimde') ve yabancı dilde yazılmış yorum var",
+        "İskele/Long Beach: Rus ve yabancı konut sahibi yoğun — EN/RU önemli",
+        "Görünen yorumlarda işletme yanıtı yok"
+      ],
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "Yabancı müşterileriniz var ama İngilizce/Rusça bilgi alıp rezervasyon isteyebilecekleri bir sayfa yok",
+        "Görünen son yorumlara yanıt verilmemiş"
+      ]
+    }
+  ],
+  "_not_filo": "Filo ve fiyatlar örnektir. Arşi yorumunda 7 kişilik Toyota Sienta, Real yorumunda Suzuki Swift geçiyor; ASK motosiklet de kiralıyor."
+}

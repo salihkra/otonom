@@ -1,0 +1,44 @@
+{
+  "preset": "rentacar",
+  "langs": [
+    "en",
+    "tr",
+    "ru"
+  ],
+  "name": "Mel's Rent a Car",
+  "city": "İskele",
+  "district": "İskele",
+  "phone": "+90 533 880 78 80",
+  "rating": "5,0",
+  "reviewCount": 19,
+  "address": "Prof. Dr. Serdar Saydam Cd., 25. Sk. No:2/A, Yeni İskele",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MEL%E2%80%99S%20RENT%20A%20CAR%20%C4%B0skele",
+  "hours": [
+    [
+      {
+        "tr": "Rezervasyon",
+        "en": "Reservations",
+        "ru": "Бронирование"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ],
+    [
+      {
+        "tr": "Teslim yeri",
+        "en": "Pick-up point",
+        "ru": "Место получения"
+      },
+      {
+        "tr": "Rezervasyonda birlikte belirlenir",
+        "en": "Agreed when you reserve",
+        "ru": "Согласуется при бронировании"
+      }
+    ]
+  ],
+  "accent": "#1f5fa8",
+  "open247": false
+}

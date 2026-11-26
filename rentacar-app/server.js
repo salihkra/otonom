@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const UPLOAD_DIR = path.join(PUBLIC_DIR, 'uploads');
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const SESSION_HOURS = 12;
 
@@ -157,7 +157,7 @@ async function handleAdminApi(req, res, url, parts) {
 
   // Buradan sonrası oturum ister. JSON gövdesi zorunlu tutularak form tabanlı CSRF engellenir.
   if (!isAuthed(req)) return sendJson(res, 401, { error: 'Oturum gerekli.' });
-  if (req.method !== 'GET' && !/application/json/.test(req.headers['content-type'] || ''))
+  if (req.method !== 'GET' && !/application\/json/.test(req.headers['content-type'] || ''))
     return sendJson(res, 415, { error: 'JSON bekleniyor.' });
 
   if (resource === 'password' && req.method === 'POST') {
@@ -172,7 +172,7 @@ async function handleAdminApi(req, res, url, parts) {
   // --- Fotoğraf yükleme: { data: 'data:image/jpeg;base64,...' }
   if (resource === 'upload' && req.method === 'POST') {
     const { data } = await readBody(req, 12e6);
-    const m = /^data:image/(png|jpe?g|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(data || ''));
+    const m = /^data:image\/(png|jpe?g|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(data || ''));
     if (!m) return sendJson(res, 400, { error: 'Sadece PNG, JPG veya WEBP yükleyebilirsiniz.' });
     const buf = Buffer.from(m[2], 'base64');
     if (buf.length > 8e6) return sendJson(res, 413, { error: 'Fotoğraf en fazla 8 MB olabilir.' });

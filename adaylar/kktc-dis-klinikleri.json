@@ -1,0 +1,217 @@
+{
+  "_kaynak": "Google Haritalar, herkese açık işletme profilleri, 2026-11-25 gözlemi (oturumsuz sınırlı görünüm). Yorum yanıtı yalnızca görünen ilk ~3 yorumda kontrol edildi.",
+  "_tarama": "10 sorgu, Kuzey Kıbrıs'ta 31 diş kliniği; 12'sinin profilinde web sitesi bağlantısı yok. Aşağıdakiler sitesi olmayanlar.",
+  "adaylar": [
+    {
+      "oncelik": 1,
+      "name": "Oran Dental Diş Kliniği",
+      "city": "Lefkoşa",
+      "district": "Lefkoşa",
+      "rating": "4,9",
+      "reviewCount": 153,
+      "phone": "+90 542 882 44 85",
+      "address": "Mehmet Akif Cd., Hakkı Ziyad İş Hanı, Kat 3, D:8, Lefkoşa",
+      "mapsUrl": "https://www.google.com/maps/place/Oran+Dental+Di%C5%9F+Klini%C4%9Fi+LEFKO%C5%9EA",
+      "bulgular": [
+        "Profilde web sitesi yok (Google 'Web sitesi ekleyin' gösteriyor)",
+        "Görünen son yorumlarda işletme yanıtı yok",
+        "153 yorum, 4,9 puan — güçlü itibar, ama dönüştürecek sayfa yok"
+      ],
+      "paket": "standart",
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok; sizi arayan hasta yalnızca telefon numarası görüyor",
+        "Son yorumlara yanıt verilmemiş — 150+ olumlu yorumu değerlendirmek için kolay bir fırsat",
+        "Online randevu alınabilecek bir sayfa yok"
+      ]
+    },
+    {
+      "oncelik": 2,
+      "name": "Lefkoşa Diş Kliniği",
+      "city": "Lefkoşa",
+      "district": "Lefkoşa",
+      "rating": "4,7",
+      "reviewCount": 118,
+      "phone": "+90 548 862 43 33",
+      "address": "Şht. Üsteğmen Ünal Genç Sk., Lefkoşa",
+      "mapsUrl": "https://www.google.com/maps/place/Lefko%C5%9Fa+Di%C5%9F+Klini%C4%9Fi",
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "Yorumlara yanıt veriyorlar (son yanıt ~1 ay önce) — ilgili bir işletme",
+        "35 fotoğraf var; içerik hazır, sadece sayfa eksik"
+      ],
+      "paket": "baslangic",
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "35 fotoğrafınız ve yorumlarınız var ama hastanın tedavileri görüp randevu alabileceği bir sayfa yok"
+      ]
+    },
+    {
+      "oncelik": 3,
+      "name": "Dentessa Dental Clinic",
+      "city": "Girne",
+      "district": "Girne",
+      "rating": "5,0",
+      "reviewCount": 42,
+      "phone": "+90 539 113 00 01",
+      "address": "West One, Semih Sancar Cd. No:6, Girne",
+      "mapsUrl": "https://www.google.com/maps/place/Dentessa+Dental+Clinic",
+      "langs": [
+        "en",
+        "tr",
+        "ru"
+      ],
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "İngilizce isim ve Girne konumu → yabancı hasta potansiyeli, ama İngilizce/Rusça sayfa yok",
+        "Son yorum ~4 ay önce — yeni yorum akışı yavaşlamış"
+      ],
+      "paket": "tam",
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "Girne'deki yabancı hastalar için İngilizce/Rusça bilgi ve randevu imkânı görünmüyor",
+        "Son yorum yaklaşık 4 ay önce — yeni yorum toplamak için bir sistem işe yarayabilir"
+      ]
+    },
+    {
+      "oncelik": 4,
+      "name": "Perident Diş Kliniği",
+      "city": "Girne",
+      "district": "Çatalköy",
+      "rating": "4,8",
+      "reviewCount": 26,
+      "phone": "+90 533 848 47 47",
+      "address": "Çatalköy, Girne",
+      "mapsUrl": "https://www.google.com/maps/place/Perident+di%C5%9F+klini%C4%9Fi",
+      "langs": [
+        "en",
+        "tr",
+        "ru"
+      ],
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "Çatalköy/Esentepe hattı yabancı yerleşik nüfusa yakın — çok dilli sayfa fırsatı",
+        "Yorumlara yanıt veriyorlar"
+      ],
+      "paket": "standart",
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "Çatalköy–Esentepe bölgesindeki yabancı sakinler için İngilizce/Rusça bilgi ve randevu imkânı görünmüyor"
+      ]
+    },
+    {
+      "oncelik": 5,
+      "name": "Girne Oran Diş Kliniği",
+      "city": "Girne",
+      "district": "Girne",
+      "rating": "4,6",
+      "reviewCount": 22,
+      "phone": "+90 533 847 60 88",
+      "address": "Emre Apt., Ziya Rızkı Cd. 6/1, Girne",
+      "mapsUrl": "https://www.google.com/maps/place/Girne+oran+di%C5%9F+klini%C4%9Fi",
+      "langs": [
+        "tr",
+        "en",
+        "ru"
+      ],
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "Görünen yorumlarda işletme yanıtı yok",
+        "Yalnızca 8 fotoğraf"
+      ],
+      "paket": "standart",
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "Son yorumlara yanıt verilmemiş",
+        "Profilde 8 fotoğraf var; kliniği ve tedavileri tanıtan bir sayfa yok"
+      ]
+    },
+    {
+      "oncelik": 6,
+      "name": "Sunny Smile Diş Kliniği",
+      "city": "Güzelyurt",
+      "district": "Güzelyurt",
+      "rating": "5,0",
+      "reviewCount": 11,
+      "phone": "+90 539 114 06 62",
+      "address": "Kutlu Adalı Bulvarı No:7, Güzelyurt",
+      "mapsUrl": "https://www.google.com/maps/place/Sunny+Smile+Di%C5%9F+Klini%C4%9Fi",
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "Görünen yorumlarda işletme yanıtı yok",
+        "Son yorum ~2 hafta önce — aktif, büyüyen bir klinik"
+      ],
+      "paket": "baslangic",
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "Son yorumlara yanıt verilmemiş",
+        "Yeni yorumlar gelmeye devam ediyor — bunu randevuya çevirecek bir sayfa yok"
+      ]
+    },
+    {
+      "oncelik": 7,
+      "name": "İskele Diş Kliniği",
+      "city": "İskele",
+      "district": "İskele",
+      "rating": "3,6",
+      "reviewCount": 21,
+      "phone": "+90 548 850 51 47",
+      "address": "Dr. Temel Zeki Cd., Noyanlar Apt. B1 Blok, Dükkan 3, İskele",
+      "mapsUrl": "https://www.google.com/maps/place/%C4%B0skele+Di%C5%9F+Klini%C4%9Fi",
+      "langs": [
+        "en",
+        "tr",
+        "ru"
+      ],
+      "bulgular": [
+        "Profilde web sitesi yok",
+        "Puan 3,6 — bölgedeki rakiplerin (4,8–5,0) belirgin altında",
+        "Son işletme yanıtı ~11 ay önce; İskele'de yabancı yerleşik nüfus yüksek"
+      ],
+      "paket": "standart",
+      "not": "Satış açısı itibar yönetimi; hassas konu, mesaj dikkatli tonda",
+      "mesajBulgular": [
+        "Google profilinizde web sitesi bağlantısı yok",
+        "Yorumlara son yanıt yaklaşık 11 ay önce verilmiş; yanıtsız eleştiriler yeni hastaların kararını etkiliyor",
+        "İskele'deki yabancı sakinler için İngilizce/Rusça bilgi ve randevu imkânı görünmüyor"
+      ],
+      "mesajGiris": "İskele bölgesindeki diş kliniklerinin Google profillerine bakarken sizinkini de inceledim."
+    }
+  ],
+  "dusuk_oncelik": [
+    {
+      "name": "Kıbrıs Dişçi (Lefkoşa)",
+      "rating": "5,0",
+      "reviewCount": 8,
+      "phone": "+90 533 876 06 67",
+      "not": "Profil detayı doğrulanamadı (arama başka kliniğe yönlendi)"
+    },
+    {
+      "name": "Dt. Bakiye Dalokay Diş Kliniği (Alsancak)",
+      "rating": "5,0",
+      "reviewCount": 1,
+      "phone": "+90 542 856 61 06",
+      "not": "Son yorum 3 yıl önce — düşük aktivite"
+    },
+    {
+      "name": "DenTüm Diş Kliniği (Güzelyurt)",
+      "rating": "5,0",
+      "reviewCount": 1,
+      "phone": "+90 533 838 25 25",
+      "not": "1 yorum"
+    },
+    {
+      "name": "Otağ Diş Kliniği (Güzelyurt)",
+      "rating": "5,0",
+      "reviewCount": 1,
+      "phone": "+90 542 851 06 70",
+      "not": "Son yorum 5 yıl önce"
+    },
+    {
+      "name": "Zey Dent Dental Clinic (Güzelyurt)",
+      "rating": "5,0",
+      "reviewCount": 1,
+      "phone": "",
+      "not": "Yeni açılmış olabilir; fotoğraf yok — ileride iyi aday"
+    }
+  ]
+}

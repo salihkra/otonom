@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { render, slugify } from '../demo-site/generate.mjs';
+import { buildRentacarDemo } from '../rentacar-app/build-demo.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -97,6 +98,18 @@ for (const src of sources) {
   const slug = slugify(biz.name);
   tokens[slug] ??= randomBytes(4).toString('hex');
   const path = `/ornek/${slug}-${tokens[slug]}/`;
+  // Rent a car: araç listesi + müsaitlik + rezervasyon talebi + yönetim paneli (tarayıcıda çalışan demo)
+  if (biz.preset === 'rentacar') {
+    const { guest, admin } = buildRentacarDemo({ ...biz, slug }, { adminHref: 'yonetim/', siteHref: '../', takedownHtml: takedown(biz.name) });
+    write(`${path.slice(1)}index.html`, injectHead(guest, {
+      title: `${biz.name} — örnek rezervasyon sitesi`,
+      desc: `${cfg.brand} tarafından ${biz.name} için hazırlanan örnek rezervasyon sitesi: araçlar, müsaitlik takvimi, toplam fiyat ve yönetim paneli. Türkçe, İngilizce, Rusça.`,
+      url: `${site}${path}`, robots: 'noindex, nofollow, noarchive',
+    }));
+    write(`${path.slice(1)}yonetim/index.html`, injectHead(admin, { title: `${biz.name} — yönetim paneli örneği`, desc: 'Örnek yönetim paneli', url: `${site}${path}yonetim/`, robots: 'noindex, nofollow, noarchive' }));
+    links[slug] = `${site}${path}`;
+    continue;
+  }
   const html = injectHead(render(biz).replace('<!--TAKEDOWN-->', takedown(biz.name)), {
     title: `${biz.name} — örnek web sayfası`,
     desc: `${cfg.brand} tarafından ${biz.name} için hazırlanan örnek tasarım: Türkçe, İngilizce, Rusça ve WhatsApp ${biz.preset === 'rentacar' ? 'rezervasyon' : 'randevu'}.`,

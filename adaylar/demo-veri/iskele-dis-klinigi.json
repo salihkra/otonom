@@ -1,0 +1,30 @@
+{
+  "preset": "dental",
+  "langs": [
+    "en",
+    "tr",
+    "ru"
+  ],
+  "name": "İskele Diş Kliniği",
+  "city": "İskele",
+  "district": "İskele",
+  "phone": "+90 548 850 51 47",
+  "rating": "3,6",
+  "reviewCount": 21,
+  "address": "Dr. Temel Zeki Cd., Noyanlar Apt. B1 Blok, Dükkan 3, İskele",
+  "mapsUrl": "https://www.google.com/maps/place/%C4%B0skele+Di%C5%9F+Klini%C4%9Fi",
+  "hours": [
+    [
+      {
+        "tr": "Randevu",
+        "en": "Appointments",
+        "ru": "Запись"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ]
+  ]
+}

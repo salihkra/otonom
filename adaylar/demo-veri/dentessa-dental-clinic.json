@@ -1,0 +1,30 @@
+{
+  "preset": "dental",
+  "langs": [
+    "en",
+    "tr",
+    "ru"
+  ],
+  "name": "Dentessa Dental Clinic",
+  "city": "Girne",
+  "district": "Girne",
+  "phone": "+90 539 113 00 01",
+  "rating": "5,0",
+  "reviewCount": 42,
+  "address": "West One, Semih Sancar Cd. No:6, Girne",
+  "mapsUrl": "https://www.google.com/maps/place/Dentessa+Dental+Clinic",
+  "hours": [
+    [
+      {
+        "tr": "Randevu",
+        "en": "Appointments",
+        "ru": "Запись"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ]
+  ]
+}

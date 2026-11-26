@@ -1,0 +1,30 @@
+{
+  "preset": "dental",
+  "langs": [
+    "tr",
+    "en",
+    "ru"
+  ],
+  "name": "Sunny Smile Diş Kliniği",
+  "city": "Güzelyurt",
+  "district": "Güzelyurt",
+  "phone": "+90 539 114 06 62",
+  "rating": "5,0",
+  "reviewCount": 11,
+  "address": "Kutlu Adalı Bulvarı No:7, Güzelyurt",
+  "mapsUrl": "https://www.google.com/maps/place/Sunny+Smile+Di%C5%9F+Klini%C4%9Fi",
+  "hours": [
+    [
+      {
+        "tr": "Randevu",
+        "en": "Appointments",
+        "ru": "Запись"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ]
+  ]
+}

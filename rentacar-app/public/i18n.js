@@ -79,7 +79,7 @@
       noCars: 'No matching cars', noCarsAll: 'All our cars are booked on these dates. Please try other dates.',
       noCarsFilter: 'Try changing the filters or choosing other dates.', clearFilters: 'Clear filters',
       loadFail: 'Could not load cars', reload: 'Please refresh the page.',
-      available: 'Available', persons: '{n} seats', bags: '{n} bags', perDay: '/ day', total: 'Total', deposit: 'Deposit',
+      available: 'Available', persons: '{n} seats', bags: 'Bags: {n}', perDay: '/ day', total: 'Total', deposit: 'Deposit',
       rent: 'Book', view: 'View',
       howTitle: 'Your car in 3 steps',
       how1t: 'Choose dates', how1p: 'Enter pick-up and drop-off dates and see only the cars that are free.',

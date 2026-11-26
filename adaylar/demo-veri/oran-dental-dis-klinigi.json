@@ -1,0 +1,30 @@
+{
+  "preset": "dental",
+  "langs": [
+    "tr",
+    "en",
+    "ru"
+  ],
+  "name": "Oran Dental Diş Kliniği",
+  "city": "Lefkoşa",
+  "district": "Lefkoşa",
+  "phone": "+90 542 882 44 85",
+  "rating": "4,9",
+  "reviewCount": 153,
+  "address": "Mehmet Akif Cd., Hakkı Ziyad İş Hanı, Kat 3, D:8, Lefkoşa",
+  "mapsUrl": "https://www.google.com/maps/place/Oran+Dental+Di%C5%9F+Klini%C4%9Fi+LEFKO%C5%9EA",
+  "hours": [
+    [
+      {
+        "tr": "Randevu",
+        "en": "Appointments",
+        "ru": "Запись"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ]
+  ]
+}

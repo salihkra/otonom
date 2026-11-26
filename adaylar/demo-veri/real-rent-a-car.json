@@ -1,0 +1,58 @@
+{
+  "preset": "rentacar",
+  "langs": [
+    "en",
+    "tr",
+    "ru"
+  ],
+  "name": "Real Rent a Car",
+  "city": "Girne",
+  "district": "Karaoğlanoğlu",
+  "phone": "+90 533 862 84 25",
+  "rating": "4,9",
+  "reviewCount": 51,
+  "address": "Karaoğlanoğlu Cd., Dikilitaş Mevkii D:1, Girne",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=REAL%20RENT%20A%20CAR%20VE%20S%C4%B0GORTA%20Girne",
+  "hours": [
+    [
+      {
+        "tr": "Rezervasyon",
+        "en": "Reservations",
+        "ru": "Бронирование"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ],
+    [
+      {
+        "tr": "Teslim yeri",
+        "en": "Pick-up point",
+        "ru": "Место получения"
+      },
+      {
+        "tr": "Rezervasyonda birlikte belirlenir",
+        "en": "Agreed when you reserve",
+        "ru": "Согласуется при бронировании"
+      }
+    ]
+  ],
+  "accent": "#1f5fa8",
+  "open247": false,
+  "fleetAdd": [
+    {
+      "id": "swift",
+      "name": "Suzuki Swift",
+      "cls": "eco",
+      "gear": "auto",
+      "fuel": "petrol",
+      "seats": 5,
+      "bags": 1,
+      "price": 29,
+      "deposit": 150,
+      "color": "#c0392b"
+    }
+  ]
+}

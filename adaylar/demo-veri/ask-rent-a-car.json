@@ -1,0 +1,70 @@
+{
+  "preset": "rentacar",
+  "langs": [
+    "tr",
+    "en",
+    "ru"
+  ],
+  "name": "ASK Rent a Car",
+  "city": "Girne",
+  "district": "Girne",
+  "phone": "+90 533 844 88 02",
+  "rating": "4,9",
+  "reviewCount": 75,
+  "address": "Mücahitler Cd., Girne",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ASK%20Rent%20a%20car%20Girne",
+  "hours": [
+    [
+      {
+        "tr": "Rezervasyon",
+        "en": "Reservations",
+        "ru": "Бронирование"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ],
+    [
+      {
+        "tr": "Teslim yeri",
+        "en": "Pick-up point",
+        "ru": "Место получения"
+      },
+      {
+        "tr": "Rezervasyonda birlikte belirlenir",
+        "en": "Agreed when you reserve",
+        "ru": "Согласуется при бронировании"
+      }
+    ]
+  ],
+  "accent": "#1f5fa8",
+  "open247": false,
+  "fleetAdd": [
+    {
+      "id": "pcx",
+      "name": "Honda PCX 125",
+      "cls": "moto",
+      "gear": "auto",
+      "fuel": "petrol",
+      "seats": 2,
+      "bags": 0,
+      "price": 18,
+      "deposit": 100,
+      "color": "#d64545"
+    },
+    {
+      "id": "scooter",
+      "name": "Yamaha NMAX 125",
+      "cls": "moto",
+      "gear": "auto",
+      "fuel": "petrol",
+      "seats": 2,
+      "bags": 0,
+      "price": 20,
+      "deposit": 100,
+      "color": "#1f2937"
+    }
+  ]
+}

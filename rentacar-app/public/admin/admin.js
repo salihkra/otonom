@@ -199,7 +199,7 @@
           ${setup ? '<div class="field"><label for="pw2">Şifre (tekrar)</label><input type="password" id="pw2" autocomplete="new-password"></div>' : ''}
           <p class="form-error" id="authErr"></p>
           <button class="btn btn-primary" style="padding:12px">${setup ? 'Oluştur ve Giriş Yap' : 'Giriş Yap'}</button>
-          <a href="/" class="muted" style="text-align:center;font-size:13px">← Siteye dön</a>
+          <a href="${esc(window.RAC_SITE_HREF || "/")}" class="muted" style="text-align:center;font-size:13px">← Siteye dön</a>
         </form>
       </div>`;
     $('#authForm').addEventListener('submit', async e => {
@@ -243,7 +243,7 @@
           <div class="logo"><span class="logo-mark">${esc(initials(company.name)[0])}</span><div><span id="sbName">${esc(company.name)}</span><small>Yönetim Paneli</small></div></div>
           ${nav.map(([k, l, ic]) => `<a class="nav-item" href="#/${k}" data-nav="${k}">${ic}<span>${l}</span>${k === 'reservations' ? '<span class="count" id="pendingCount"></span>' : ''}</a>`).join('')}
           <div class="sidebar-foot">
-            <a class="nav-item" href="/" target="_blank" rel="noopener">${I.external}<span>Siteyi Görüntüle</span></a>
+            <a class="nav-item" href="${esc(window.RAC_SITE_HREF || "/")}" target="_blank" rel="noopener">${I.external}<span>Siteyi Görüntüle</span></a>
             <a class="nav-item" href="#" id="logout">${I.logout}<span>Çıkış Yap</span></a>
           </div>
         </aside>

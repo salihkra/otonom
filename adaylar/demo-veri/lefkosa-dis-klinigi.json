@@ -1,0 +1,30 @@
+{
+  "preset": "dental",
+  "langs": [
+    "tr",
+    "en",
+    "ru"
+  ],
+  "name": "Lefkoşa Diş Kliniği",
+  "city": "Lefkoşa",
+  "district": "Lefkoşa",
+  "phone": "+90 548 862 43 33",
+  "rating": "4,7",
+  "reviewCount": 118,
+  "address": "Şht. Üsteğmen Ünal Genç Sk., Lefkoşa",
+  "mapsUrl": "https://www.google.com/maps/place/Lefko%C5%9Fa+Di%C5%9F+Klini%C4%9Fi",
+  "hours": [
+    [
+      {
+        "tr": "Randevu",
+        "en": "Appointments",
+        "ru": "Запись"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ]
+  ]
+}

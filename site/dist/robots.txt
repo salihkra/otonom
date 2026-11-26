@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /ornek/
+
+Sitemap: https://adaonburo.com/sitemap.xml

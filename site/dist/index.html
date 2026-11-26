@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e7c86">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ada Ön Büro — Klinikler için çok dilli web sayfası ve WhatsApp randevu">
+<meta property="og:description" content="Kuzey Kıbrıs&#39;taki klinikler için Türkçe, İngilizce ve Rusça sayfa, Google profil düzenleme, yorum yönetimi ve WhatsApp randevu. Sabit fiyat, 7 iş günü.">
+<meta property="og:url" content="https://adaonburo.com/">
+<link rel="canonical" href="https://adaonburo.com/">
+<meta property="og:site_name" content="Ada Ön Büro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada Ön Büro — Klinikler için web sitesi, Google profili ve WhatsApp randevu</title>
+<meta name="description" content="Kuzey Kıbrıs'taki klinikler için Türkçe, İngilizce ve Rusça web sayfası, Google profil düzenleme, yorum yönetimi ve WhatsApp randevu.">
+<style>
+  :root { --accent: #0e7c86; --ink:#1d2430; --muted:#5b6575; --bg:#f6f8f9; --line:#e3e7eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  header { border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:5; }
+  nav { height:64px; display:flex; align-items:center; gap:12px; }
+  .brand { font-weight:800; font-size:1.1rem; }
+  .brand span { color:var(--accent); }
+  .langs { margin-left:auto; display:flex; gap:4px; }
+  .langs button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:4px 9px; cursor:pointer; font:inherit; font-size:.8rem; }
+  .langs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:600; }
+  .btn.ghost { background:transparent; color:var(--accent); border:1.5px solid var(--accent); }
+  .hero { background:var(--bg); padding:80px 0 64px; }
+  .hero h1 { font-size:clamp(1.9rem,4.2vw,2.8rem); line-height:1.15; margin:0 0 16px; max-width:760px; }
+  .hero p { color:var(--muted); font-size:1.15rem; max-width:620px; margin:0 0 28px; }
+  section { padding:64px 0; }
+  h2 { font-size:1.6rem; margin:0 0 8px; }
+  .lead { color:var(--muted); margin:0 0 32px; max-width:640px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:22px; background:#fff; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card p, .card li { color:var(--muted); font-size:.95rem; margin:0; }
+  .card ul { padding-left:18px; margin:10px 0 0; }
+  .price { font-size:1.7rem; font-weight:800; color:var(--ink); margin:8px 0 2px; }
+  .price small { font-size:.9rem; font-weight:500; color:var(--muted); }
+  .card.featured { border:2px solid var(--accent); }
+  ol.steps { counter-reset:s; list-style:none; padding:0; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  ol.steps li { counter-increment:s; border-left:3px solid var(--accent); padding:4px 0 4px 14px; }
+  ol.steps li::before { content:counter(s) ". "; font-weight:800; color:var(--accent); }
+  .note { color:var(--muted); font-size:.85rem; margin-top:16px; }
+  footer { background:var(--ink); color:#c9cfd8; padding:32px 0; font-size:.9rem; }
+  footer a { color:#fff; }
+  .demo-bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; background:#fff; padding:8px 14px; font:inherit; font-size:.9rem; cursor:pointer; }
+  .seg button.on { background:var(--ink); color:#fff; }
+  .demo-bar a { margin-left:auto; color:var(--accent); font-weight:600; text-decoration:none; }
+  .stage { display:flex; justify-content:center; background:linear-gradient(180deg,#e9eef1,#f6f8f9); border-radius:16px; padding:28px 16px; }
+  .frame { background:#fff; border-radius:12px; box-shadow:0 12px 40px rgba(16,24,40,.16); overflow:hidden; transition:width .3s ease; width:100%; max-width:960px; }
+  .frame .chrome { height:34px; background:#f1f3f5; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; padding:0 12px; }
+  .frame .chrome i { width:10px; height:10px; border-radius:50%; background:#d0d5dd; display:block; }
+  .frame .chrome span { margin-left:10px; font-size:.75rem; color:var(--muted); background:#fff; border-radius:6px; padding:3px 10px; flex:1; max-width:340px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .frame iframe { display:block; width:100%; height:620px; border:0; }
+  .frame.mobile { width:390px; border-radius:36px; border:10px solid #1d2430; }
+  .frame.mobile .chrome { display:none; }
+  .frame.mobile iframe { height:700px; }
+  .points { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:20px; }
+  .points div { font-size:.92rem; color:var(--muted); padding-left:22px; position:relative; }
+  .points div::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:800; }
+  [data-l] { display:none; }
+  html[lang="tr"] [data-l="tr"], html[lang="en"] [data-l="en"] { display:revert; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <div class="brand">Ada <span>Ön Büro</span></div>
+  <div class="langs"><button onclick="setLang('tr')" id="b-tr">TR</button><button onclick="setLang('en')" id="b-en">EN</button></div>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 data-l="tr">Hastalarınız sizi Google'da buluyor. Randevu alabiliyorlar mı?</h1>
+  <h1 data-l="en">Patients find you on Google. Can they book?</h1>
+  <p data-l="tr">Kuzey Kıbrıs'taki klinikler için Türkçe, İngilizce ve Rusça web sayfası, düzenli Google profili ve WhatsApp randevu. Tek paket, sabit fiyat, 7 iş gününde hazır.</p>
+  <p data-l="en">Trilingual (Turkish, English, Russian) web page, a tidy Google profile and WhatsApp booking for clinics in North Cyprus. One package, fixed price, ready in 7 working days.</p>
+  <a class="btn" href="https://wa.me/" target="_blank" rel="noopener"><span data-l="tr">WhatsApp'tan yazın</span><span data-l="en">Message us on WhatsApp</span></a>
+  <a class="btn ghost" href="#ornek"><span data-l="tr">Örnek sayfayı gör</span><span data-l="en">See an example</span></a>
+</div></div>
+
+<section id="ornek"><div class="wrap">
+  <h2 data-l="tr">Kliniğinizin sayfası böyle görünür</h2><h2 data-l="en">This is what your clinic's page looks like</h2>
+  <p class="lead" data-l="tr">Aşağıdaki sayfa kurgusal bir klinik için hazırlandı. Dil düğmelerini, tedavi kartlarını ve randevu formunu deneyebilirsiniz.</p>
+  <p class="lead" data-l="en">The page below was built for a fictional clinic. Try the language buttons, treatment cards and booking form.</p>
+  <div class="demo-bar">
+    <div class="seg"><button id="v-desk" class="on" onclick="view('desk')"><span data-l="tr">Masaüstü</span><span data-l="en">Desktop</span></button><button id="v-mob" onclick="view('mob')"><span data-l="tr">Telefon</span><span data-l="en">Phone</span></button></div>
+    <a href="/ornek-klinik/" target="_blank" rel="noopener"><span data-l="tr">Tam ekran aç ↗</span><span data-l="en">Open full screen ↗</span></a>
+  </div>
+  <div class="stage"><div class="frame" id="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>adaonburo.com/ornek-klinik</span></div>
+    <iframe src="/ornek-klinik/" title="Örnek klinik sayfası / Sample clinic page" loading="lazy"></iframe>
+  </div></div>
+  <div class="points">
+    <div data-l="tr">Türkçe · İngilizce · Rusça, tek tıkla</div><div data-l="en">Turkish · English · Russian, one tap</div>
+    <div data-l="tr">Telefonda kusursuz görünüm</div><div data-l="en">Looks right on every phone</div>
+    <div data-l="tr">WhatsApp ve randevu formu</div><div data-l="en">WhatsApp and booking form</div>
+    <div data-l="tr">Google puanınız sayfada</div><div data-l="en">Your Google rating on the page</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-l="tr">Ne yapıyoruz?</h2><h2 data-l="en">What we do</h2>
+  <p class="lead" data-l="tr">Kliniğinizin internetteki "ön bürosunu" kuruyor ve bakımını yapıyoruz. Siz hastalarınızla ilgilenin.</p>
+  <p class="lead" data-l="en">We set up and maintain your clinic's online "front desk" so you can focus on patients.</p>
+  <div class="grid">
+    <div class="card"><h3 data-l="tr">Çok dilli sayfa</h3><h3 data-l="en">Trilingual page</h3>
+      <p data-l="tr">Tedaviler, adres, çalışma saatleri ve randevu formu — Türkçe, İngilizce, Rusça.</p><p data-l="en">Treatments, location, hours and a booking form in Turkish, English and Russian.</p></div>
+    <div class="card"><h3 data-l="tr">Google profili</h3><h3 data-l="en">Google profile</h3>
+      <p data-l="tr">Saatler, kategoriler, fotoğraflar ve web bağlantısı düzenlenir; aramada doğru görünürsünüz.</p><p data-l="en">Hours, categories, photos and website link fixed so you show up correctly in search.</p></div>
+    <div class="card"><h3 data-l="tr">Yorum yönetimi</h3><h3 data-l="en">Review replies</h3>
+      <p data-l="tr">Yorumlara yanıt taslaklarını biz hazırlarız, siz tek tıkla onaylarsınız. Onaysız hiçbir şey yayınlanmaz.</p><p data-l="en">We draft replies to your reviews; you approve with one tap. Nothing is posted without your approval.</p></div>
+    <div class="card"><h3 data-l="tr">WhatsApp randevu</h3><h3 data-l="en">WhatsApp booking</h3>
+      <p data-l="tr">Randevu talepleri anında size ulaşır; isterseniz randevu öncesi hatırlatma mesajı.</p><p data-l="en">Booking requests reach you instantly, with optional reminder messages before appointments.</p></div>
+  </div>
+</div></section>
+
+<section id="paketler" style="background:var(--bg)"><div class="wrap">
+  <h2 data-l="tr">Paketler</h2><h2 data-l="en">Packages</h2>
+  <p class="lead" data-l="tr">Alan adı ve WhatsApp mesaj ücretleri (varsa) ayrıca, maliyetinden yansıtılır. En az 3 ay bakım.</p>
+  <p class="lead" data-l="en">Domain and any WhatsApp messaging fees are passed through at cost. Minimum 3 months of care.</p>
+  <div class="grid">
+    <div class="card"><h3 data-l="tr">Başlangıç</h3><h3 data-l="en">Starter</h3>
+      <div class="price">450 € <small data-l="tr">kurulum</small><small data-l="en">setup</small></div><p>+ 60 € / <span data-l="tr">ay</span><span data-l="en">month</span></p>
+      <ul><li data-l="tr">Çok dilli tek sayfa site</li><li data-l="en">Trilingual one-page site</li><li data-l="tr">Google profil düzenleme</li><li data-l="en">Google profile clean-up</li><li data-l="tr">Ayda 1 değişiklik</li><li data-l="en">1 change per month</li></ul></div>
+    <div class="card featured"><h3 data-l="tr">Standart</h3><h3 data-l="en">Standard</h3>
+      <div class="price">650 € <small data-l="tr">kurulum</small><small data-l="en">setup</small></div><p>+ 100 € / <span data-l="tr">ay</span><span data-l="en">month</span></p>
+      <ul><li data-l="tr">Başlangıç'taki her şey</li><li data-l="en">Everything in Starter</li><li data-l="tr">Yorum yanıt taslakları (ayda 30)</li><li data-l="en">Review reply drafts (30/month)</li><li data-l="tr">Online randevu formu → anlık bildirim</li><li data-l="en">Booking form → instant notification</li><li data-l="tr">Aylık rapor</li><li data-l="en">Monthly report</li></ul></div>
+    <div class="card"><h3 data-l="tr">Tam Ön Büro</h3><h3 data-l="en">Full Front Desk</h3>
+      <div class="price">900 € <small data-l="tr">kurulum</small><small data-l="en">setup</small></div><p>+ 150 € / <span data-l="tr">ay</span><span data-l="en">month</span></p>
+      <ul><li data-l="tr">Standart'taki her şey</li><li data-l="en">Everything in Standard</li><li data-l="tr">WhatsApp randevu hatırlatmaları</li><li data-l="en">WhatsApp appointment reminders</li><li data-l="tr">Sınırsız yorum yanıtı</li><li data-l="en">Unlimited review replies</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-l="tr">Nasıl çalışıyor?</h2><h2 data-l="en">How it works</h2>
+  <ol class="steps">
+    <li><span data-l="tr">15 dakikalık görüşme: ihtiyaçlarınızı dinleriz.</span><span data-l="en">15-minute call to hear what you need.</span></li>
+    <li><span data-l="tr">Logo, fotoğraf ve tedavi listenizi alırız.</span><span data-l="en">You send your logo, photos and treatment list.</span></li>
+    <li><span data-l="tr">7 iş gününde sayfanız ve profiliniz hazır.</span><span data-l="en">Your page and profile are ready in 7 working days.</span></li>
+    <li><span data-l="tr">Aylık bakımla her şey güncel kalır.</span><span data-l="en">Monthly care keeps everything up to date.</span></li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Ada Ön Büro</b> · {ADINIZ} · <a href="tel:">{TELEFON}</a> · <a href="mailto:{E-POSTA}">{E-POSTA}</a><br>
+  <span data-l="tr">Kuzey Kıbrıs</span><span data-l="en">North Cyprus</span> · <a href="/gizlilik/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+</div></footer>
+<script>
+function setLang(l){ document.documentElement.lang=l; for (const x of ['tr','en']) document.getElementById('b-'+x).classList.toggle('on', x===l); }
+function view(v){ document.getElementById('frame').classList.toggle('mobile', v==='mob'); document.getElementById('v-desk').classList.toggle('on', v==='desk'); document.getElementById('v-mob').classList.toggle('on', v==='mob'); }
+if (window.innerWidth < 700) view('mob');
+setLang((navigator.language||'').startsWith('tr') ? 'tr' : 'en');
+</script>
+</body>
+</html>

@@ -372,3 +372,39 @@ svg.car-svg { height: auto; fill: initial; }
   .results-tools { width: 100%; }
   .sort { flex: 1; }
 }
+
+/* ---------- Dil, indirim, SSS, WhatsApp, demo bandı ---------- */
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.langs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+.langs button { border: 0; background: none; color: #fff; opacity: .7; font: inherit; font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 999px; cursor: pointer; }
+.langs button.on { background: #fff; color: var(--navy); opacity: 1; }
+.deal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; margin-bottom: 14px; border-radius: 14px;
+  background: #ecfdf5; color: #065f46; font-weight: 600; font-size: 14px; border: 1px solid #a7f3d0; }
+.deal svg { width: 18px; height: 18px; fill: currentColor; }
+.deal .sep { opacity: .5; }
+.summary .line.disc { color: #047857; }
+.faq { padding: 70px 0; }
+.faq h2 { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 30px; }
+.faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details p { margin: 10px 0 0; color: var(--ink-2); line-height: 1.6; }
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: #25d366; box-shadow: 0 10px 25px rgba(0,0,0,.2); }
+.wa-float svg { width: 30px; height: 30px; fill: #fff; }
+.success-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn-wa { background: #25d366; color: #fff; }
+.demo-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; box-shadow: 0 -4px 16px rgba(0,0,0,.08); background: #fff7d6; color: #5c4400; font-size: 13.5px; padding: 9px 16px; text-align: center; line-height: 1.5; }
+.demo-bar a { color: inherit; font-weight: 700; }
+body:has(.demo-bar) { padding-bottom: 64px; }
+body:has(.demo-bar) .wa-float { bottom: 96px; }
+@media (max-width: 900px) { .langs button { padding: 5px 7px; } .nav-right .nav-phone span { display: none; } }
+.listing > *, .results, .grid, .card { min-width: 0; }
+.spec { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .nav-right .nav-phone { display: none; }
+  .nav-inner { gap: 12px; }
+  .logo { font-size: 17px; min-width: 0; }
+  .logo span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .specs { grid-template-columns: repeat(2, 1fr); }
+}

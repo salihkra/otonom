@@ -1,5 +1,18 @@
 # Rent a Car — Misafir Ekranı + Yönetim Paneli
 
+Ada Ön Büro'nun rent a car ürünü. İki şekilde çalışır:
+
+1. **Gerçek kurulum (sunuculu):** `npm start` (veya `node server.js`). Veri `data/db.json`'da, panel şifreli.
+2. **Satış demosu (sunucusuz):** `build-demo.mjs` firmanın adından tek dosyalık müşteri sayfası + yönetim paneli üretir.
+   Tüm iş kuralları `public/rac-core.js`'ten gelir; `public/demo-api.js` /api isteklerini tarayıcıda karşılar ve veriyi
+   localStorage'da tutar. Statik barındırmada (Cloudflare Pages) çalışır. `site/build.mjs` ve `adaylar/rentacar-hazirla.mjs` bunu kullanır.
+
+KKTC için eklenenler: TR/EN/RU müşteri ekranı (`public/i18n.js`), para birimi (EUR/TRY/GBP/USD), teslim noktası ücreti
+(ör. Ercan +15 €), uzun kiralama indirimi (ör. 4+ gün %10, 8+ gün %20), tek seferlik ek hizmet (Güney'e geçiş sigortası),
+WhatsApp düğmesi ve talep sonrası WhatsApp mesajı, uçuş numarası, isteğe bağlı e-posta, SSS, motosiklet/scooter çizimi.
+
+Test: `node rentacar-app/test.mjs` (fiyat kuralı, misafir API, yönetici API, demo derleyici).
+
 Hiçbir paket kurulumu gerektirmez (Node.js 18+ yeterli).
 
 ```

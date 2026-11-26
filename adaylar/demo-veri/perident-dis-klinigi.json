@@ -1,0 +1,30 @@
+{
+  "preset": "dental",
+  "langs": [
+    "en",
+    "tr",
+    "ru"
+  ],
+  "name": "Perident Diş Kliniği",
+  "city": "Girne",
+  "district": "Çatalköy",
+  "phone": "+90 533 848 47 47",
+  "rating": "4,8",
+  "reviewCount": 26,
+  "address": "Çatalköy, Girne",
+  "mapsUrl": "https://www.google.com/maps/place/Perident+di%C5%9F+klini%C4%9Fi",
+  "hours": [
+    [
+      {
+        "tr": "Randevu",
+        "en": "Appointments",
+        "ru": "Запись"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ]
+  ]
+}

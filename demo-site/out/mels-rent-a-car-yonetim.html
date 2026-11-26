@@ -1,0 +1,2082 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mel&#39;s Rent a Car — Yönetim Paneli (örnek)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #fff;
+  --ink: #0b1020;
+  --ink-2: #3b4256;
+  --muted: #7a8299;
+  --line: #e6e9f2;
+  --navy: #0a0f24;
+  --navy-2: #121a38;
+  --primary: #5b5bf7;
+  --primary-2: #7c3aed;
+  --accent: #22d3ee;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --shadow: 0 12px 32px -12px rgba(16,24,40,.2);
+  --shadow-lg: 0 30px 60px -20px rgba(16,24,40,.4);
+  --sidebar: 248px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45; -webkit-font-smoothing: antialiased; font-size: 14px; }
+body.lock { overflow: hidden; }
+h1, h2, h3, h4 { margin: 0; letter-spacing: -.02em; line-height: 1.2; }
+a { color: inherit; text-decoration: none; }
+svg { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
+svg.car-svg { width: 100%; height: auto; fill: initial; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, 'Cascadia Code', monospace; font-size: 12.5px; letter-spacing: .02em; }
+.boot-loader { position: fixed; inset: 0; margin: auto; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--primary); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Butonlar & form ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; border-radius: 10px;
+  padding: 9px 15px; font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: all .15s; white-space: nowrap;
+  background: var(--surface); color: var(--ink); border-color: var(--line);
+}
+.btn:hover:not(:disabled) { border-color: #cdd2e2; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { color: #fff; border: 0; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 6px 16px -6px rgba(91,91,247,.7); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 10px 22px -6px rgba(91,91,247,.85); }
+.btn-success { color: #fff; border: 0; background: var(--success); }
+.btn-danger { color: #fff; border: 0; background: var(--danger); }
+.btn-soft-danger { color: #b91c1c; background: #fef2f2; border-color: #fee2e2; }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.btn-ghost:hover:not(:disabled) { background: #eef0f7; }
+.btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+.btn-icon { padding: 0; width: 32px; height: 32px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field > label, .label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.field .hint { font-size: 11.5px; color: var(--muted); }
+.input, .field input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]), .field select, .field textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; font: inherit; font-size: 13.5px; background: var(--surface); color: var(--ink);
+  outline: none; transition: border-color .15s, box-shadow .15s; min-width: 0;
+}
+.field textarea { resize: vertical; min-height: 70px; }
+.input:focus, .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(91,91,247,.12); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.span-2 { grid-column: span 2; }
+.dt { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: 13px; user-select: none; }
+.switch input { display: none; }
+.switch .track { width: 38px; height: 22px; border-radius: 999px; background: #d5d9e6; position: relative; transition: background .2s; }
+.switch .track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.switch input:checked + .track { background: var(--success); }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.form-error { color: var(--danger); font-weight: 600; font-size: 13px; margin: 0; }
+.form-error:empty { display: none; }
+.notice { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: flex-start; }
+.notice.ok { background: #ecfdf5; color: #047857; }
+.notice.bad { background: #fef2f2; color: #b91c1c; }
+.notice.info { background: #eef2ff; color: #4338ca; }
+
+/* ---------- Giriş ---------- */
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--navy); position: relative; overflow: hidden; }
+.auth::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px 400px at 80% 10%, rgba(124,58,237,.45), transparent 60%), radial-gradient(500px 380px at 10% 90%, rgba(34,211,238,.25), transparent 60%); }
+.auth-card { position: relative; width: min(400px, 100%); background: var(--surface); border-radius: 22px; padding: 32px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 16px; }
+.auth-card h1 { font-size: 22px; }
+.auth-card p { margin: 0; color: var(--muted); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+.logo-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 16px; background: linear-gradient(135deg, var(--primary), var(--accent)); flex-shrink: 0; }
+
+/* ---------- Kabuk ---------- */
+.app { display: grid; grid-template-columns: var(--sidebar) 1fr; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; height: 100vh; background: var(--navy); color: #fff; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; z-index: 30; }
+.sidebar .logo { padding: 4px 8px 18px; }
+.sidebar .logo small { display: block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: rgba(255,255,255,.68); font-weight: 600; transition: all .15s; }
+.nav-item svg { font-size: 18px; }
+.nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+.nav-item.active { background: linear-gradient(135deg, rgba(91,91,247,.9), rgba(124,58,237,.9)); color: #fff; box-shadow: 0 8px 18px -8px rgba(91,91,247,.8); }
+.nav-item .count { margin-left: auto; background: var(--warn); color: #1f1300; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
+.nav-item .count:empty { display: none; }
+.sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 12px; }
+.main { min-width: 0; display: flex; flex-direction: column; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 16px 28px; background: rgba(244,246,251,.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.topbar h1 { font-size: 20px; font-weight: 800; }
+.topbar .actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.menu-btn { display: none; }
+.view { padding: 24px 28px 60px; display: flex; flex-direction: column; gap: 20px; animation: fadein .25s; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- Kartlar / KPI ---------- */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.panel-head h3 { font-size: 15px; }
+.panel-body { padding: 16px 18px; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.kpi { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; }
+.kpi .k-label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.kpi .k-icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; }
+.kpi strong { font-size: 26px; font-weight: 800; letter-spacing: -.03em; }
+.kpi .k-sub { font-size: 12px; color: var(--muted); }
+.meter { height: 6px; border-radius: 999px; background: #eef0f7; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+.cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.list { display: flex; flex-direction: column; }
+.list-item { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .12s; }
+.list-item:last-child { border-bottom: 0; }
+.list-item:hover { background: #fafbfe; }
+.list-item .li-main { flex: 1; min-width: 0; }
+.list-item .li-main strong { display: block; font-size: 13.5px; }
+.list-item .li-main span { color: var(--muted); font-size: 12.5px; }
+.avatar { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--primary); background: rgba(91,91,247,.1); flex-shrink: 0; }
+.empty-mini { padding: 26px; text-align: center; color: var(--muted); font-size: 13px; }
+.fleet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.fleet-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: 12.5px; }
+.fleet-item strong { font-size: 13px; }
+
+/* Durum etiketleri */
+.st { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.st-pending { background: #fff7ed; color: #c2410c; }
+.st-confirmed { background: #eef2ff; color: #4338ca; }
+.st-completed { background: #ecfdf5; color: #047857; }
+.st-cancelled { background: #f3f4f6; color: #6b7280; }
+.st-free { background: #ecfdf5; color: #047857; }
+.st-rented { background: #eef2ff; color: #4338ca; }
+.st-block { background: #f3f4f6; color: #374151; }
+.st-inactive { background: #fef2f2; color: #b91c1c; }
+
+/* ---------- Araç çubuğu / tablo ---------- */
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.toolbar .search { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+.toolbar .search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.toolbar .search input { padding-left: 34px !important; }
+.tabs { display: flex; gap: 4px; background: #eceef6; padding: 4px; border-radius: 12px; flex-wrap: wrap; }
+.tab { border: 0; background: transparent; padding: 7px 12px; border-radius: 9px; font: inherit; font-weight: 700; font-size: 12.5px; color: var(--ink-2); cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.tab .n { font-size: 11px; color: var(--muted); background: rgba(0,0,0,.05); border-radius: 999px; padding: 0 6px; }
+.tab.active { background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--line); background: #fafbfe; white-space: nowrap; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr { cursor: pointer; transition: background .12s; }
+tbody tr:hover { background: #fafbfe; }
+tbody tr:last-child td { border-bottom: 0; }
+td .sub { display: block; font-size: 12px; color: var(--muted); }
+td.actions { text-align: right; white-space: nowrap; }
+td.actions .btn + .btn { margin-left: 4px; }
+
+/* ---------- Araç yönetimi ---------- */
+.car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.car-card { overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
+.car-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.car-card.inactive .car-media { filter: grayscale(1); opacity: .6; }
+.car-media { aspect-ratio: 16/9; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 100%, #e9ecf7, #f8f9fd 70%); position: relative; overflow: hidden; cursor: pointer; }
+.car-media img { width: 100%; height: 100%; object-fit: cover; }
+.car-media .car-svg { width: 82%; filter: drop-shadow(0 10px 8px rgba(16,24,40,.18)); }
+.car-media .st { position: absolute; top: 10px; right: 10px; box-shadow: var(--shadow-sm); }
+.car-media .plate { position: absolute; left: 10px; top: 10px; background: #fff; border: 1.5px solid #1e3a8a; border-left-width: 8px; border-radius: 5px; padding: 1px 7px; font-weight: 800; font-size: 11.5px; letter-spacing: .04em; }
+.car-info { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.car-info h3 { font-size: 16px; }
+.car-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.car-meta span { background: #f3f4f9; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+.car-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+.car-stats div { background: #fafbfe; border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; font-size: 11px; color: var(--muted); font-weight: 600; }
+.car-stats strong { display: block; color: var(--ink); font-size: 13.5px; }
+.car-actions { display: flex; gap: 6px; padding: 12px 16px; border-top: 1px solid var(--line); align-items: center; }
+.car-actions .switch { margin-right: auto; }
+
+.form-layout { display: grid; grid-template-columns: 1fr 300px; gap: 22px; }
+.form-section { display: flex; flex-direction: column; gap: 12px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.form-section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.form-section h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.preview-card { position: sticky; top: 0; display: flex; flex-direction: column; gap: 12px; }
+.preview-card .car-media { border-radius: 14px; cursor: default; }
+.color-field { display: flex; gap: 8px; align-items: center; }
+.color-field input[type=color] { width: 42px; height: 38px; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: #fff; cursor: pointer; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; min-height: 42px; align-items: center; background: #fff; }
+.tags:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(91,91,247,.12); }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px 4px 10px; border-radius: 999px; background: #eef2ff; color: #4338ca; font-weight: 600; font-size: 12.5px; }
+.tag button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 13px; padding: 0 3px; opacity: .6; }
+.tag button:hover { opacity: 1; }
+.tags input { border: 0 !important; box-shadow: none !important; flex: 1; min-width: 120px; padding: 4px !important; outline: none; }
+.images { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.img-tile { position: relative; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: #f3f4f9; }
+.img-tile.cover { border-color: var(--primary); }
+.img-tile img { width: 100%; height: 100%; object-fit: cover; }
+.img-tile .badge-cover { position: absolute; left: 4px; bottom: 4px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; }
+.img-tile .img-actions { position: absolute; top: 4px; right: 4px; display: flex; gap: 3px; opacity: 0; transition: opacity .15s; }
+.img-tile:hover .img-actions { opacity: 1; }
+.img-tile .img-actions button { width: 24px; height: 24px; border-radius: 6px; border: 0; background: rgba(10,15,36,.75); color: #fff; cursor: pointer; font-size: 12px; }
+.upload-tile { aspect-ratio: 4/3; border-radius: 10px; border: 2px dashed #cfd4e3; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; }
+.upload-tile:hover, .upload-tile.drag { border-color: var(--primary); color: var(--primary); background: rgba(91,91,247,.04); }
+.upload-tile input { display: none; }
+
+/* ---------- Doluluk takvimi (timeline) ---------- */
+.tl-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tl-controls .range-label { font-weight: 700; font-size: 14px; margin: 0 6px; }
+.tl-legend { display: flex; gap: 14px; margin-left: auto; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.tl-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; }
+.timeline { overflow-x: auto; }
+.tl { min-width: 900px; --days: 14; }
+.tl-head, .tl-row { display: grid; grid-template-columns: 200px 1fr; }
+.tl-head { position: sticky; top: 0; z-index: 3; background: #fafbfe; border-bottom: 1px solid var(--line); }
+.tl-days { display: grid; grid-template-columns: repeat(var(--days), 1fr); }
+.tl-day { text-align: center; padding: 8px 0; font-size: 11px; color: var(--muted); font-weight: 600; border-left: 1px solid var(--line); line-height: 1.25; }
+.tl-day strong { display: block; font-size: 13.5px; color: var(--ink); }
+.tl-day.weekend { background: #f3f4fa; }
+.tl-day.today { background: rgba(91,91,247,.1); }
+.tl-day.today strong { color: var(--primary); }
+.tl-car { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; background: var(--surface); position: sticky; left: 0; z-index: 2; border-right: 1px solid var(--line); }
+.tl-car strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-car span { font-size: 11.5px; color: var(--muted); }
+.tl-track {
+  position: relative; height: 56px; border-bottom: 1px solid var(--line); cursor: copy;
+  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: calc(100% / var(--days)) 100%;
+}
+.tl-track.inactive { background-color: #fafafa; cursor: not-allowed; }
+.tl-now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--danger); z-index: 1; pointer-events: none; }
+.tl-bar {
+  position: absolute; top: 9px; bottom: 9px; border-radius: 8px; padding: 4px 8px; font-size: 11.5px; font-weight: 700; color: #fff; overflow: hidden;
+  white-space: nowrap; text-overflow: ellipsis; cursor: pointer; z-index: 2; display: flex; flex-direction: column; justify-content: center; line-height: 1.2;
+  box-shadow: 0 4px 10px -4px rgba(16,24,40,.35); transition: transform .12s, box-shadow .12s;
+}
+.tl-bar:hover { transform: translateY(-1px); box-shadow: 0 8px 16px -6px rgba(16,24,40,.45); z-index: 3; }
+.tl-bar small { font-weight: 500; opacity: .85; font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; }
+.tl-bar.confirmed { background: linear-gradient(135deg, #5b5bf7, #7c3aed); }
+.tl-bar.pending { background: linear-gradient(135deg, #f59e0b, #f97316); }
+.tl-bar.completed { background: linear-gradient(135deg, #10b981, #059669); opacity: .75; }
+.tl-bar.block { background: repeating-linear-gradient(-45deg, #6b7280, #6b7280 6px, #7c8491 6px, #7c8491 12px); }
+.tl-bar.clip-l { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.tl-bar.clip-r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+/* ---------- Modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(10,15,36,.55); backdrop-filter: blur(4px); animation: fade .2s; }
+.modal-panel { position: relative; width: min(640px, 100%); max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-lg); animation: pop .25s cubic-bezier(.2,.8,.2,1); }
+.modal.wide .modal-panel { width: min(1040px, 100%); }
+.modal.small .modal-panel { width: min(420px, 100%); }
+.modal-head { display: flex; align-items: center; gap: 10px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.modal-head h2 { font-size: 18px; }
+.modal-head .x { margin-left: auto; }
+.modal-content { padding: 20px 22px; overflow: auto; }
+.modal-foot { display: flex; gap: 8px; justify-content: flex-end; align-items: center; padding: 14px 22px; border-top: 1px solid var(--line); background: #fafbfe; border-radius: 0 0 20px 20px; flex-wrap: wrap; }
+.modal-foot .left { margin-right: auto; display: flex; gap: 8px; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.info { padding: 11px 13px; border-radius: 12px; background: #f6f7fb; }
+.info small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 700; margin-bottom: 2px; }
+.info strong { font-size: 14px; }
+.contact-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.price-box { background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.price-box .line { display: flex; justify-content: space-between; color: rgba(255,255,255,.7); font-size: 13px; }
+.price-box .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.14); padding-top: 8px; margin-top: 2px; }
+.price-box .total strong { font-size: 22px; }
+.check-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.check-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.check-pill input { accent-color: var(--primary); }
+.check-pill:has(input:checked) { border-color: var(--primary); background: rgba(91,91,247,.06); }
+
+/* Ayarlar listeleri */
+.rows { display: flex; flex-direction: column; gap: 8px; }
+.row-edit { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.row-edit.with-price { grid-template-columns: 1fr 140px auto; }
+.row-edit.with-price:has(.check-pill) { grid-template-columns: 1fr 90px auto auto; }
+.row-edit.two { grid-template-columns: 1fr 1fr; }
+
+/* ---------- Bildirim ---------- */
+.toasts { position: fixed; right: 20px; bottom: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.toast { background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 12px; font-weight: 600; font-size: 13.5px; box-shadow: var(--shadow-lg); animation: pop .25s; display: flex; gap: 8px; align-items: center; max-width: 360px; }
+.toast.ok { background: #065f46; }
+.toast.err { background: #991b1b; }
+.toast.info { background: linear-gradient(135deg, var(--primary), var(--primary-2)); cursor: pointer; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1100px) {
+  .cols, .form-layout { grid-template-columns: 1fr; }
+  .preview-card { position: static; }
+}
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar); transform: translateX(-105%); transition: transform .25s; }
+  .sidebar.open { transform: none; box-shadow: var(--shadow-lg); }
+  .menu-btn { display: inline-flex; }
+  .topbar, .view { padding-inline: 16px; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .topbar .actions .btn span { display: none; }
+}
+@media (max-width: 560px) {
+  .grid-2, .grid-3, .grid-4, .info-grid { grid-template-columns: 1fr; }
+  .span-2 { grid-column: auto; }
+  .modal { padding: 0; }
+  .modal-panel { max-height: 100vh; height: 100%; border-radius: 0; }
+  .tl-head, .tl-row { grid-template-columns: 130px 1fr; }
+}
+
+</style>
+</head>
+<body style="padding-bottom:48px">
+<div class="demo-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff7d6;color:#5c4400;font:13.5px/1.5 system-ui,sans-serif;padding:9px 16px;text-align:center;box-shadow:0 -4px 16px rgba(0,0,0,.08)"><strong>Yönetim paneli — örnek tasarımdır</strong> (sample design). Demoda şifre yok, değişiklikler yalnızca bu tarayıcıda saklanır. <a href="mels-rent-a-car.html" style="color:inherit;font-weight:700">← Müşteri sayfasına dön</a> · <a href="#" onclick="if(confirm('Demo verisi ilk haline dönsün mü?')){RacDemo.reset();location.reload()}return false" style="color:inherit">Demoyu sıfırla</a></div>
+  <div id="root"><div class="boot-loader"></div></div>
+  <div class="toasts" id="toasts"></div>
+  <script>
+// Fotoğrafı olmayan araçlar için renge göre araç çizimi (misafir ekranı + admin paneli ortak)
+(() => {
+  const SHAPES = {
+    sedan: {
+      body: 'M28 128C22 128 18 124 18 118V104C18 94 24 88 34 86L92 78 140 50C150 44 160 42 172 42H250C266 42 278 46 290 54L326 80 362 86C376 89 384 96 384 108V120C384 125 380 128 375 128Z',
+      windows: ['M148 78 178 52C182 49 186 48 192 48H220V78Z', 'M228 78V48H250C262 48 272 51 282 58L308 78Z'],
+      wheels: [98, 312], wy: 128, door: 'M224 80V122M150 82V120',
+    },
+    suv: {
+      body: 'M26 130C20 130 16 126 16 120V88C16 78 22 72 32 71L74 68 92 34C94 30 98 28 104 28H262C272 28 280 31 286 38L320 68 364 76C378 79 386 88 386 100V122C386 127 382 130 377 130Z',
+      windows: ['M100 66 110 36H168V66Z', 'M176 66V36H230V66Z', 'M238 66V36H260C268 36 273 38 278 44L300 66Z'],
+      wheels: [96, 314], wy: 130, door: 'M172 70V124M234 70V124',
+    },
+    van: {
+      body: 'M24 132C18 132 14 128 14 122V36C14 26 20 20 30 20H290C304 20 312 26 320 36L350 72 370 78C380 81 386 90 386 100V124C386 129 382 132 377 132Z',
+      windows: ['M28 32H96V66H28Z', 'M104 32H178V66H104Z', 'M186 32H260V66H186Z', 'M268 32H290C294 32 297 33 300 36L328 66H268Z'],
+      wheels: [88, 318], wy: 132, door: 'M182 70V126M264 70V126',
+    },
+  };
+
+  function bodyType(car) {
+    if (car.bodyType === 'moto' || (car.bodyType && SHAPES[car.bodyType])) return car.bodyType;
+    const c = (car.category || '').toLocaleLowerCase('tr');
+    if (/motor|scooter|moto/.test(c)) return 'moto';
+    if (/ticari|minivan|van/.test(c) || car.seats >= 7) return 'van';
+    if (/suv|elektrik|crossover|jeep/.test(c)) return 'suv';
+    return 'sedan';
+  }
+
+  let seq = 0;
+  // Scooter / motosiklet çizimi
+  function motoSvg(color) {
+    const wheel = x => `<circle cx="${x}" cy="128" r="30" fill="#16181f"/><circle cx="${x}" cy="128" r="15" fill="#8b93a5"/><circle cx="${x}" cy="128" r="5" fill="#3b4150"/>`;
+    return `<svg class="car-svg" viewBox="0 0 400 170" aria-hidden="true">
+      <ellipse cx="200" cy="156" rx="150" ry="7" fill="#000" opacity=".12"/>
+      ${wheel(110)}${wheel(300)}
+      <path d="M150 122H262C270 122 276 116 276 108V96C276 88 270 84 262 84H196L176 104H150C142 104 138 110 140 116Z" fill="${color}" stroke="rgba(0,0,0,.2)"/>
+      <path d="M190 84C192 72 202 66 214 66H262C272 66 278 72 276 80L274 84Z" fill="#1f2330"/>
+      <path d="M262 84 300 128" stroke="#3b4150" stroke-width="8" stroke-linecap="round"/>
+      <path d="M150 104 118 44" stroke="${color}" stroke-width="16" stroke-linecap="round"/>
+      <path d="M118 44 110 128" stroke="#3b4150" stroke-width="7" stroke-linecap="round"/>
+      <path d="M100 36H140" stroke="#1f2330" stroke-width="8" stroke-linecap="round"/>
+      <rect x="104" y="52" width="16" height="10" rx="3" fill="#fff8d6"/>
+    </svg>`;
+  }
+
+  function carSvg(car) {
+    const color = /^#[0-9a-f]{3,8}$/i.test(car.color || '') ? car.color : '#64748b';
+    if (bodyType(car) === 'moto') return motoSvg(color);
+    const s = SHAPES[bodyType(car)];
+    const id = 'cg' + (++seq);
+    const wheel = x => `
+      <circle cx="${x}" cy="${s.wy}" r="30" fill="#0f1320" opacity=".9"/>
+      <circle cx="${x}" cy="${s.wy}" r="25" fill="#16181f"/>
+      <circle cx="${x}" cy="${s.wy}" r="14" fill="url(#${id}r)"/>
+      <circle cx="${x}" cy="${s.wy}" r="4" fill="#5b6273"/>`;
+    return `<svg class="car-svg" viewBox="0 0 400 170" aria-hidden="true">
+      <defs>
+        <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+        </linearGradient>
+        <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9fb4d6"/><stop offset=".5" stop-color="#2b3650"/><stop offset="1" stop-color="#111827"/>
+        </linearGradient>
+        <radialGradient id="${id}r"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#8b93a5"/></radialGradient>
+      </defs>
+      <ellipse cx="200" cy="${s.wy + 26}" rx="180" ry="8" fill="#000" opacity=".12"/>
+      <path d="${s.body}" fill="${color}" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>
+      <path d="${s.body}" fill="url(#${id}b)"/>
+      ${s.windows.map(w => `<path d="${w}" fill="url(#${id}w)" opacity=".92"/>`).join('')}
+      <path d="${s.door}" stroke="rgba(0,0,0,.22)" stroke-width="1.5" fill="none"/>
+      <rect x="372" y="${s.wy - 34}" width="12" height="8" rx="3" fill="#fff8d6"/>
+      <rect x="16" y="${s.wy - 30}" width="8" height="10" rx="2" fill="#e11d48"/>
+      ${s.wheels.map(wheel).join('')}
+    </svg>`;
+  }
+
+  window.CarArt = { carSvg, bodyType };
+})();
+
+</script>
+  <script>
+// Rent a Car — ortak iş kuralları (müsaitlik, fiyat, doğrulama, API işleyicileri).
+// Hem Node sunucusu (server.js) hem de tarayıcıdaki demo modu (demo-api.js) aynı kodu kullanır.
+// Oturum, dosya yazma ve fotoğraf yükleme burada YOK; onları çağıran taraf yapar.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RacCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const DAY = 86400000;
+  const rnd = n => Array.from({ length: n }, () => Math.floor(Math.random() * 16).toString(16)).join('').toUpperCase();
+  const newId = prefix => prefix + Date.now().toString(36).toUpperCase() + rnd(4);
+
+  function normalizeDb(db) {
+    db.cars ||= []; db.reservations ||= []; db.blocks ||= []; db.branches ||= []; db.extras ||= [];
+    db.company ||= { name: 'Rent a Car', phone: '', email: '' };
+    db.company.currency ||= 'TRY';
+    db.admin ||= {};
+    return db;
+  }
+
+  const overlaps = (aStart, aEnd, bStart, bEnd) => aStart < bEnd && bStart < aEnd;
+  // Aracı meşgul eden durumlar
+  const BLOCKING_STATUSES = new Set(['pending', 'confirmed']);
+  const STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
+
+  function busyRanges(db, carId, { excludeReservation, excludeBlock } = {}) {
+    const res = db.reservations
+      .filter(r => r.carId === carId && BLOCKING_STATUSES.has(r.status) && r.id !== excludeReservation)
+      .map(r => ({ start: r.start, end: r.end, type: 'reservation', id: r.id }));
+    const blocks = db.blocks
+      .filter(b => b.carId === carId && b.id !== excludeBlock)
+      .map(b => ({ start: b.start, end: b.end, type: 'block', id: b.id }));
+    return [...res, ...blocks];
+  }
+
+  function conflicts(db, carId, start, end, exclude) {
+    const s = Date.parse(start), e = Date.parse(end);
+    return busyRanges(db, carId, exclude).filter(r => overlaps(s, e, Date.parse(r.start), Date.parse(r.end)));
+  }
+  const isAvailable = (db, carId, start, end) => conflicts(db, carId, start, end).length === 0;
+
+  const rentalDays = (start, end) => Math.max(1, Math.ceil((Date.parse(end) - Date.parse(start)) / DAY));
+
+  // Uzun kiralama indirimi: company.discounts = [{ minDays: 4, percent: 10 }, ...]
+  function discountFor(db, days) {
+    const list = (db.company.discounts || []).filter(d => days >= d.minDays).sort((a, b) => b.minDays - a.minDays);
+    return list[0] ? Number(list[0].percent) || 0 : 0;
+  }
+  const branchFee = (db, id) => Number((db.branches.find(b => b.id === id) || {}).fee) || 0;
+
+  // Toplam = gün × günlük fiyat (− uzun kiralama indirimi) + ek hizmetler + alış/teslim noktası ücretleri
+  function priceFor(db, car, start, end, extraIds = [], pickupBranch = null, returnBranch = null) {
+    const days = rentalDays(start, end);
+    const extras = db.extras.filter(x => extraIds.includes(x.id));
+    const base = days * car.dailyPrice;
+    const discountPct = discountFor(db, days);
+    const discount = Math.round(base * discountPct / 100);
+    const extrasTotal = extras.reduce((s, x) => s + (x.perRental ? x.pricePerDay : x.pricePerDay * days), 0);
+    const fees = branchFee(db, pickupBranch) + branchFee(db, returnBranch || pickupBranch);
+    return { days, extras: extras.map(x => x.id), discountPct, discount, fees, total: base - discount + extrasTotal + fees };
+  }
+
+  // Misafire gösterilmeyecek alanlar (plaka, iç notlar)
+  function publicCar(car) {
+    const { plate, internalNote, ...rest } = car;
+    return rest;
+  }
+
+  function validRange(start, end, { allowPast = false } = {}) {
+    const s = Date.parse(start), e = Date.parse(end);
+    if (Number.isNaN(s) || Number.isNaN(e)) return 'Geçerli alış ve teslim tarihi seçin.';
+    if (e <= s) return 'Teslim tarihi alış tarihinden sonra olmalı.';
+    if (!allowPast && s < Date.now() - 15 * 60000) return 'Alış tarihi geçmişte olamaz.';
+    return null;
+  }
+
+  function conflictMessage(db, list) {
+    const c = list[0];
+    const fmt = iso => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    if (c.type === 'block') {
+      const b = db.blocks.find(x => x.id === c.id);
+      return `Araç ${fmt(c.start)} – ${fmt(c.end)} arasında kiralamaya kapalı (${(b && b.reason) || 'bakım'}).`;
+    }
+    const r = db.reservations.find(x => x.id === c.id);
+    return `Araç ${fmt(c.start)} – ${fmt(c.end)} arasında ${(r && r.customer && r.customer.name) || 'başka bir müşteri'} adına rezerve (${c.id}).`;
+  }
+
+  const num = (v, def = 0) => (v === '' || v == null || Number.isNaN(Number(v)) ? def : Number(v));
+
+  function normalizeCar(input, existing = {}) {
+    const c = { ...existing };
+    const str = k => String(input[k] ?? existing[k] ?? '').trim();
+    Object.assign(c, {
+      brand: str('brand'), model: str('model'), category: str('category') || 'Diğer', plate: str('plate').toUpperCase(),
+      transmission: str('transmission') || 'Otomatik', fuel: str('fuel') || 'Benzin', engine: str('engine'),
+      colorName: str('colorName'), description: str('description').slice(0, 2000), internalNote: str('internalNote').slice(0, 2000),
+      color: /^#[0-9a-f]{6}$/i.test(input.color) ? input.color : (existing.color || '#64748b'),
+      bodyType: ['sedan', 'suv', 'van', 'moto'].includes(input.bodyType) ? input.bodyType : (input.bodyType === '' ? '' : (existing.bodyType || '')),
+      year: num(input.year, new Date().getFullYear()), seats: num(input.seats, 5), doors: num(input.doors, 4),
+      luggage: num(input.luggage, 2), dailyPrice: num(input.dailyPrice), deposit: num(input.deposit),
+      mileageLimit: num(input.mileageLimit), minAge: num(input.minAge, 21), minLicenseYears: num(input.minLicenseYears, 1),
+      airConditioning: input.airConditioning !== false,
+      features: Array.isArray(input.features) ? input.features.map(f => String(f).trim()).filter(Boolean).slice(0, 40) : (existing.features || []),
+      images: Array.isArray(input.images) ? input.images.filter(u => typeof u === 'string' && (/^\/uploads\/[\w.-]+$|^https?:\/\//.test(u) || /^data:image\/(png|jpe?g|webp);base64,/.test(u))).slice(0, 20) : (existing.images || []),
+      active: input.active !== false,
+    });
+    if (!c.brand || !c.model) return { error: 'Marka ve model zorunludur.' };
+    if (!(c.dailyPrice > 0)) return { error: 'Günlük fiyat 0\'dan büyük olmalı.' };
+    if (c.year < 1990 || c.year > new Date().getFullYear() + 1) return { error: 'Model yılı geçersiz.' };
+    if (c.seats < 1 || c.seats > 60) return { error: 'Koltuk sayısı geçersiz.' };
+    return { car: c };
+  }
+
+  // E-posta isteğe bağlı: KKTC'de müşteriler çoğunlukla telefon/WhatsApp ile döner
+  function normalizeCustomer(customer = {}, { emailRequired = false } = {}) {
+    const name = String(customer.name || '').trim();
+    const phone = String(customer.phone || '').trim();
+    const email = String(customer.email || '').trim();
+    if (name.length < 3) return { error: 'Ad soyad girin.' };
+    if (!/^[0-9+()\s-]{10,}$/.test(phone)) return { error: 'Geçerli bir telefon numarası girin.' };
+    if ((emailRequired || email) && !/^\S+@\S+\.\S+$/.test(email)) return { error: 'Geçerli bir e-posta girin.' };
+    return {
+      customer: {
+        name, phone, email,
+        age: customer.age != null && customer.age !== '' ? Number(customer.age) : null,
+        licenseYears: customer.licenseYears != null && customer.licenseYears !== '' ? Number(customer.licenseYears) : null,
+        flight: String(customer.flight || '').trim().slice(0, 20),
+        lang: String(customer.lang || '').slice(0, 5),
+        note: String(customer.note || '').slice(0, 500),
+      },
+    };
+  }
+
+  const slugId = s => (String(s).toLocaleLowerCase('tr').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ı/g, 'i')
+    .replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x') + '-' + rnd(4).toLowerCase();
+
+  const ok = (status, data) => ({ status, data, changed: false });
+  const saved = (status, data) => ({ status, data, changed: true });
+  const fail = (status, error) => ({ status, data: { error } });
+
+  // ------------------------------------------------------------ Misafir API
+  // parts: ['api', 'cars', id] gibi; query: URLSearchParams
+  function publicApi(db, method, parts, query, body) {
+    if (method === 'GET' && parts[1] === 'meta') {
+      const cars = db.cars.filter(c => c.active !== false);
+      const uniq = key => [...new Set(cars.map(c => c[key]).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'tr'));
+      const prices = cars.map(c => c.dailyPrice);
+      return ok(200, {
+        company: db.company, branches: db.branches,
+        categories: uniq('category'), transmissions: uniq('transmission'), fuels: uniq('fuel'), brands: uniq('brand'),
+        priceMin: prices.length ? Math.min(...prices) : 0, priceMax: prices.length ? Math.max(...prices) : 0,
+      });
+    }
+
+    if (method === 'GET' && parts[1] === 'cars' && !parts[2]) {
+      const start = query.get('start'), end = query.get('end');
+      let cars = db.cars.filter(c => c.active !== false);
+      if (start && end) {
+        const err = validRange(start, end);
+        if (err) return fail(400, err);
+        cars = cars.filter(c => isAvailable(db, c.id, start, end));
+      }
+      return ok(200, cars.map(publicCar));
+    }
+
+    if (method === 'GET' && parts[1] === 'cars' && parts[2]) {
+      const car = db.cars.find(c => c.id === parts[2] && c.active !== false);
+      if (!car) return fail(404, 'Araç bulunamadı.');
+      const busy = busyRanges(db, car.id)
+        .filter(r => Date.parse(r.end) > Date.now())
+        .map(r => ({ start: r.start, end: r.end }))
+        .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+      return ok(200, { ...publicCar(car), busy });
+    }
+
+    if (method === 'GET' && parts[1] === 'extras') return ok(200, db.extras);
+
+    if (method === 'POST' && parts[1] === 'reservations') {
+      const { carId, start, end, pickupBranch, returnBranch, extras = [] } = body;
+      const car = db.cars.find(c => c.id === carId && c.active !== false);
+      if (!car) return fail(404, 'Araç bulunamadı.');
+      const rangeErr = validRange(start, end);
+      if (rangeErr) return fail(400, rangeErr);
+      const { customer, error } = normalizeCustomer(body.customer, { emailRequired: !!db.company.emailRequired });
+      if (error) return fail(400, error);
+      if (customer.age != null && car.minAge && customer.age < car.minAge) return fail(400, `Bu araç için minimum sürücü yaşı ${car.minAge}.`);
+      if (customer.licenseYears != null && car.minLicenseYears && customer.licenseYears < car.minLicenseYears)
+        return fail(400, `Bu araç için en az ${car.minLicenseYears} yıllık ehliyet gerekir.`);
+      // Çakışma kontrolü tekrar yapılır (aynı anda iki talep gelirse ikincisi reddedilir)
+      if (!isAvailable(db, car.id, start, end))
+        return fail(409, 'Üzgünüz, bu araç seçtiğiniz tarihlerde rezerve edilmiş. Lütfen başka tarih veya araç seçin.');
+
+      const ret = returnBranch || pickupBranch || null;
+      const price = priceFor(db, car, start, end, extras, pickupBranch, ret);
+      const reservation = {
+        id: newId('R'), carId: car.id,
+        start: new Date(start).toISOString(), end: new Date(end).toISOString(),
+        pickupBranch: pickupBranch || null, returnBranch: ret,
+        days: price.days, dailyPrice: car.dailyPrice, extras: price.extras, discount: price.discount, fees: price.fees, totalPrice: price.total,
+        customer, status: 'pending', source: 'web', createdAt: new Date().toISOString(),
+      };
+      db.reservations.push(reservation);
+      return saved(201, { id: reservation.id, totalPrice: reservation.totalPrice, days: reservation.days, status: reservation.status });
+    }
+    return fail(404, 'Bulunamadı');
+  }
+
+  // ------------------------------------------------------------ Yönetici API (oturum kontrolü çağıranda)
+  function adminApi(db, method, resource, id, body) {
+    if (resource === 'data' && method === 'GET') {
+      return ok(200, { company: db.company, branches: db.branches, extras: db.extras, cars: db.cars, reservations: db.reservations, blocks: db.blocks });
+    }
+
+    if (resource === 'cars') {
+      if (method === 'POST' && !id) {
+        const { car, error } = normalizeCar(body);
+        if (error) return fail(400, error);
+        if (car.plate && db.cars.some(c => c.plate === car.plate)) return fail(400, 'Bu plaka başka bir araçta kayıtlı.');
+        car.id = newId('C'); car.createdAt = new Date().toISOString();
+        db.cars.push(car);
+        return saved(201, car);
+      }
+      const idx = db.cars.findIndex(c => c.id === id);
+      if (idx < 0) return fail(404, 'Araç bulunamadı.');
+      if (method === 'PUT') {
+        const { car, error } = normalizeCar(body, db.cars[idx]);
+        if (error) return fail(400, error);
+        if (car.plate && db.cars.some(c => c.plate === car.plate && c.id !== id)) return fail(400, 'Bu plaka başka bir araçta kayıtlı.');
+        car.updatedAt = new Date().toISOString();
+        db.cars[idx] = car;
+        return saved(200, car);
+      }
+      if (method === 'DELETE') {
+        const future = db.reservations.filter(r => r.carId === id && BLOCKING_STATUSES.has(r.status) && Date.parse(r.end) > Date.now());
+        if (future.length) return fail(409, `Bu aracın ${future.length} aktif/gelecek rezervasyonu var. Önce rezervasyonları iptal edin veya aracı pasife alın.`);
+        db.cars.splice(idx, 1);
+        db.blocks = db.blocks.filter(b => b.carId !== id);
+        return saved(200, { ok: true });
+      }
+    }
+
+    if (resource === 'reservations') {
+      if (method === 'POST' && !id) {
+        const car = db.cars.find(c => c.id === body.carId);
+        if (!car) return fail(400, 'Araç seçin.');
+        const rangeErr = validRange(body.start, body.end, { allowPast: true });
+        if (rangeErr) return fail(400, rangeErr);
+        const { customer, error } = normalizeCustomer(body.customer);
+        if (error) return fail(400, error);
+        const status = STATUSES.includes(body.status) ? body.status : 'confirmed';
+        if (BLOCKING_STATUSES.has(status)) {
+          const cl = conflicts(db, car.id, body.start, body.end);
+          if (cl.length) return fail(409, conflictMessage(db, cl));
+        }
+        const pick = body.pickupBranch || null, ret = body.returnBranch || body.pickupBranch || null;
+        const price = priceFor(db, car, body.start, body.end, body.extras || [], pick, ret);
+        const r = {
+          id: newId('R'), carId: car.id,
+          start: new Date(body.start).toISOString(), end: new Date(body.end).toISOString(),
+          pickupBranch: pick, returnBranch: ret,
+          days: price.days, dailyPrice: car.dailyPrice, extras: price.extras, discount: price.discount, fees: price.fees,
+          totalPrice: body.totalPrice != null && body.totalPrice !== '' ? num(body.totalPrice) : price.total,
+          customer, status, source: 'admin', adminNote: String(body.adminNote || '').slice(0, 1000),
+          createdAt: new Date().toISOString(),
+        };
+        db.reservations.push(r);
+        return saved(201, r);
+      }
+      const r = db.reservations.find(x => x.id === id);
+      if (!r) return fail(404, 'Rezervasyon bulunamadı.');
+      if (method === 'PATCH') {
+        const next = { ...r };
+        if (body.status) {
+          if (!STATUSES.includes(body.status)) return fail(400, 'Geçersiz durum.');
+          next.status = body.status;
+        }
+        if (body.carId) {
+          if (!db.cars.some(c => c.id === body.carId)) return fail(400, 'Araç bulunamadı.');
+          next.carId = body.carId;
+        }
+        if (body.start || body.end) {
+          const s = body.start || r.start, e = body.end || r.end;
+          const err = validRange(s, e, { allowPast: true });
+          if (err) return fail(400, err);
+          next.start = new Date(s).toISOString(); next.end = new Date(e).toISOString();
+        }
+        if (body.customer) {
+          const { customer, error } = normalizeCustomer({ ...r.customer, ...body.customer });
+          if (error) return fail(400, error);
+          next.customer = customer;
+        }
+        for (const k of ['pickupBranch', 'returnBranch']) if (k in body) next[k] = body[k] || null;
+        if ('adminNote' in body) next.adminNote = String(body.adminNote || '').slice(0, 1000);
+        if ('extras' in body) next.extras = db.extras.filter(x => (body.extras || []).includes(x.id)).map(x => x.id);
+
+        // Tarih/araç/ek hizmet/şube değiştiyse fiyat yeniden hesaplanır; yönetici elle fiyat da girebilir
+        const priceChanged = next.carId !== r.carId || next.start !== r.start || next.end !== r.end || 'extras' in body
+          || next.pickupBranch !== r.pickupBranch || next.returnBranch !== r.returnBranch;
+        if (priceChanged) {
+          const car = db.cars.find(c => c.id === next.carId);
+          const p = priceFor(db, car, next.start, next.end, next.extras || [], next.pickupBranch, next.returnBranch);
+          next.days = p.days; next.dailyPrice = car.dailyPrice; next.discount = p.discount; next.fees = p.fees; next.totalPrice = p.total;
+        }
+        if (body.totalPrice != null && body.totalPrice !== '') next.totalPrice = num(body.totalPrice);
+
+        if (BLOCKING_STATUSES.has(next.status)) {
+          const cl = conflicts(db, next.carId, next.start, next.end, { excludeReservation: r.id });
+          if (cl.length) return fail(409, conflictMessage(db, cl));
+        }
+        next.updatedAt = new Date().toISOString();
+        Object.assign(r, next);
+        return saved(200, r);
+      }
+      if (method === 'DELETE') {
+        db.reservations = db.reservations.filter(x => x.id !== id);
+        return saved(200, { ok: true });
+      }
+    }
+
+    if (resource === 'blocks') {
+      if (method === 'POST' && !id) {
+        if (!db.cars.some(c => c.id === body.carId)) return fail(400, 'Araç seçin.');
+        const err = validRange(body.start, body.end, { allowPast: true });
+        if (err) return fail(400, err);
+        const cl = conflicts(db, body.carId, body.start, body.end);
+        if (cl.length) return fail(409, conflictMessage(db, cl));
+        const b = {
+          id: newId('B'), carId: body.carId, start: new Date(body.start).toISOString(), end: new Date(body.end).toISOString(),
+          reason: String(body.reason || 'Bakım').slice(0, 200), createdAt: new Date().toISOString(),
+        };
+        db.blocks.push(b);
+        return saved(201, b);
+      }
+      if (method === 'DELETE' && id) {
+        db.blocks = db.blocks.filter(b => b.id !== id);
+        return saved(200, { ok: true });
+      }
+    }
+
+    if (resource === 'settings' && method === 'PUT') {
+      if (body.company) {
+        const c = body.company;
+        db.company = {
+          ...db.company,
+          name: String(c.name || '').trim().slice(0, 80) || db.company.name,
+          phone: String(c.phone ?? db.company.phone ?? '').trim().slice(0, 40),
+          email: String(c.email ?? db.company.email ?? '').trim().slice(0, 120),
+          whatsapp: String(c.whatsapp ?? db.company.whatsapp ?? '').replace(/\D/g, '').slice(0, 20),
+          currency: ['TRY', 'EUR', 'GBP', 'USD'].includes(c.currency) ? c.currency : db.company.currency,
+        };
+        if (Array.isArray(c.discounts)) {
+          db.company.discounts = c.discounts
+            .map(d => ({ minDays: Math.max(2, Math.round(num(d.minDays))), percent: Math.min(90, Math.max(0, num(d.percent))) }))
+            .filter(d => d.percent > 0).slice(0, 5);
+        }
+      }
+      if (Array.isArray(body.branches)) {
+        db.branches = body.branches.filter(b => String(b.name || '').trim()).map(b => ({
+          id: b.id || slugId(b.name), name: String(b.name).trim().slice(0, 80), fee: Math.max(0, num(b.fee)),
+        }));
+      }
+      if (Array.isArray(body.extras)) {
+        db.extras = body.extras.filter(x => String(x.name || '').trim()).map(x => ({
+          id: x.id || slugId(x.name), name: String(x.name).trim().slice(0, 80),
+          pricePerDay: Math.max(0, num(x.pricePerDay)), perRental: !!x.perRental,
+        }));
+      }
+      return saved(200, { company: db.company, branches: db.branches, extras: db.extras });
+    }
+
+    return fail(404, 'Bulunamadı');
+  }
+
+  return {
+    DAY, newId, normalizeDb, overlaps, busyRanges, conflicts, isAvailable, rentalDays, discountFor, priceFor,
+    publicCar, validRange, normalizeCar, normalizeCustomer, publicApi, adminApi,
+  };
+});
+
+</script>
+<script>
+window.RAC_SITE_HREF = "mels-rent-a-car.html"; window.RAC_DEMO = { key: "mels-rent-a-car", version: "2026-11-26", seed: {"company":{"name":"Mel's Rent a Car","phone":"+90 533 880 78 80","whatsapp":"905338807880","email":"","address":"Prof. Dr. Serdar Saydam Cd., 25. Sk. No:2/A, Yeni İskele","city":"İskele","currency":"EUR","open247":false,"defaultLang":"en","faq":true,"discounts":[{"minDays":4,"percent":10},{"minDays":8,"percent":20}]},"branches":[{"id":"ofis","name":"Ofis (İskele)","fee":0},{"id":"ercan","name":"Ercan Havalimanı","fee":15},{"id":"otel","name":"Otelinize teslim","fee":10}],"extras":[{"id":"baby-seat","name":"Bebek Koltuğu","pricePerDay":4},{"id":"extra-driver","name":"Ek Sürücü","pricePerDay":3},{"id":"full-insurance","name":"Tam Kasko (Muafiyetsiz)","pricePerDay":8},{"id":"south","name":"Güney'e Geçiş Sigortası","pricePerDay":25,"perRental":true}],"cars":[{"id":"yaris","brand":"Toyota","model":"Yaris","year":2022,"category":"Ekonomi","plate":"DEMO 01","transmission":"Otomatik","fuel":"Benzin","engine":"1.5","seats":5,"doors":5,"luggage":1,"color":"#c8ced6","colorName":"Gümüş","dailyPrice":30,"deposit":150,"mileageLimit":0,"minAge":21,"minLicenseYears":1,"airConditioning":true,"features":["Bluetooth","Hız Sabitleyici"],"description":"Şehir içi ve kısa yollar için ekonomik, park etmesi kolay.","description_en":"Economical and easy to park; ideal for town and short trips.","description_ru":"Экономичный и удобный для парковки — для города и коротких поездок.","images":[],"bodyType":"","active":true},{"id":"i20","brand":"Hyundai","model":"i20","year":2021,"category":"Ekonomi","plate":"DEMO 02","transmission":"Manuel","fuel":"Benzin","engine":"1.2","seats":5,"doors":5,"luggage":1,"color":"#d64545","colorName":"Kırmızı","dailyPrice":27,"deposit":150,"mileageLimit":0,"minAge":21,"minLicenseYears":1,"airConditioning":true,"features":["Bluetooth","Hız Sabitleyici"],"description":"Şehir içi ve kısa yollar için ekonomik, park etmesi kolay.","description_en":"Economical and easy to park; ideal for town and short trips.","description_ru":"Экономичный и удобный для парковки — для города и коротких поездок.","images":[],"bodyType":"","active":true},{"id":"note","brand":"Nissan","model":"Note","year":2020,"category":"Ekonomi","plate":"DEMO 03","transmission":"Otomatik","fuel":"Benzin","engine":"1.2 CVT","seats":5,"doors":5,"luggage":2,"color":"#3d6fb6","colorName":"Mavi","dailyPrice":32,"deposit":150,"mileageLimit":0,"minAge":21,"minLicenseYears":1,"airConditioning":true,"features":["Bluetooth","Hız Sabitleyici"],"description":"Şehir içi ve kısa yollar için ekonomik, park etmesi kolay.","description_en":"Economical and easy to park; ideal for town and short trips.","description_ru":"Экономичный и удобный для парковки — для города и коротких поездок.","images":[],"bodyType":"","active":true},{"id":"corolla","brand":"Toyota","model":"Corolla","year":2023,"category":"Kompakt","plate":"DEMO 04","transmission":"Otomatik","fuel":"Hibrit","engine":"1.8 Hybrid","seats":5,"doors":4,"luggage":3,"color":"#6b7280","colorName":"Gri","dailyPrice":42,"deposit":200,"mileageLimit":0,"minAge":21,"minLicenseYears":1,"airConditioning":true,"features":["Bluetooth","Geri Görüş Kamerası","Park Sensörü"],"description":"Konforlu ve geniş bagajlı; havalimanı dönüşleri ve uzun yol için iyi bir seçim.","description_en":"Comfortable with a roomy boot; good for airport runs and longer drives.","description_ru":"Комфортный, с вместительным багажником — для аэропорта и дальних поездок.","images":[],"bodyType":"sedan","active":true},{"id":"qashqai","brand":"Nissan","model":"Qashqai","year":2022,"category":"SUV","plate":"DEMO 05","transmission":"Otomatik","fuel":"Benzin","engine":"1.3 DIG-T","seats":5,"doors":5,"luggage":3,"color":"#1f2937","colorName":"Siyah","dailyPrice":55,"deposit":250,"mileageLimit":0,"minAge":23,"minLicenseYears":2,"airConditioning":true,"features":["Bluetooth","Geri Görüş Kamerası","Geniş Bagaj"],"description":"Yüksek sürüş pozisyonu, geniş iç hacim; aileler ve dağ yolları için.","description_en":"High driving position and plenty of space; for families and mountain roads.","description_ru":"Высокая посадка и много места — для семей и горных дорог.","images":[],"bodyType":"suv","active":true},{"id":"sienta","brand":"Toyota","model":"Sienta","year":2021,"category":"7+ Kişilik","plate":"DEMO 06","transmission":"Otomatik","fuel":"Hibrit","engine":"1.5 Hybrid","seats":7,"doors":5,"luggage":3,"color":"#e5e7eb","colorName":"Beyaz","dailyPrice":60,"deposit":250,"mileageLimit":0,"minAge":23,"minLicenseYears":2,"airConditioning":true,"features":["Kayar Kapı","Arka Klima","Bluetooth"],"description":"7 kişilik; kalabalık aileler ve gruplar için.","description_en":"Seven seats; for large families and groups.","description_ru":"7 мест — для больших семей и компаний.","images":[],"bodyType":"van","active":true}],"reservations":[],"blocks":[],"_sample":{"bookings":[{"car":0,"startIn":1,"days":4,"status":"confirmed","name":"Anna Petrova","phone":"+7 916 000 00 00","lang":"ru","carId":"yaris","id":"R1001"},{"car":3,"startIn":0,"days":3,"status":"confirmed","name":"James Walker","phone":"+44 7700 900000","lang":"en","flight":"TK 968","carId":"corolla","id":"R1002"},{"car":4,"startIn":6,"days":3,"status":"confirmed","name":"Mehmet Yılmaz","phone":"+90 532 000 00 00","lang":"tr","carId":"qashqai","id":"R1003"},{"car":5,"startIn":8,"days":7,"status":"confirmed","name":"Olga Ivanova","phone":"+7 925 000 00 00","lang":"ru","carId":"sienta","id":"R1004"},{"car":1,"startIn":5,"days":3,"status":"pending","name":"Sarah Collins","phone":"+44 7700 900111","lang":"en","flight":"PC 1951","note":"Ercan'dan alış, akşam uçuşu.","carId":"i20","id":"R1005"},{"car":2,"startIn":2,"days":2,"status":"pending","name":"Ayşe Demir","phone":"+90 533 000 00 00","lang":"tr","carId":"note","id":"R1006"},{"car":0,"startIn":-6,"days":4,"status":"completed","name":"Peter Smith","phone":"+44 7700 900222","lang":"en","carId":"yaris","id":"R1007"}],"blocks":[{"carId":"note","startIn":10,"days":2,"reason":"Periyodik bakım"}]}} };
+</script>
+<script>
+// Demo modu: sunucu olmadan, /api/* isteklerini tarayıcıda karşılar.
+// Veri bu tarayıcının localStorage'ında tutulur (müşteri ekranı ile yönetim paneli aynı veriyi görür).
+// Kullanım: önce window.RAC_DEMO = { key, seed } tanımlanır, sonra rac-core.js ve bu dosya yüklenir.
+(() => {
+  const cfg = window.RAC_DEMO;
+  if (!cfg) return;
+  const core = window.RacCore;
+  const KEY = 'rac-demo:' + cfg.key;
+  const SEED_VER = cfg.version || '1';
+
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (raw && raw._v === SEED_VER) return core.normalizeDb(raw);
+    } catch { /* bozuk veri: yeniden oluştur */ }
+    return reset();
+  }
+  function save(db) {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch { alert('Demo verisi bu tarayıcıda saklanamadı (yer dolu olabilir). Büyük fotoğraf yüklediyseniz daha küçük bir fotoğraf deneyin.'); }
+  }
+  function reset() {
+    const db = core.normalizeDb(JSON.parse(JSON.stringify(cfg.seed)));
+    db._v = SEED_VER;
+    // Örnek kayıtlar bugüne göre: startIn gün sonra saat 10:00, days gün sürer
+    const at = (inDays, h = 10) => { const d = new Date(); d.setHours(h, 0, 0, 0); d.setDate(d.getDate() + inDays); return d.toISOString(); };
+    const sample = db._sample || {};
+    for (const b of sample.bookings || []) {
+      const car = db.cars.find(c => c.id === b.carId);
+      if (!car) continue;
+      const start = at(b.startIn), end = at(b.startIn + b.days);
+      const pick = b.startIn % 2 ? 'ercan' : db.branches[0]?.id;
+      const p = core.priceFor(db, car, start, end, [], pick, pick);
+      db.reservations.push({
+        id: b.id, carId: car.id, start, end, pickupBranch: pick, returnBranch: pick, days: p.days, dailyPrice: car.dailyPrice,
+        extras: [], discount: p.discount, fees: p.fees, totalPrice: p.total, status: b.status, source: 'web',
+        customer: { name: b.name, phone: b.phone, email: '', age: 34, licenseYears: 10, flight: b.flight || '', lang: b.lang || '', note: b.note || '' },
+        createdAt: at(Math.min(b.startIn, 0) - 2, 15),
+      });
+    }
+    for (const [i, b] of (sample.blocks || []).entries()) {
+      db.blocks.push({ id: 'B' + (i + 1), carId: b.carId, start: at(b.startIn, 0), end: at(b.startIn + b.days, 0), reason: b.reason });
+    }
+    delete db._sample;
+    save(db);
+    return db;
+  }
+
+  const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
+  const realFetch = window.fetch.bind(window);
+
+  window.fetch = async (input, opts = {}) => {
+    const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+    const i = url.pathname.indexOf('/api/');
+    if (i < 0) return realFetch(input, opts);
+    const parts = url.pathname.slice(i + 1).split('/').filter(Boolean).map(decodeURIComponent);
+    const method = (opts.method || 'GET').toUpperCase();
+    let body = {};
+    try { body = opts.body ? JSON.parse(opts.body) : {}; } catch { return json(400, { error: 'Geçersiz JSON' }); }
+    await new Promise(r => setTimeout(r, 120)); // gerçek ağ hissi
+
+    const db = load();
+    let out;
+    if (parts[1] === 'admin') {
+      const [, , resource, id] = parts;
+      // Demoda şifre yok: panel doğrudan açılır. Gerçek kurulumda şifreli giriş vardır.
+      if (resource === 'status') return json(200, { needsSetup: false, loggedIn: true, company: db.company, demo: true });
+      if (resource === 'login' || resource === 'setup') return json(200, { ok: true });
+      if (resource === 'logout') { reset(); return json(200, { ok: true }); }
+      if (resource === 'password') return json(400, { error: 'Demoda şifre yok. Gerçek kurulumda şifre buradan değiştirilir.' });
+      if (resource === 'upload') {
+        const m = /^data:image\/(png|jpe?g|webp);base64,/.exec(String(body.data || ''));
+        if (!m) return json(400, { error: 'Sadece PNG, JPG veya WEBP yükleyebilirsiniz.' });
+        if (body.data.length > 1.5e6) return json(413, { error: 'Demoda fotoğraf en fazla ~1 MB olabilir (gerçek kurulumda 8 MB).' });
+        return json(201, { url: body.data });
+      }
+      out = core.adminApi(db, method, resource, id, body);
+    } else {
+      out = core.publicApi(db, method, parts, url.searchParams, body);
+    }
+    if (out.changed) save(db);
+    return json(out.status, out.data);
+  };
+
+  window.RacDemo = { reset };
+})();
+
+</script>
+  <script>
+// Rent a Car — Yönetim Paneli
+(() => {
+  'use strict';
+
+  // ================================================================ Yardımcılar
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CUR = () => (D && D.company && D.company.currency) || 'TRY';
+  const money = n => new Intl.NumberFormat('tr-TR', { style: 'currency', currency: CUR(), maximumFractionDigits: 0 }).format(n || 0);
+  const curSym = () => ({ TRY: '₺', EUR: '€', GBP: '£', USD: '$' })[CUR()] || CUR();
+  const perLabel = x => x.perRental ? 'kiralama başı' : 'gün';
+  // Fiyat kuralı sunucu ile aynı dosyadan gelir (rac-core.js)
+  const quote = (c, start, end, extras, pick, ret) => window.RacCore.priceFor(D, c, start, end, extras, pick, ret);
+  const pad = n => String(n).padStart(2, '0');
+  const DAY = 86400000;
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const toIso = (date, time) => new Date(`${date}T${time || '10:00'}`).toISOString();
+  const split = iso => { const d = new Date(iso); return { date: ymd(d), time: hm(d) }; };
+  const startOfDay = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const fmtDT = iso => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fmtD = iso => new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+  const fmtT = iso => new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const rentalDays = (s, e) => Math.max(1, Math.ceil((Date.parse(e) - Date.parse(s)) / DAY));
+  const overlaps = (aS, aE, bS, bE) => aS < bE && bS < aE;
+  const initials = n => String(n || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toLocaleUpperCase('tr');
+  const lower = s => String(s || '').toLocaleLowerCase('tr');
+  const dayLabel = iso => {
+    const d = startOfDay(Date.parse(iso)), t = startOfDay(Date.now());
+    const pre = d === t ? 'Bugün' : d === t + DAY ? 'Yarın' : d === t - DAY ? 'Dün' : fmtD(iso);
+    return `${pre} ${fmtT(iso)}`;
+  };
+
+  const STATUS = {
+    pending: { label: 'Onay Bekliyor' },
+    confirmed: { label: 'Onaylandı' },
+    completed: { label: 'Tamamlandı' },
+    cancelled: { label: 'İptal' },
+  };
+  const BLOCKING = new Set(['pending', 'confirmed']);
+  const stPill = s => `<span class="st st-${s}">${STATUS[s]?.label || s}</span>`;
+
+  const I = {
+    grid: '<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v5h-8zM3 13h8v8H3zm10-3h8v11h-8z"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm12 8H5v9h14z"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M4 5h2v2H4zm4 0h12v2H8zm-4 6h2v2H4zm4 0h12v2H8zm-4 6h2v2H4zm4 0h12v2H8z"/></svg>',
+    car: '<svg viewBox="0 0 24 24"><path d="M5 11 6.5 6.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1v-4a2 2 0 0 1 2-2zm2.1 0h9.8l-1.2-3.6a.6.6 0 0 0-.5-.4H8.8a.6.6 0 0 0-.5.4zM7 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>',
+    wrench: '<svg viewBox="0 0 24 24"><path d="M22 6.5a5.5 5.5 0 0 1-7.6 5.1L6 20a2.1 2.1 0 0 1-3-3l8.4-8.4A5.5 5.5 0 0 1 17.5 1l-3.3 3.3.5 3 3 .5L21 4.5c.6.6 1 1.3 1 2z"/></svg>',
+    gear: '<svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.8 1.7 1L11 21h4l.4-2.9c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>',
+    logout: '<svg viewBox="0 0 24 24"><path d="M10 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9v-2h9V5h-9zm-.5 4.5L11 9l-2 2h8v2H9l2 2-1.5 1.5L5 12z"/></svg>',
+    external: '<svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>',
+    edit: '<svg viewBox="0 0 24 24"><path d="M4 17.2V20h2.8L17 9.8 14.2 7zM19.7 7.1a1 1 0 0 0 0-1.4l-1.4-1.4a1 1 0 0 0-1.4 0l-1.3 1.3L18.4 8.4z"/></svg>',
+    trash: '<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4zm-3 5h12l-1 13H7zm4 2v9h1.5v-9zm3.5 0v9H15v-9z"/></svg>',
+    phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7L4 7v10h16V7z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 0 20 9.9 9.9 0 0 1-4.9-1.3L2 22l1.3-5A10 10 0 0 1 12 2zm-3 5.5c-.3 0-.7.1-1 .5-.4.4-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6 0 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4l-.5-.3-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4a8.5 8.5 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5L9.6 8c-.2-.5-.4-.5-.6-.5z"/></svg>',
+    menu: '<svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>',
+    money: '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zm9 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 8v2a2 2 0 0 0 2-2zm12 0a2 2 0 0 0 2 2V8zM5 14v2h2a2 2 0 0 0-2-2zm14 0a2 2 0 0 0-2 2h2z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 5h-2v6l5 3 1-1.7-4-2.3z"/></svg>',
+    key: '<svg viewBox="0 0 24 24"><path d="M7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm5.6-4A6 6 0 1 0 12.6 14H16v3h3v-3h2v-4z"/></svg>',
+    chart: '<svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3zm4 10h3v4H7zm5-5h3v9h-3zm5-3h3v12h-3z"/></svg>',
+  };
+
+  // ================================================================ API
+  async function api(path, method = 'GET', body) {
+    const opts = { method, credentials: 'same-origin', headers: {} };
+    if (method !== 'GET') { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body ?? {}); }
+    const res = await fetch(path, opts);
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && !/\/(login|setup|status)$/.test(path)) {
+      renderAuth('login');
+      throw new Error('Oturumunuz sona erdi, lütfen tekrar giriş yapın.');
+    }
+    if (!res.ok) throw Object.assign(new Error(data.error || 'Bir hata oluştu'), { status: res.status });
+    return data;
+  }
+
+  // ================================================================ Bildirim & modal
+  function toast(msg, type = '', onClick) {
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.innerHTML = (type === 'ok' ? I.check : type === 'err' ? I.x : '') + `<span>${esc(msg)}</span>`;
+    if (onClick) t.addEventListener('click', () => { onClick(); t.remove(); });
+    $('#toasts').appendChild(t);
+    setTimeout(() => t.remove(), type === 'info' ? 9000 : 3500);
+  }
+
+  function modal({ title = '', body = '', foot = '', size = '' }) {
+    const el = document.createElement('div');
+    el.className = 'modal ' + size;
+    el.innerHTML = `<div class="modal-backdrop" data-close></div>
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        ${title ? `<div class="modal-head">${title}<button type="button" class="btn btn-ghost btn-icon x" data-close aria-label="Kapat">${I.x}</button></div>` : ''}
+        <div class="modal-content">${body}</div>
+        ${foot ? `<div class="modal-foot">${foot}</div>` : ''}
+      </div>`;
+    document.body.appendChild(el);
+    document.body.classList.add('lock');
+    el.close = () => { el.remove(); if (!$('.modal')) document.body.classList.remove('lock'); };
+    el.addEventListener('click', e => { if (e.target.closest('[data-close]')) el.close(); });
+    return el;
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal').at(-1)?.close(); });
+
+  function confirmBox(message, { title = 'Emin misiniz?', ok = 'Onayla', danger = false } = {}) {
+    return new Promise(resolve => {
+      const m = modal({
+        size: 'small', title: `<h2>${esc(title)}</h2>`, body: `<p style="margin:0;color:var(--ink-2)">${esc(message)}</p>`,
+        foot: `<button class="btn" data-close>Vazgeç</button><button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="cfOk">${esc(ok)}</button>`,
+      });
+      let done = false;
+      const finish = v => { if (!done) { done = true; resolve(v); } };
+      $('#cfOk', m).addEventListener('click', () => { finish(true); m.close(); });
+      const close = m.close; m.close = () => { finish(false); close(); };
+    });
+  }
+
+  // ================================================================ Veri
+  let D = null;          // { company, branches, extras, cars, reservations, blocks }
+  let company = { name: 'Rent a Car' };
+  let seenPending = null;
+  let pollTimer = null;
+
+  async function load() {
+    D = await api('/api/admin/data');
+    company = D.company;
+    updateBadges();
+  }
+  async function refresh() { await load(); rerender(); }
+
+  const car = id => D.cars.find(c => c.id === id);
+  const carLabel = id => { const c = car(id); return c ? `${c.brand} ${c.model}` : 'Silinmiş araç'; };
+  const branchName = id => D.branches.find(b => b.id === id)?.name || '—';
+
+  function busyList(carId, { exRes, exBlock } = {}) {
+    return [
+      ...D.reservations.filter(r => r.carId === carId && BLOCKING.has(r.status) && r.id !== exRes)
+        .map(r => ({ s: Date.parse(r.start), e: Date.parse(r.end), type: 'reservation', ref: r })),
+      ...D.blocks.filter(b => b.carId === carId && b.id !== exBlock)
+        .map(b => ({ s: Date.parse(b.start), e: Date.parse(b.end), type: 'block', ref: b })),
+    ];
+  }
+  function findConflict(carId, start, end, ex) {
+    const s = Date.parse(start), e = Date.parse(end);
+    return busyList(carId, ex).find(x => overlaps(s, e, x.s, x.e));
+  }
+  function conflictText(c) {
+    if (!c) return '';
+    return c.type === 'block'
+      ? `Araç ${fmtDT(c.ref.start)} – ${fmtDT(c.ref.end)} arasında kiralamaya kapalı (${c.ref.reason}).`
+      : `Araç ${fmtDT(c.ref.start)} – ${fmtDT(c.ref.end)} arasında ${c.ref.customer?.name || ''} adına rezerve (${c.ref.id}).`;
+  }
+  function carStateNow(c) {
+    if (c.active === false) return 'inactive';
+    const now = Date.now();
+    const hit = busyList(c.id).find(x => x.s <= now && x.e > now);
+    return !hit ? 'free' : hit.type === 'block' ? 'block' : 'rented';
+  }
+  const STATE_LABEL = { free: 'Müsait', rented: 'Kirada', block: 'Bakımda', inactive: 'Pasif' };
+  const statePill = st => `<span class="st st-${st}">${STATE_LABEL[st]}</span>`;
+
+  function updateBadges() {
+    const n = D.reservations.filter(r => r.status === 'pending').length;
+    const el = $('#pendingCount');
+    if (el) el.textContent = n || '';
+    document.title = (n ? `(${n}) ` : '') + 'Yönetim Paneli — ' + company.name;
+  }
+
+  // ================================================================ Giriş
+  async function boot() {
+    let st;
+    try { st = await api('/api/admin/status'); }
+    catch { $('#root').innerHTML = '<div class="empty-mini">Sunucuya bağlanılamadı.</div>'; return; }
+    company = st.company || company;
+    if (st.needsSetup) renderAuth('setup');
+    else if (st.loggedIn) startApp();
+    else renderAuth('login');
+  }
+
+  function renderAuth(mode) {
+    clearInterval(pollTimer);
+    $$('.modal').forEach(m => m.remove());
+    document.body.classList.remove('lock');
+    const setup = mode === 'setup';
+    $('#root').innerHTML = `
+      <div class="auth">
+        <form class="auth-card" id="authForm" novalidate>
+          <div class="logo"><span class="logo-mark">${esc(initials(company.name)[0])}</span>${esc(company.name)}</div>
+          <div>
+            <h1>${setup ? 'Yönetici şifresi oluşturun' : 'Yönetim paneline giriş'}</h1>
+            <p>${setup ? 'İlk kurulum: panele girerken kullanacağınız şifreyi belirleyin (en az 8 karakter).' : 'Devam etmek için şifrenizi girin.'}</p>
+          </div>
+          <div class="field"><label for="pw">Şifre</label><input type="password" id="pw" autocomplete="${setup ? 'new-password' : 'current-password'}" autofocus></div>
+          ${setup ? '<div class="field"><label for="pw2">Şifre (tekrar)</label><input type="password" id="pw2" autocomplete="new-password"></div>' : ''}
+          <p class="form-error" id="authErr"></p>
+          <button class="btn btn-primary" style="padding:12px">${setup ? 'Oluştur ve Giriş Yap' : 'Giriş Yap'}</button>
+          <a href="${esc(window.RAC_SITE_HREF || "/")}" class="muted" style="text-align:center;font-size:13px">← Siteye dön</a>
+        </form>
+      </div>`;
+    $('#authForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = $('#authErr'); err.textContent = '';
+      const pw = $('#pw').value;
+      if (setup) {
+        if (pw.length < 8) return void (err.textContent = 'Şifre en az 8 karakter olmalı.');
+        if (pw !== $('#pw2').value) return void (err.textContent = 'Şifreler eşleşmiyor.');
+      }
+      try {
+        await api(setup ? '/api/admin/setup' : '/api/admin/login', 'POST', { password: pw });
+        startApp();
+      } catch (ex) { err.textContent = ex.message; }
+    });
+  }
+
+  // ================================================================ Kabuk & yönlendirme
+  const VIEWS = {};
+  let current = 'overview';
+
+  async function startApp() {
+    $('#root').innerHTML = '<div class="boot-loader"></div>';
+    try { await load(); } catch (e) { toast(e.message, 'err'); return; }
+    seenPending = new Set(D.reservations.filter(r => r.status === 'pending').map(r => r.id));
+    renderShell();
+    route();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(poll, 30000);
+  }
+
+  function renderShell() {
+    const nav = [
+      ['overview', 'Genel Bakış', I.grid], ['calendar', 'Doluluk Takvimi', I.calendar],
+      ['reservations', 'Rezervasyonlar', I.list], ['cars', 'Araçlar', I.car],
+      ['blocks', 'Bakım & Kapatma', I.wrench], ['settings', 'Ayarlar', I.gear],
+    ];
+    $('#root').innerHTML = `
+      <div class="app">
+        <aside class="sidebar" id="sidebar">
+          <div class="logo"><span class="logo-mark">${esc(initials(company.name)[0])}</span><div><span id="sbName">${esc(company.name)}</span><small>Yönetim Paneli</small></div></div>
+          ${nav.map(([k, l, ic]) => `<a class="nav-item" href="#/${k}" data-nav="${k}">${ic}<span>${l}</span>${k === 'reservations' ? '<span class="count" id="pendingCount"></span>' : ''}</a>`).join('')}
+          <div class="sidebar-foot">
+            <a class="nav-item" href="${esc(window.RAC_SITE_HREF || "/")}" target="_blank" rel="noopener">${I.external}<span>Siteyi Görüntüle</span></a>
+            <a class="nav-item" href="#" id="logout">${I.logout}<span>Çıkış Yap</span></a>
+          </div>
+        </aside>
+        <div class="main">
+          <header class="topbar">
+            <button class="btn btn-ghost btn-icon menu-btn" id="menuBtn" aria-label="Menü">${I.menu}</button>
+            <h1 id="pageTitle"></h1>
+            <div class="actions" id="topActions"></div>
+          </header>
+          <div class="view" id="view"></div>
+        </div>
+      </div>`;
+    $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+    $('#logout').addEventListener('click', async e => {
+      e.preventDefault();
+      await api('/api/admin/logout', 'POST').catch(() => {});
+      renderAuth('login');
+    });
+    updateBadges();
+  }
+
+  function route() {
+    const name = (location.hash.match(/^#\/(\w+)/) || [])[1];
+    current = VIEWS[name] ? name : 'overview';
+    $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === current));
+    $('#sidebar')?.classList.remove('open');
+    rerender();
+  }
+  addEventListener('hashchange', () => { if (D && $('#view')) route(); });
+
+  function rerender() {
+    if (!$('#view')) return;
+    const v = VIEWS[current];
+    $('#pageTitle').textContent = v.title;
+    $('#topActions').innerHTML = '';
+    // Eski görünümün olay dinleyicileri birikmesin diye #view temiz bir kopyayla değiştirilir
+    const old = $('#view');
+    old.replaceWith(old.cloneNode(false));
+    v.render();
+  }
+  function setActions(html, bind) { $('#topActions').innerHTML = html; bind?.($('#topActions')); }
+
+  async function poll() {
+    try {
+      const prev = seenPending;
+      await load();
+      const fresh = D.reservations.filter(r => r.status === 'pending' && !prev.has(r.id));
+      fresh.forEach(r => toast(`Yeni rezervasyon talebi: ${r.customer?.name} — ${carLabel(r.carId)}`, 'info', () => openReservation(r.id)));
+      seenPending = new Set(D.reservations.filter(r => r.status === 'pending').map(r => r.id));
+      const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if (fresh.length && !$('.modal') && !typing) rerender();
+    } catch { /* sessiz */ }
+  }
+
+  // ================================================================ Genel Bakış
+  VIEWS.overview = {
+    title: 'Genel Bakış',
+    render() {
+      setActions(`<button class="btn btn-primary" id="aNew">${I.plus}<span>Yeni Rezervasyon</span></button>`,
+        el => $('#aNew', el).onclick = () => openReservationForm());
+      const now = Date.now();
+      const active = D.cars.filter(c => c.active !== false);
+      const states = D.cars.map(c => carStateNow(c));
+      const rented = states.filter(s => s === 'rented').length;
+      const inBlock = states.filter(s => s === 'block').length;
+      const pending = D.reservations.filter(r => r.status === 'pending').sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+      const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+      const m1 = new Date(m0.getFullYear(), m0.getMonth() + 1, 1);
+      const monthRes = D.reservations.filter(r => ['confirmed', 'completed'].includes(r.status) && Date.parse(r.start) >= m0 && Date.parse(r.start) < m1);
+      const revenue = monthRes.reduce((s, r) => s + (r.totalPrice || 0), 0);
+      let busyMs = 0;
+      const wS = now, wE = now + 30 * DAY;
+      active.forEach(c => D.reservations.filter(r => r.carId === c.id && BLOCKING.has(r.status)).forEach(r => {
+        const s = Math.max(wS, Date.parse(r.start)), e = Math.min(wE, Date.parse(r.end));
+        if (e > s) busyMs += e - s;
+      }));
+      const occ = active.length ? Math.round(busyMs / (active.length * 30 * DAY) * 100) : 0;
+      const t0 = startOfDay(now), t2 = t0 + 2 * DAY;
+      const pickups = D.reservations.filter(r => BLOCKING.has(r.status) && Date.parse(r.start) >= t0 && Date.parse(r.start) < t2).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+      const returns = D.reservations.filter(r => BLOCKING.has(r.status) && Date.parse(r.end) >= t0 && Date.parse(r.end) < t2).sort((a, b) => Date.parse(a.end) - Date.parse(b.end));
+      const overdue = D.reservations.filter(r => r.status === 'confirmed' && Date.parse(r.end) < now);
+
+      const kpi = (icon, color, label, value, sub, extra = '') => `
+        <div class="panel kpi">
+          <div class="k-label"><span class="k-icon" style="background:${color}1a;color:${color}">${icon}</span>${label}</div>
+          <strong>${value}</strong><div class="k-sub">${sub}</div>${extra}
+        </div>`;
+      const resItem = (r, when) => `
+        <div class="list-item" data-res="${esc(r.id)}">
+          <div class="avatar">${esc(initials(r.customer?.name))}</div>
+          <div class="li-main"><strong>${esc(r.customer?.name)}</strong><span>${esc(carLabel(r.carId))} · ${esc(when)}</span></div>
+          ${stPill(r.status)}
+        </div>`;
+
+      $('#view').innerHTML = `
+        <div class="kpis">
+          ${kpi(I.car, '#5b5bf7', 'Filo', `${active.length}<small class="muted" style="font-size:14px"> / ${D.cars.length}</small>`, `${D.cars.length - active.length} pasif araç`)}
+          ${kpi(I.key, '#0ea5e9', 'Şu An Kirada', rented, `${active.length - rented - inBlock} müsait · ${inBlock} bakımda`)}
+          ${kpi(I.clock, '#f59e0b', 'Onay Bekleyen', pending.length, pending.length ? 'Yanıt bekliyor' : 'Bekleyen talep yok')}
+          ${kpi(I.money, '#10b981', 'Bu Ay Ciro', money(revenue), `${monthRes.length} rezervasyon`)}
+          ${kpi(I.chart, '#7c3aed', 'Doluluk (30 gün)', '%' + occ, 'Önümüzdeki 30 gün', `<div class="meter"><i style="width:${Math.min(occ, 100)}%"></i></div>`)}
+        </div>
+
+        ${overdue.length ? `<div class="notice bad">⚠ ${overdue.length} rezervasyonun teslim zamanı geçti ama hâlâ "Onaylandı" durumunda. Araç teslim alındıysa "Tamamlandı" olarak işaretleyin.
+          <a href="#/reservations" class="btn btn-sm" style="margin-left:auto" id="showOverdue">Göster</a></div>` : ''}
+
+        <div class="cols">
+          <div class="panel">
+            <div class="panel-head"><h3>Onay Bekleyen Talepler</h3><a href="#/reservations" class="btn btn-sm btn-ghost" id="allPending">Tümü →</a></div>
+            <div class="list">
+              ${pending.length ? pending.slice(0, 8).map(r => `
+                <div class="list-item" data-res="${esc(r.id)}">
+                  <div class="avatar">${esc(initials(r.customer?.name))}</div>
+                  <div class="li-main"><strong>${esc(r.customer?.name)} <span class="mono muted">${esc(r.id)}</span></strong>
+                    <span>${esc(carLabel(r.carId))} · ${esc(fmtD(r.start))} → ${esc(fmtD(r.end))} · ${r.days} gün · ${money(r.totalPrice)}</span></div>
+                  <button class="btn btn-sm btn-soft-danger" data-act="cancelled" data-id="${esc(r.id)}">Reddet</button>
+                  <button class="btn btn-sm btn-success" data-act="confirmed" data-id="${esc(r.id)}">${I.check} Onayla</button>
+                </div>`).join('') : '<div class="empty-mini">🎉 Bekleyen talep yok</div>'}
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div class="panel">
+              <div class="panel-head"><h3>Bugün & Yarın Teslim Edilecek</h3><span class="muted">${pickups.length}</span></div>
+              <div class="list">${pickups.length ? pickups.map(r => resItem(r, dayLabel(r.start) + ' · ' + branchName(r.pickupBranch))).join('') : '<div class="empty-mini">Planlanmış teslim yok</div>'}</div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Bugün & Yarın Geri Dönecek</h3><span class="muted">${returns.length}</span></div>
+              <div class="list">${returns.length ? returns.map(r => resItem(r, dayLabel(r.end) + ' · ' + branchName(r.returnBranch))).join('') : '<div class="empty-mini">Planlanmış dönüş yok</div>'}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Filo Durumu (şu an)</h3><a href="#/calendar" class="btn btn-sm btn-ghost">Takvimi aç →</a></div>
+          <div class="panel-body fleet">
+            ${D.cars.map((c, i) => `<a class="fleet-item" href="#/cars" data-car="${esc(c.id)}"><strong>${esc(c.brand)} ${esc(c.model)}</strong><span class="muted">${esc(c.plate || '')}</span><span style="margin-top:4px">${statePill(states[i])}</span></a>`).join('') || '<div class="empty-mini">Henüz araç eklenmedi</div>'}
+          </div>
+        </div>`;
+
+      $('#view').addEventListener('click', async e => {
+        const act = e.target.closest('[data-act]');
+        if (act) { e.stopPropagation(); return setStatus(act.dataset.id, act.dataset.act); }
+        const item = e.target.closest('[data-res]');
+        if (item) openReservation(item.dataset.res);
+      });
+      $('#allPending')?.addEventListener('click', () => { resState.status = 'pending'; resState.when = 'all'; });
+      $('#showOverdue')?.addEventListener('click', () => { resState.status = 'confirmed'; resState.when = 'past'; });
+    },
+  };
+
+  // ================================================================ Doluluk takvimi
+  const calState = { start: startOfDay(Date.now()) - DAY, days: 14 };
+
+  VIEWS.calendar = {
+    title: 'Doluluk Takvimi',
+    render() {
+      setActions(`
+        <button class="btn" id="aBlock">${I.wrench}<span>Bakım Ekle</span></button>
+        <button class="btn btn-primary" id="aNew">${I.plus}<span>Yeni Rezervasyon</span></button>`, el => {
+        $('#aNew', el).onclick = () => openReservationForm();
+        $('#aBlock', el).onclick = () => openBlockForm();
+      });
+      const { start: rS, days } = calState;
+      const rE = rS + days * DAY;
+      const now = Date.now();
+      const pct = t => (t - rS) / (rE - rS) * 100;
+      const dayCols = Array.from({ length: days }, (_, i) => {
+        const d = new Date(rS + i * DAY);
+        const cls = ['tl-day'];
+        if (d.getDay() === 0 || d.getDay() === 6) cls.push('weekend');
+        if (startOfDay(now) === startOfDay(d.getTime())) cls.push('today');
+        return `<div class="${cls.join(' ')}">${d.toLocaleDateString('tr-TR', { weekday: 'short' })}<strong>${d.getDate()}</strong></div>`;
+      }).join('');
+      const cars = [...D.cars].sort((a, b) => (b.active !== false) - (a.active !== false) || a.brand.localeCompare(b.brand, 'tr'));
+
+      const rows = cars.map(c => {
+        const items = [
+          ...D.reservations.filter(r => r.carId === c.id && r.status !== 'cancelled').map(r => ({ s: Date.parse(r.start), e: Date.parse(r.end), cls: r.status, attr: `data-res="${esc(r.id)}"`, label: r.customer?.name, sub: `${fmtD(r.start)} ${fmtT(r.start)} → ${fmtD(r.end)} ${fmtT(r.end)}`, title: `${r.customer?.name} · ${STATUS[r.status].label}` })),
+          ...D.blocks.filter(b => b.carId === c.id).map(b => ({ s: Date.parse(b.start), e: Date.parse(b.end), cls: 'block', attr: `data-block="${esc(b.id)}"`, label: '🔧 ' + b.reason, sub: `${fmtD(b.start)} → ${fmtD(b.end)}`, title: b.reason })),
+        ].filter(x => overlaps(x.s, x.e, rS, rE));
+        const bars = items.map(x => {
+          const l = Math.max(0, pct(x.s)), r = Math.min(100, pct(x.e));
+          const cls = ['tl-bar', x.cls, x.s < rS ? 'clip-l' : '', x.e > rE ? 'clip-r' : ''].join(' ');
+          return `<div class="${cls}" ${x.attr} style="left:${l}%;width:${Math.max(r - l, .6)}%" title="${esc(x.title)}">${esc(x.label)}<small>${esc(x.sub)}</small></div>`;
+        }).join('');
+        const nowLine = now >= rS && now < rE ? `<div class="tl-now" style="left:${pct(now)}%"></div>` : '';
+        return `<div class="tl-row">
+          <div class="tl-car"><strong>${esc(c.brand)} ${esc(c.model)}</strong><span>${esc(c.plate || '')} ${c.active === false ? '· Pasif' : ''}</span></div>
+          <div class="tl-track ${c.active === false ? 'inactive' : ''}" data-car="${esc(c.id)}">${nowLine}${bars}</div>
+        </div>`;
+      }).join('');
+
+      const rangeLabel = `${new Date(rS).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })} – ${new Date(rE - DAY).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      $('#view').innerHTML = `
+        <div class="tl-controls">
+          <button class="btn btn-icon" data-shift="-1" aria-label="Geri">‹</button>
+          <button class="btn" data-today>Bugün</button>
+          <button class="btn btn-icon" data-shift="1" aria-label="İleri">›</button>
+          <span class="range-label">${rangeLabel}</span>
+          <div class="tabs">${[7, 14, 30].map(n => `<button class="tab ${n === days ? 'active' : ''}" data-days="${n}">${n} gün</button>`).join('')}</div>
+          <div class="tl-legend">
+            <span><i style="background:#f59e0b"></i>Onay bekliyor</span>
+            <span><i style="background:#5b5bf7"></i>Onaylandı</span>
+            <span><i style="background:#10b981"></i>Tamamlandı</span>
+            <span><i style="background:#6b7280"></i>Bakım / Kapalı</span>
+          </div>
+        </div>
+        <div class="panel timeline">
+          <div class="tl" style="--days:${days}">
+            <div class="tl-head"><div class="tl-car" style="background:#fafbfe"><span>Araç</span></div><div class="tl-days">${dayCols}</div></div>
+            ${rows || '<div class="empty-mini">Henüz araç eklenmedi</div>'}
+          </div>
+        </div>
+        <p class="muted" style="margin:0;font-size:12.5px">İpucu: Boş bir alana tıklayarak o araç ve gün için hızlıca rezervasyon oluşturabilirsiniz.</p>`;
+
+      $$('[data-shift]').forEach(b => b.onclick = () => { calState.start += Number(b.dataset.shift) * Math.max(7, Math.floor(days / 2)) * DAY; rerender(); });
+      $('[data-today]').onclick = () => { calState.start = startOfDay(Date.now()) - DAY; rerender(); };
+      $$('[data-days]').forEach(b => b.onclick = () => { calState.days = Number(b.dataset.days); rerender(); });
+      $('#view').addEventListener('click', e => {
+        const bar = e.target.closest('.tl-bar');
+        if (bar) return bar.dataset.res ? openReservation(bar.dataset.res) : openBlock(bar.dataset.block);
+        const track = e.target.closest('.tl-track');
+        if (!track) return;
+        if (track.classList.contains('inactive')) return toast('Bu araç pasif. Önce Araçlar sayfasından aktif edin.', 'err');
+        const rect = track.getBoundingClientRect();
+        const idx = Math.floor((e.clientX - rect.left) / rect.width * days);
+        const day = new Date(rS + idx * DAY);
+        const s = ymd(day);
+        openReservationForm(null, { carId: track.dataset.car, start: toIso(s, '10:00'), end: toIso(ymd(new Date(day.getTime() + 1.5 * DAY)), '10:00') });
+      });
+    },
+  };
+
+  // ================================================================ Rezervasyonlar
+  const resState = { q: '', status: 'all', when: 'upcoming' };
+
+  VIEWS.reservations = {
+    title: 'Rezervasyonlar',
+    render() {
+      setActions(`<button class="btn btn-primary" id="aNew">${I.plus}<span>Yeni Rezervasyon</span></button>`,
+        el => $('#aNew', el).onclick = () => openReservationForm());
+      $('#view').innerHTML = `
+        <div class="toolbar">
+          <div class="search field">${I.search}<input class="input" id="rq" placeholder="İsim, telefon, rezervasyon no, plaka..." value="${esc(resState.q)}"></div>
+          <div class="tabs" id="rTabs"></div>
+          <select class="input" id="rWhen" style="width:auto">
+            <option value="upcoming">Aktif & yaklaşan</option>
+            <option value="past">Geçmiş</option>
+            <option value="all">Tümü</option>
+          </select>
+        </div>
+        <div class="panel table-wrap" id="rTable"></div>`;
+      $('#rWhen').value = resState.when;
+      const draw = () => {
+        const now = Date.now();
+        const q = lower(resState.q.trim());
+        let list = D.reservations.filter(r => {
+          if (resState.when === 'upcoming' && Date.parse(r.end) < now) return false;
+          if (resState.when === 'past' && Date.parse(r.end) >= now) return false;
+          if (!q) return true;
+          const c = car(r.carId) || {};
+          return [r.id, r.customer?.name, r.customer?.phone, r.customer?.email, c.brand, c.model, c.plate].some(v => lower(v).includes(q));
+        });
+        const counts = { all: list.length };
+        Object.keys(STATUS).forEach(s => { counts[s] = list.filter(r => r.status === s).length; });
+        $('#rTabs').innerHTML = [['all', 'Tümü'], ...Object.entries(STATUS).map(([k, v]) => [k, v.label])]
+          .map(([k, l]) => `<button class="tab ${resState.status === k ? 'active' : ''}" data-st="${k}">${l}<span class="n">${counts[k]}</span></button>`).join('');
+        if (resState.status !== 'all') list = list.filter(r => r.status === resState.status);
+        list.sort(resState.when === 'past' ? (a, b) => Date.parse(b.start) - Date.parse(a.start) : (a, b) => Date.parse(a.start) - Date.parse(b.start));
+
+        $('#rTable').innerHTML = list.length ? `
+          <table>
+            <thead><tr><th>Rezervasyon</th><th>Müşteri</th><th>Araç</th><th>Tarihler</th><th>Tutar</th><th>Durum</th><th></th></tr></thead>
+            <tbody>${list.map(r => {
+              const c = car(r.carId);
+              const late = r.status === 'confirmed' && Date.parse(r.end) < now;
+              return `<tr data-res="${esc(r.id)}">
+                <td><span class="mono">${esc(r.id)}</span><span class="sub">${r.source === 'admin' ? 'Panelden' : 'Web sitesi'} · ${esc(fmtD(r.createdAt))}</span></td>
+                <td><strong>${esc(r.customer?.name)}</strong><span class="sub">${esc(r.customer?.phone)}</span></td>
+                <td>${esc(carLabel(r.carId))}<span class="sub">${esc(c?.plate || '')}</span></td>
+                <td>${esc(fmtD(r.start))} ${esc(fmtT(r.start))} → ${esc(fmtD(r.end))} ${esc(fmtT(r.end))}<span class="sub">${r.days} gün · ${esc(branchName(r.pickupBranch))}</span></td>
+                <td><strong>${money(r.totalPrice)}</strong></td>
+                <td>${stPill(r.status)}${late ? '<span class="sub" style="color:var(--danger)">Teslim süresi geçti</span>' : ''}</td>
+                <td class="actions">
+                  ${r.status === 'pending' ? `<button class="btn btn-sm btn-soft-danger" data-act="cancelled" data-id="${esc(r.id)}">Reddet</button><button class="btn btn-sm btn-success" data-act="confirmed" data-id="${esc(r.id)}">Onayla</button>` : ''}
+                  ${r.status === 'confirmed' && Date.parse(r.start) <= now ? `<button class="btn btn-sm" data-act="completed" data-id="${esc(r.id)}">${I.check} Tamamla</button>` : ''}
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table>` : '<div class="empty-mini">Bu kriterlere uygun rezervasyon yok</div>';
+      };
+      draw();
+      $('#rq').addEventListener('input', e => { resState.q = e.target.value; draw(); });
+      $('#rWhen').addEventListener('change', e => { resState.when = e.target.value; draw(); });
+      $('#rTabs').addEventListener('click', e => { const t = e.target.closest('[data-st]'); if (t) { resState.status = t.dataset.st; draw(); } });
+      $('#rTable').addEventListener('click', e => {
+        const act = e.target.closest('[data-act]');
+        if (act) return setStatus(act.dataset.id, act.dataset.act);
+        const row = e.target.closest('[data-res]');
+        if (row) openReservation(row.dataset.res);
+      });
+    },
+  };
+
+  async function setStatus(id, status) {
+    const r = D.reservations.find(x => x.id === id);
+    if (!r) return;
+    if (status === 'cancelled') {
+      const ok = await confirmBox(`${r.customer?.name} adlı müşterinin ${carLabel(r.carId)} rezervasyonu ${r.status === 'pending' ? 'reddedilecek' : 'iptal edilecek'}. Araç bu tarihler için tekrar kiralanabilir olur.`,
+        { title: r.status === 'pending' ? 'Talebi reddet' : 'Rezervasyonu iptal et', ok: r.status === 'pending' ? 'Reddet' : 'İptal Et', danger: true });
+      if (!ok) return false;
+    }
+    try {
+      await api('/api/admin/reservations/' + encodeURIComponent(id), 'PATCH', { status });
+      toast({ confirmed: 'Rezervasyon onaylandı', cancelled: 'Rezervasyon iptal edildi', completed: 'Rezervasyon tamamlandı', pending: 'Rezervasyon yeniden açıldı' }[status], 'ok');
+      await refresh();
+      return true;
+    } catch (e) { toast(e.message, 'err'); return false; }
+  }
+
+  function waLink(phone) {
+    let d = String(phone || '').replace(/\D/g, '');
+    if (d.startsWith('0')) d = '9' + d;
+    else if (d.length === 10 && d.startsWith('5')) d = '90' + d;
+    return 'https://wa.me/' + d;
+  }
+
+  function openReservation(id) {
+    const r = D.reservations.find(x => x.id === id);
+    if (!r) return toast('Rezervasyon bulunamadı', 'err');
+    const c = car(r.carId);
+    const cu = r.customer || {};
+    const extras = (r.extras || []).map(eid => D.extras.find(x => x.id === eid)).filter(Boolean);
+    const autoQ = c ? quote(c, r.start, r.end, r.extras || [], r.pickupBranch, r.returnBranch) : null;
+    const now = Date.now();
+    const statusBtns = {
+      pending: `<button class="btn btn-soft-danger" data-s="cancelled">Reddet</button><button class="btn btn-success" data-s="confirmed">${I.check} Onayla</button>`,
+      confirmed: `<button class="btn btn-soft-danger" data-s="cancelled">İptal Et</button>${Date.parse(r.start) <= now ? `<button class="btn btn-success" data-s="completed">${I.check} Tamamlandı</button>` : ''}`,
+      cancelled: `<button class="btn" data-s="pending">Yeniden Aç</button>`,
+      completed: `<button class="btn" data-s="confirmed">Onaylıya Geri Al</button>`,
+    }[r.status];
+
+    const m = modal({
+      title: `<h2>Rezervasyon <span class="mono">${esc(r.id)}</span></h2>${stPill(r.status)}`,
+      body: `
+        <div class="info-grid">
+          <div class="info"><small>Araç</small><strong>${esc(carLabel(r.carId))}</strong> <span class="muted">${esc(c?.plate || '')}</span></div>
+          <div class="info"><small>Süre</small><strong>${r.days} gün</strong></div>
+          <div class="info"><small>Alış</small><strong>${esc(fmtDT(r.start))}</strong><div class="muted">${esc(branchName(r.pickupBranch))}</div></div>
+          <div class="info"><small>Teslim</small><strong>${esc(fmtDT(r.end))}</strong><div class="muted">${esc(branchName(r.returnBranch))}</div></div>
+        </div>
+        <h4 style="margin:18px 0 10px">Müşteri</h4>
+        <div class="info-grid">
+          <div class="info span-2"><small>Ad Soyad</small><strong>${esc(cu.name)}</strong>
+            <div class="contact-links">
+              <a class="btn btn-sm" href="tel:${esc(String(cu.phone || '').replace(/\s/g, ''))}">${I.phone} ${esc(cu.phone)}</a>
+              <a class="btn btn-sm" href="${esc(waLink(cu.phone))}" target="_blank" rel="noopener">${I.chat} WhatsApp</a>
+              ${cu.email ? `<a class="btn btn-sm" href="mailto:${esc(cu.email)}">${I.mail} ${esc(cu.email)}</a>` : ''}
+            </div>
+          </div>
+          <div class="info"><small>Yaş</small><strong>${cu.age ?? '—'}</strong>${c?.minAge && cu.age != null && cu.age < c.minAge ? ' <span style="color:var(--danger)">(min ' + c.minAge + ')</span>' : ''}</div>
+          <div class="info"><small>Ehliyet</small><strong>${cu.licenseYears != null ? cu.licenseYears + ' yıl' : '—'}</strong></div>
+          ${cu.flight ? `<div class="info"><small>Uçuş</small><strong>${esc(cu.flight)}</strong></div>` : ''}
+          ${cu.lang ? `<div class="info"><small>Müşterinin dili</small><strong>${esc(cu.lang.toUpperCase())}</strong></div>` : ''}
+          ${cu.note ? `<div class="info span-2"><small>Müşteri notu</small>${esc(cu.note)}</div>` : ''}
+          ${r.adminNote ? `<div class="info span-2" style="background:#fff7ed"><small>Yönetici notu</small>${esc(r.adminNote)}</div>` : ''}
+        </div>
+        <div class="price-box" style="margin-top:18px">
+          <div class="line"><span>${money(r.dailyPrice)} × ${r.days} gün</span><span>${money(r.dailyPrice * r.days)}</span></div>
+          ${r.discount ? `<div class="line"><span>Uzun kiralama indirimi</span><span>−${money(r.discount)}</span></div>` : ''}
+          ${extras.map(x => `<div class="line"><span>${esc(x.name)}</span><span>${money(x.perRental ? x.pricePerDay : x.pricePerDay * r.days)}</span></div>`).join('')}
+          ${r.fees ? `<div class="line"><span>Teslim noktası ücreti</span><span>${money(r.fees)}</span></div>` : ''}
+          ${autoQ && r.totalPrice !== autoQ.total ? '<div class="line"><span>Özel fiyat uygulandı</span><span></span></div>' : ''}
+          <div class="total"><span>Toplam</span><strong>${money(r.totalPrice)}</strong></div>
+        </div>
+        <p class="muted" style="font-size:12px;margin:12px 0 0">${r.source === 'admin' ? 'Panelden oluşturuldu' : 'Web sitesinden geldi'} · ${esc(fmtDT(r.createdAt))}${r.updatedAt ? ' · Son güncelleme ' + esc(fmtDT(r.updatedAt)) : ''}</p>`,
+      foot: `<div class="left"><button class="btn btn-ghost" id="rDel">${I.trash} Sil</button><button class="btn" id="rEdit">${I.edit} Düzenle</button></div>${statusBtns}`,
+    });
+    $$('[data-s]', m).forEach(b => b.addEventListener('click', async () => {
+      if (await setStatus(r.id, b.dataset.s)) { m.close(); openReservation(r.id); }
+    }));
+    $('#rEdit', m).onclick = () => { m.close(); openReservationForm(r); };
+    $('#rDel', m).onclick = async () => {
+      if (!await confirmBox('Bu rezervasyon kalıcı olarak silinecek ve geri alınamaz. Sadece kaydı tutmak istemiyorsanız silin; aksi halde "İptal" kullanın.', { title: 'Rezervasyonu sil', ok: 'Kalıcı Olarak Sil', danger: true })) return;
+      try { await api('/api/admin/reservations/' + encodeURIComponent(r.id), 'DELETE'); m.close(); toast('Rezervasyon silindi', 'ok'); refresh(); }
+      catch (e) { toast(e.message, 'err'); }
+    };
+  }
+
+  function openReservationForm(existing = null, prefill = {}) {
+    const r = existing || {};
+    const cu = r.customer || {};
+    const def = {
+      carId: r.carId || prefill.carId || '',
+      start: r.start || prefill.start || toIso(ymd(new Date(Date.now() + DAY)), '10:00'),
+      end: r.end || prefill.end || toIso(ymd(new Date(Date.now() + 4 * DAY)), '10:00'),
+    };
+    const s0 = split(def.start), e0 = split(def.end);
+    const cars = D.cars.filter(c => c.active !== false || c.id === def.carId);
+    const brOpts = sel => D.branches.map(b => `<option value="${esc(b.id)}" ${b.id === sel ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
+    const pick = r.pickupBranch || D.branches[0]?.id;
+
+    const m = modal({
+      size: 'wide',
+      title: `<h2>${existing ? 'Rezervasyonu Düzenle <span class="mono">' + esc(r.id) + '</span>' : 'Yeni Rezervasyon'}</h2>`,
+      body: `
+        <form id="rf" class="form-layout" novalidate>
+          <div>
+            <div class="form-section">
+              <h4>Araç & Tarih</h4>
+              <div class="grid-2">
+                <div class="field span-2"><label>Araç</label>
+                  <select id="fCar"><option value="">Araç seçin…</option>${cars.map(c => `<option value="${esc(c.id)}" ${c.id === def.carId ? 'selected' : ''}>${esc(c.brand)} ${esc(c.model)} · ${esc(c.plate || '')} · ${money(c.dailyPrice)}/gün</option>`).join('')}</select></div>
+                <div class="field"><label>Alış</label><div class="dt"><input type="date" id="fSd" value="${s0.date}"><input type="time" id="fSt" step="900" value="${s0.time}"></div></div>
+                <div class="field"><label>Teslim</label><div class="dt"><input type="date" id="fEd" value="${e0.date}"><input type="time" id="fEt" step="900" value="${e0.time}"></div></div>
+                <div class="field"><label>Alış Noktası</label><select id="fPb">${brOpts(pick)}</select></div>
+                <div class="field"><label>Teslim Noktası</label><select id="fRb">${brOpts(r.returnBranch || pick)}</select></div>
+              </div>
+              <div id="fAvail"></div>
+            </div>
+            <div class="form-section">
+              <h4>Müşteri</h4>
+              <div class="grid-2">
+                <div class="field"><label>Ad Soyad *</label><input id="fName" value="${esc(cu.name || '')}"></div>
+                <div class="field"><label>Telefon *</label><input id="fPhone" type="tel" value="${esc(cu.phone || '')}" placeholder="05xx xxx xx xx"></div>
+                <div class="field"><label>E-posta</label><input id="fEmail" type="email" value="${esc(cu.email || '')}"></div>
+                <div class="grid-2">
+                  <div class="field"><label>Yaş</label><input id="fAge" type="number" min="18" value="${cu.age ?? ''}"></div>
+                  <div class="field"><label>Ehliyet (yıl)</label><input id="fLic" type="number" min="0" value="${cu.licenseYears ?? ''}"></div>
+                </div>
+                <div class="field span-2"><label>Müşteri Notu</label><textarea id="fNote">${esc(cu.note || '')}</textarea></div>
+              </div>
+            </div>
+            ${D.extras.length ? `<div class="form-section"><h4>Ek Hizmetler</h4><div class="check-list">
+              ${D.extras.map(x => `<label class="check-pill"><input type="checkbox" value="${esc(x.id)}" ${(r.extras || []).includes(x.id) ? 'checked' : ''}>${esc(x.name)} <span class="muted">${money(x.pricePerDay)}/${perLabel(x)}</span></label>`).join('')}
+            </div></div>` : ''}
+          </div>
+          <div class="preview-card">
+            <div class="field"><label>Durum</label>
+              <select id="fStatus">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${(r.status || 'confirmed') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
+            <div class="price-box" id="fPrice"></div>
+            <div class="field"><label>Özel Toplam Fiyat</label><input id="fTotal" type="number" min="0" placeholder="Boş bırakılırsa otomatik"><span class="hint">İndirim veya pazarlık yapılan fiyat için doldurun.</span></div>
+            <div class="field"><label>Yönetici Notu</label><textarea id="fAdminNote" placeholder="Sadece panelde görünür">${esc(r.adminNote || '')}</textarea></div>
+          </div>
+        </form>`,
+      foot: `<p class="form-error" id="fErr" style="margin-right:auto"></p><button class="btn" data-close>Vazgeç</button><button class="btn btn-primary" id="fSave">${existing ? 'Değişiklikleri Kaydet' : 'Rezervasyonu Oluştur'}</button>`,
+    });
+
+    const val = id => $(id, m).value;
+    const extrasSel = () => $$('.check-list input:checked', m).map(i => i.value);
+    const range = () => (val('#fSd') && val('#fEd') ? { start: toIso(val('#fSd'), val('#fSt')), end: toIso(val('#fEd'), val('#fEt')) } : null);
+
+    const update = () => {
+      const c = car(val('#fCar'));
+      const rg = range();
+      const avail = $('#fAvail', m);
+      let problem = '';
+      if (!c) problem = 'info:Araç seçin.';
+      else if (!rg) problem = 'info:Tarihleri seçin.';
+      else if (Date.parse(rg.end) <= Date.parse(rg.start)) problem = 'bad:Teslim zamanı alış zamanından sonra olmalı.';
+      else if (BLOCKING.has(val('#fStatus'))) {
+        const cf = findConflict(c.id, rg.start, rg.end, { exRes: r.id });
+        if (cf) problem = 'bad:' + conflictText(cf);
+      }
+      const [cls, msg] = problem ? problem.split(/:(.*)/s) : ['ok', 'Araç bu tarihlerde müsait'];
+      avail.innerHTML = `<div class="notice ${cls}">${cls === 'ok' ? I.check : cls === 'bad' ? '⚠' : 'ℹ'} ${esc(msg)}</div>`;
+
+      const days = c && rg && Date.parse(rg.end) > Date.parse(rg.start) ? rentalDays(rg.start, rg.end) : 0;
+      const ex = D.extras.filter(x => extrasSel().includes(x.id));
+      const q = c && days ? quote(c, rg.start, rg.end, extrasSel(), val('#fPb'), val('#fRb')) : null;
+      const auto = q ? q.total : 0;
+      const custom = val('#fTotal');
+      $('#fPrice', m).innerHTML = `
+        <div class="line"><span>${c ? money(c.dailyPrice) : '—'} × ${days || '—'} gün</span><span>${money(c ? c.dailyPrice * days : 0)}</span></div>
+        ${q && q.discount ? `<div class="line"><span>Uzun kiralama indirimi (%${q.discountPct})</span><span>−${money(q.discount)}</span></div>` : ''}
+        ${ex.map(x => `<div class="line"><span>${esc(x.name)}</span><span>${money(x.perRental ? x.pricePerDay : x.pricePerDay * days)}</span></div>`).join('')}
+        ${q && q.fees ? `<div class="line"><span>Teslim noktası ücreti</span><span>${money(q.fees)}</span></div>` : ''}
+        ${custom !== '' ? `<div class="line"><span>Otomatik fiyat</span><span style="text-decoration:line-through">${money(auto)}</span></div>` : ''}
+        <div class="total"><span>Toplam</span><strong>${money(custom !== '' ? Number(custom) : (existing && !changedPricing() ? r.totalPrice : auto))}</strong></div>`;
+      $('#fSave', m).disabled = cls === 'bad';
+    };
+    // Düzenlemede fiyatı etkileyen bir şey değişmediyse mevcut fiyat korunur
+    const origExtras = JSON.stringify([...(r.extras || [])].sort());
+    const changedPricing = () => {
+      const rg = range();
+      return !existing || val('#fCar') !== r.carId || !rg || rg.start !== new Date(r.start).toISOString() || rg.end !== new Date(r.end).toISOString() || JSON.stringify(extrasSel().sort()) !== origExtras;
+    };
+    $('#rf', m).addEventListener('input', update);
+    $('#rf', m).addEventListener('change', update);
+    $('#fPb', m).addEventListener('change', e => { $('#fRb', m).value = e.target.value; });
+    update();
+
+    $('#fSave', m).onclick = async () => {
+      const err = $('#fErr', m); err.textContent = '';
+      const rg = range();
+      if (!val('#fCar')) return void (err.textContent = 'Araç seçin.');
+      if (!rg) return void (err.textContent = 'Tarihleri seçin.');
+      if (val('#fName').trim().length < 3) return void (err.textContent = 'Müşteri adını girin.');
+      if (!/^[0-9+()\s-]{10,}$/.test(val('#fPhone').trim())) return void (err.textContent = 'Geçerli bir telefon girin.');
+      const body = {
+        carId: val('#fCar'), start: rg.start, end: rg.end, pickupBranch: val('#fPb'), returnBranch: val('#fRb'),
+        status: val('#fStatus'), adminNote: val('#fAdminNote'),
+        customer: { name: val('#fName'), phone: val('#fPhone'), email: val('#fEmail'), age: val('#fAge'), licenseYears: val('#fLic'), note: val('#fNote') },
+      };
+      if (!existing || JSON.stringify(extrasSel().sort()) !== origExtras) body.extras = extrasSel();
+      if (val('#fTotal') !== '') body.totalPrice = Number(val('#fTotal'));
+      const btn = $('#fSave', m); btn.disabled = true;
+      try {
+        const saved = existing
+          ? await api('/api/admin/reservations/' + encodeURIComponent(r.id), 'PATCH', body)
+          : await api('/api/admin/reservations', 'POST', body);
+        m.close();
+        toast(existing ? 'Rezervasyon güncellendi' : 'Rezervasyon oluşturuldu', 'ok');
+        await refresh();
+        openReservation(saved.id);
+      } catch (e) { err.textContent = e.message; btn.disabled = false; }
+    };
+  }
+
+  // ================================================================ Araçlar
+  const carState = { q: '', cat: '' };
+
+  VIEWS.cars = {
+    title: 'Araçlar',
+    render() {
+      setActions(`<button class="btn btn-primary" id="aNew">${I.plus}<span>Yeni Araç Ekle</span></button>`,
+        el => $('#aNew', el).onclick = () => openCarForm());
+      const cats = [...new Set(D.cars.map(c => c.category))].sort((a, b) => a.localeCompare(b, 'tr'));
+      $('#view').innerHTML = `
+        <div class="toolbar">
+          <div class="search field">${I.search}<input class="input" id="cq" placeholder="Marka, model, plaka..." value="${esc(carState.q)}"></div>
+          <select class="input" id="cCat" style="width:auto"><option value="">Tüm kategoriler</option>${cats.map(c => `<option ${c === carState.cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+          <span class="muted" id="cCount" style="margin-left:auto"></span>
+        </div>
+        <div class="car-grid" id="cGrid"></div>`;
+      const now = Date.now();
+      const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+      const draw = () => {
+        const q = lower(carState.q.trim());
+        const list = D.cars.filter(c => (!carState.cat || c.category === carState.cat) && (!q || [c.brand, c.model, c.plate, c.category].some(v => lower(v).includes(q))));
+        $('#cCount').textContent = `${list.length} araç`;
+        $('#cGrid').innerHTML = list.length ? list.map(c => {
+          const res = D.reservations.filter(r => r.carId === c.id && r.status !== 'cancelled');
+          const monthRev = res.filter(r => ['confirmed', 'completed'].includes(r.status) && Date.parse(r.start) >= m0).reduce((s, r) => s + r.totalPrice, 0);
+          const next = res.filter(r => BLOCKING.has(r.status) && Date.parse(r.start) > now).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
+          return `<div class="panel car-card ${c.active === false ? 'inactive' : ''}" data-id="${esc(c.id)}">
+            <div class="car-media" data-edit>${c.images?.length ? `<img src="${esc(c.images[0])}" alt="" loading="lazy">` : CarArt.carSvg(c)}
+              ${c.plate ? `<span class="plate">${esc(c.plate)}</span>` : ''}${statePill(carStateNow(c))}</div>
+            <div class="car-info">
+              <h3>${esc(c.brand)} ${esc(c.model)}</h3>
+              <div class="muted">${esc(c.year)} · ${esc(c.category)} · <strong style="color:var(--ink)">${money(c.dailyPrice)}</strong>/gün</div>
+              <div class="car-meta"><span>${esc(c.transmission)}</span><span>${esc(c.fuel)}</span><span>${esc(c.seats)} kişi</span>${c.images?.length ? `<span>${c.images.length} foto</span>` : '<span style="color:#b45309">Foto yok</span>'}</div>
+              <div class="car-stats">
+                <div><strong>${res.length}</strong>Rezervasyon</div>
+                <div><strong>${money(monthRev)}</strong>Bu ay</div>
+                <div><strong>${next ? esc(fmtD(next.start)) : '—'}</strong>Sıradaki</div>
+              </div>
+            </div>
+            <div class="car-actions">
+              <label class="switch" title="Pasif araçlar sitede görünmez"><input type="checkbox" data-toggle ${c.active !== false ? 'checked' : ''}><span class="track"></span>${c.active !== false ? 'Yayında' : 'Pasif'}</label>
+              <button class="btn btn-sm btn-icon" data-block title="Bakıma al">${I.wrench}</button>
+              <button class="btn btn-sm btn-icon" data-del title="Sil">${I.trash}</button>
+              <button class="btn btn-sm" data-edit>${I.edit} Düzenle</button>
+            </div>
+          </div>`;
+        }).join('') : `<div class="panel empty-mini" style="grid-column:1/-1">${D.cars.length ? 'Aramaya uygun araç yok' : 'Henüz araç eklenmedi. Sağ üstten "Yeni Araç Ekle" ile başlayın.'}</div>`;
+      };
+      draw();
+      $('#cq').addEventListener('input', e => { carState.q = e.target.value; draw(); });
+      $('#cCat').addEventListener('change', e => { carState.cat = e.target.value; draw(); });
+      $('#cGrid').addEventListener('click', async e => {
+        const card = e.target.closest('.car-card'); if (!card) return;
+        const c = car(card.dataset.id);
+        if (e.target.closest('[data-edit]')) return openCarForm(c);
+        if (e.target.closest('[data-block]')) return openBlockForm({ carId: c.id });
+        if (e.target.closest('[data-del]')) {
+          if (!await confirmBox(`${c.brand} ${c.model} (${c.plate || 'plakasız'}) kalıcı olarak silinecek. Geçmiş rezervasyon kayıtları "Silinmiş araç" olarak kalır. Sadece sitede gizlemek için pasife almanız yeterli.`, { title: 'Aracı sil', ok: 'Kalıcı Olarak Sil', danger: true })) return;
+          try { await api('/api/admin/cars/' + encodeURIComponent(c.id), 'DELETE'); toast('Araç silindi', 'ok'); refresh(); }
+          catch (ex) { toast(ex.message, 'err'); }
+        }
+      });
+      $('#cGrid').addEventListener('change', async e => {
+        if (!e.target.matches('[data-toggle]')) return;
+        const c = car(e.target.closest('.car-card').dataset.id);
+        try {
+          await api('/api/admin/cars/' + encodeURIComponent(c.id), 'PUT', { ...c, active: e.target.checked });
+          toast(e.target.checked ? 'Araç sitede yayında' : 'Araç sitede gizlendi', 'ok');
+          refresh();
+        } catch (ex) { toast(ex.message, 'err'); e.target.checked = !e.target.checked; }
+      });
+    },
+  };
+
+  async function imageToDataUrl(file) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(bmp.width * scale); cv.height = Math.round(bmp.height * scale);
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/jpeg', 0.86);
+  }
+
+  function openCarForm(existing = null) {
+    const c = existing || { year: new Date().getFullYear(), seats: 5, doors: 4, luggage: 2, transmission: 'Otomatik', fuel: 'Benzin', color: '#5b5bf7', minAge: 21, minLicenseYears: 1, mileageLimit: 300, airConditioning: true, active: true };
+    const draft = { images: [...(c.images || [])], features: [...(c.features || [])] };
+    const cats = [...new Set(['Ekonomi', 'Orta Sınıf', 'SUV', 'Lüks', 'Elektrikli', 'Ticari / Minivan', ...D.cars.map(x => x.category)])];
+    const opt = (list, sel) => list.map(v => `<option ${v === sel ? 'selected' : ''}>${esc(v)}</option>`).join('');
+    const f = (id, label, value, attrs = '', cls = '') => `<div class="field ${cls}"><label for="${id}">${label}</label><input id="${id}" value="${esc(value ?? '')}" ${attrs}></div>`;
+
+    const m = modal({
+      size: 'wide',
+      title: `<h2>${existing ? 'Aracı Düzenle' : 'Yeni Araç Ekle'}</h2>`,
+      body: `
+        <form id="cf" class="form-layout" novalidate>
+          <div>
+            <div class="form-section">
+              <h4>Temel Bilgiler</h4>
+              <div class="grid-3">
+                ${f('cBrand', 'Marka *', c.brand, 'placeholder="Örn. Toyota"')}
+                ${f('cModel', 'Model *', c.model, 'placeholder="Örn. Corolla"')}
+                ${f('cYear', 'Model Yılı *', c.year, 'type="number" min="1990"')}
+                <div class="field"><label for="cCat2">Kategori</label><input id="cCat2" list="catList" value="${esc(c.category || '')}" placeholder="Seçin veya yazın"><datalist id="catList">${cats.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>
+                ${f('cPlate', 'Plaka', c.plate, 'placeholder="34 ABC 123" style="text-transform:uppercase"')}
+                <div class="field"><label for="cBody">Gövde (çizim)</label><select id="cBody"><option value="">Otomatik</option>${[['sedan', 'Sedan / Hatchback'], ['suv', 'SUV'], ['van', 'Van / Minibüs'], ['moto', 'Motosiklet / Scooter']].map(([v, l]) => `<option value="${v}" ${c.bodyType === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h4>Teknik Özellikler</h4>
+              <div class="grid-3">
+                <div class="field"><label for="cTr">Vites</label><select id="cTr">${opt(['Otomatik', 'Manuel', 'Yarı Otomatik'], c.transmission)}</select></div>
+                <div class="field"><label for="cFuel">Yakıt</label><select id="cFuel">${opt(['Benzin', 'Dizel', 'Hibrit', 'Elektrik', 'LPG'], c.fuel)}</select></div>
+                ${f('cEngine', 'Motor', c.engine, 'placeholder="1.6 Dizel 130 HP"')}
+                ${f('cSeats', 'Koltuk', c.seats, 'type="number" min="1" max="60"')}
+                ${f('cDoors', 'Kapı', c.doors, 'type="number" min="2" max="6"')}
+                ${f('cLug', 'Bagaj (bavul)', c.luggage, 'type="number" min="0" max="20"')}
+                <div class="field"><label>Renk</label><div class="color-field"><input type="color" id="cColor" value="${esc(/^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#64748b')}"><input id="cColorName" value="${esc(c.colorName || '')}" placeholder="Renk adı"></div></div>
+                <div class="field" style="justify-content:flex-end"><label class="switch"><input type="checkbox" id="cAc" ${c.airConditioning !== false ? 'checked' : ''}><span class="track"></span>Klima</label></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h4>Fiyat & Kiralama Koşulları</h4>
+              <div class="grid-3">
+                ${f('cPrice', 'Günlük Fiyat (' + curSym() + ') *', c.dailyPrice, 'type="number" min="1"')}
+                ${f('cDeposit', 'Depozito (' + curSym() + ')', c.deposit, 'type="number" min="0"')}
+                <div class="field"><label for="cKm">Günlük Km Limiti</label><input id="cKm" type="number" min="0" value="${esc(c.mileageLimit ?? '')}"><span class="hint">0 = sınırsız</span></div>
+                ${f('cAge', 'Min. Sürücü Yaşı', c.minAge, 'type="number" min="18" max="99"')}
+                ${f('cLic', 'Min. Ehliyet Yılı', c.minLicenseYears, 'type="number" min="0" max="50"')}
+              </div>
+            </div>
+            <div class="form-section">
+              <h4>Donanım</h4>
+              <div class="tags" id="cTags"><input id="cTagIn" placeholder="Özellik yazıp Enter'a basın (örn. Apple CarPlay)"></div>
+            </div>
+            <div class="form-section">
+              <h4>Fotoğraflar</h4>
+              <div class="images" id="cImgs"></div>
+              <span class="hint muted" style="font-size:12px">İlk fotoğraf kapak olarak kullanılır. Fotoğraflar otomatik olarak küçültülür.</span>
+            </div>
+            <div class="form-section">
+              <h4>Açıklamalar</h4>
+              <div class="field"><label for="cDesc">Müşteriye görünen açıklama</label><textarea id="cDesc">${esc(c.description || '')}</textarea></div>
+              <div class="field"><label for="cNote">İç not (sadece panelde)</label><textarea id="cNote" placeholder="Servis geçmişi, hasar kaydı...">${esc(c.internalNote || '')}</textarea></div>
+            </div>
+          </div>
+          <div>
+            <div class="preview-card">
+              <span class="label">Önizleme</span>
+              <div class="car-media" id="cPrev"></div>
+              <div><h3 id="cPrevName"></h3><div class="muted" id="cPrevSub"></div></div>
+              <label class="switch"><input type="checkbox" id="cActive" ${c.active !== false ? 'checked' : ''}><span class="track"></span>Sitede yayında</label>
+            </div>
+          </div>
+        </form>`,
+      foot: `<p class="form-error" id="cErr" style="margin-right:auto"></p><button class="btn" data-close>Vazgeç</button><button class="btn btn-primary" id="cSave">${existing ? 'Kaydet' : 'Aracı Ekle'}</button>`,
+    });
+
+    const v = id => $(id, m).value;
+    const collect = () => ({
+      brand: v('#cBrand'), model: v('#cModel'), year: v('#cYear'), category: v('#cCat2'), plate: v('#cPlate'), bodyType: v('#cBody'),
+      transmission: v('#cTr'), fuel: v('#cFuel'), engine: v('#cEngine'), seats: v('#cSeats'), doors: v('#cDoors'), luggage: v('#cLug'),
+      color: v('#cColor'), colorName: v('#cColorName'), airConditioning: $('#cAc', m).checked,
+      dailyPrice: v('#cPrice'), deposit: v('#cDeposit'), mileageLimit: v('#cKm'), minAge: v('#cAge'), minLicenseYears: v('#cLic'),
+      features: draft.features, images: draft.images, description: v('#cDesc'), internalNote: v('#cNote'), active: $('#cActive', m).checked,
+    });
+    const preview = () => {
+      const d = collect();
+      $('#cPrev', m).innerHTML = d.images.length ? `<img src="${esc(d.images[0])}" alt="">` : CarArt.carSvg({ ...d, seats: Number(d.seats) });
+      $('#cPrevName', m).textContent = `${d.brand || 'Marka'} ${d.model || 'Model'}`;
+      $('#cPrevSub', m).textContent = `${d.year || ''} · ${d.category || 'Kategori'} · ${d.dailyPrice ? money(d.dailyPrice) + '/gün' : 'Fiyat girilmedi'}`;
+    };
+    const drawTags = () => {
+      $$('.tag', m).forEach(t => t.remove());
+      $('#cTagIn', m).insertAdjacentHTML('beforebegin', draft.features.map((t, i) => `<span class="tag">${esc(t)}<button type="button" data-rm="${i}" aria-label="Kaldır">✕</button></span>`).join(''));
+    };
+    const drawImgs = () => {
+      $('#cImgs', m).innerHTML = draft.images.map((src, i) => `
+        <div class="img-tile ${i === 0 ? 'cover' : ''}"><img src="${esc(src)}" alt="">
+          ${i === 0 ? '<span class="badge-cover">Kapak</span>' : ''}
+          <div class="img-actions">${i ? `<button type="button" data-cover="${i}" title="Kapak yap">★</button>` : ''}<button type="button" data-rmimg="${i}" title="Kaldır">✕</button></div>
+        </div>`).join('') + `<label class="upload-tile" id="cDrop"><input type="file" accept="image/png,image/jpeg,image/webp" multiple id="cFile"><span>＋<br>Fotoğraf ekle<br><small>veya sürükle bırak</small></span></label>`;
+      const drop = $('#cDrop', m);
+      $('#cFile', m).addEventListener('change', e => upload([...e.target.files]));
+      drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+      drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+      drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('drag'); upload([...e.dataTransfer.files].filter(f => f.type.startsWith('image/'))); });
+      preview();
+    };
+    const upload = async files => {
+      for (const file of files) {
+        try {
+          toast(`${file.name} yükleniyor…`);
+          const { url } = await api('/api/admin/upload', 'POST', { data: await imageToDataUrl(file) });
+          draft.images.push(url); drawImgs();
+        } catch (e) { toast(`${file.name}: ${e.message}`, 'err'); }
+      }
+    };
+
+    $('#cTagIn', m).addEventListener('keydown', e => {
+      const val = e.target.value.trim();
+      if ((e.key === 'Enter' || e.key === ',') && val) {
+        e.preventDefault();
+        val.split(',').map(s => s.trim()).filter(Boolean).forEach(s => { if (!draft.features.includes(s)) draft.features.push(s); });
+        e.target.value = ''; drawTags();
+      } else if (e.key === 'Backspace' && !e.target.value && draft.features.length) { draft.features.pop(); drawTags(); }
+    });
+    $('#cTags', m).addEventListener('click', e => {
+      const b = e.target.closest('[data-rm]');
+      if (b) { draft.features.splice(Number(b.dataset.rm), 1); drawTags(); } else $('#cTagIn', m).focus();
+    });
+    $('#cImgs', m).addEventListener('click', e => {
+      const rm = e.target.closest('[data-rmimg]'), cv = e.target.closest('[data-cover]');
+      if (rm) { draft.images.splice(Number(rm.dataset.rmimg), 1); drawImgs(); }
+      if (cv) { const [img] = draft.images.splice(Number(cv.dataset.cover), 1); draft.images.unshift(img); drawImgs(); }
+    });
+    $('#cf', m).addEventListener('input', preview);
+    $('#cf', m).addEventListener('change', preview);
+    drawTags(); drawImgs();
+
+    $('#cSave', m).onclick = async () => {
+      const err = $('#cErr', m); err.textContent = '';
+      const pending = $('#cTagIn', m).value.trim();
+      if (pending && !draft.features.includes(pending)) { draft.features.push(pending); $('#cTagIn', m).value = ''; drawTags(); }
+      const body = collect();
+      if (!body.brand.trim() || !body.model.trim()) return void (err.textContent = 'Marka ve model zorunlu.');
+      if (!(Number(body.dailyPrice) > 0)) return void (err.textContent = 'Günlük fiyat girin.');
+      const btn = $('#cSave', m); btn.disabled = true;
+      try {
+        if (existing) await api('/api/admin/cars/' + encodeURIComponent(existing.id), 'PUT', body);
+        else await api('/api/admin/cars', 'POST', body);
+        m.close();
+        toast(existing ? 'Araç güncellendi' : 'Araç eklendi — sitede listeleniyor', 'ok');
+        refresh();
+      } catch (e) { err.textContent = e.message; btn.disabled = false; }
+    };
+  }
+
+  // ================================================================ Bakım & Kapatma
+  VIEWS.blocks = {
+    title: 'Bakım & Kapatma',
+    render() {
+      setActions(`<button class="btn btn-primary" id="aNew">${I.plus}<span>Yeni Kapatma</span></button>`,
+        el => $('#aNew', el).onclick = () => openBlockForm());
+      const now = Date.now();
+      const list = [...D.blocks].sort((a, b) => (Date.parse(a.end) < now) - (Date.parse(b.end) < now) || Date.parse(a.start) - Date.parse(b.start));
+      $('#view').innerHTML = `
+        <div class="notice info">ℹ Burada eklediğiniz dönemlerde araç misafir ekranında listelenmez ve kiralanamaz (bakım, servis, muayene, kişisel kullanım vb.).</div>
+        <div class="panel table-wrap">${list.length ? `
+          <table>
+            <thead><tr><th>Araç</th><th>Başlangıç</th><th>Bitiş</th><th>Süre</th><th>Neden</th><th>Durum</th><th></th></tr></thead>
+            <tbody>${list.map(b => {
+              const s = Date.parse(b.start), e = Date.parse(b.end);
+              const st = e < now ? ['completed', 'Geçmiş'] : s <= now ? ['block', 'Devam ediyor'] : ['confirmed', 'Planlandı'];
+              return `<tr data-block="${esc(b.id)}">
+                <td><strong>${esc(carLabel(b.carId))}</strong><span class="sub">${esc(car(b.carId)?.plate || '')}</span></td>
+                <td>${esc(fmtDT(b.start))}</td><td>${esc(fmtDT(b.end))}</td><td>${rentalDays(b.start, b.end)} gün</td>
+                <td>${esc(b.reason)}</td><td><span class="st st-${st[0]}">${st[1]}</span></td>
+                <td class="actions"><button class="btn btn-sm btn-soft-danger" data-del="${esc(b.id)}">${I.trash} Kaldır</button></td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table>` : '<div class="empty-mini">Kayıtlı bakım / kapatma yok</div>'}
+        </div>`;
+      $('#view').addEventListener('click', e => {
+        const d = e.target.closest('[data-del]') || e.target.closest('[data-block]');
+        if (d) openBlock(d.dataset.del || d.dataset.block);
+      });
+    },
+  };
+
+  async function openBlock(id) {
+    const b = D.blocks.find(x => x.id === id);
+    if (!b) return;
+    if (!await confirmBox(`${carLabel(b.carId)} · ${fmtDT(b.start)} – ${fmtDT(b.end)} (${b.reason}). Bu kapatma kaldırılırsa araç bu tarihlerde tekrar kiralanabilir olur.`, { title: 'Kapatmayı kaldır', ok: 'Kaldır', danger: true })) return;
+    try { await api('/api/admin/blocks/' + encodeURIComponent(id), 'DELETE'); toast('Kapatma kaldırıldı', 'ok'); refresh(); }
+    catch (e) { toast(e.message, 'err'); }
+  }
+
+  function openBlockForm(prefill = {}) {
+    const s0 = split(prefill.start || toIso(ymd(new Date(Date.now() + DAY)), '09:00'));
+    const e0 = split(prefill.end || toIso(ymd(new Date(Date.now() + 2 * DAY)), '18:00'));
+    const m = modal({
+      title: '<h2>Aracı Kiralamaya Kapat</h2>',
+      body: `
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="field"><label>Araç</label><select id="bCar"><option value="">Araç seçin…</option>${D.cars.map(c => `<option value="${esc(c.id)}" ${c.id === prefill.carId ? 'selected' : ''}>${esc(c.brand)} ${esc(c.model)} · ${esc(c.plate || '')}</option>`).join('')}</select></div>
+          <div class="grid-2">
+            <div class="field"><label>Başlangıç</label><div class="dt"><input type="date" id="bSd" value="${s0.date}"><input type="time" id="bSt" step="900" value="${s0.time}"></div></div>
+            <div class="field"><label>Bitiş</label><div class="dt"><input type="date" id="bEd" value="${e0.date}"><input type="time" id="bEt" step="900" value="${e0.time}"></div></div>
+          </div>
+          <div class="field"><label>Neden</label><input id="bReason" list="reasons" value="Periyodik bakım"><datalist id="reasons">${['Periyodik bakım', 'Hasar onarımı', 'Lastik değişimi', 'Araç muayenesi', 'Kişisel kullanım', 'Temizlik'].map(x => `<option value="${x}">`).join('')}</datalist></div>
+          <div id="bAvail"></div>
+        </div>`,
+      foot: `<p class="form-error" id="bErr" style="margin-right:auto"></p><button class="btn" data-close>Vazgeç</button><button class="btn btn-primary" id="bSave">Kaydet</button>`,
+    });
+    const v = id => $(id, m).value;
+    const rg = () => ({ start: toIso(v('#bSd'), v('#bSt')), end: toIso(v('#bEd'), v('#bEt')) });
+    const check = () => {
+      let msg = '';
+      if (!v('#bCar')) msg = 'info:Araç seçin.';
+      else if (!v('#bSd') || !v('#bEd')) msg = 'info:Tarihleri seçin.';
+      else if (Date.parse(rg().end) <= Date.parse(rg().start)) msg = 'bad:Bitiş başlangıçtan sonra olmalı.';
+      else { const cf = findConflict(v('#bCar'), rg().start, rg().end); if (cf) msg = 'bad:' + conflictText(cf) + ' Önce rezervasyonu taşıyın veya iptal edin.'; }
+      const [cls, text] = msg ? msg.split(/:(.*)/s) : ['ok', 'Bu tarihlerde çakışan rezervasyon yok'];
+      $('#bAvail', m).innerHTML = `<div class="notice ${cls}">${esc(text)}</div>`;
+      $('#bSave', m).disabled = cls !== 'ok';
+    };
+    $$('input,select', m).forEach(el => el.addEventListener('change', check));
+    check();
+    $('#bSave', m).onclick = async () => {
+      try {
+        await api('/api/admin/blocks', 'POST', { carId: v('#bCar'), ...rg(), reason: v('#bReason') });
+        m.close(); toast('Araç bu tarihler için kiralamaya kapatıldı', 'ok'); refresh();
+      } catch (e) { $('#bErr', m).textContent = e.message; }
+    };
+  }
+
+  // ================================================================ Ayarlar
+  VIEWS.settings = {
+    title: 'Ayarlar',
+    render() {
+      const draft = {
+        branches: D.branches.map(b => ({ ...b })),
+        extras: D.extras.map(x => ({ ...x })),
+      };
+      $('#view').innerHTML = `
+        <div class="cols">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div class="panel">
+              <div class="panel-head"><h3>Şirket Bilgileri</h3></div>
+              <div class="panel-body grid-2">
+                <div class="field span-2"><label>Şirket Adı</label><input id="sName" value="${esc(D.company.name)}"></div>
+                <div class="field"><label>Telefon</label><input id="sPhone" value="${esc(D.company.phone)}"></div>
+                <div class="field"><label>E-posta</label><input id="sEmail" value="${esc(D.company.email)}"></div>
+                <div class="field"><label>WhatsApp (ülke koduyla)</label><input id="sWa" value="${esc(D.company.whatsapp || '')}" placeholder="905338881122"><span class="hint">Müşteri talep gönderince size WhatsApp ile de yazabilir.</span></div>
+                <div class="field"><label>Para Birimi</label><select id="sCur">${['EUR', 'TRY', 'GBP', 'USD'].map(k => `<option ${CUR() === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+                <div class="field span-2"><label>Uzun Kiralama İndirimi</label>
+                  <div class="grid-2">${[0, 1].map(i => { const d = (D.company.discounts || [])[i] || {}; return `<div class="row-edit two"><input class="input" type="number" min="2" data-dm="${i}" value="${esc(d.minDays ?? '')}" placeholder="En az gün"><input class="input" type="number" min="0" max="90" data-dp="${i}" value="${esc(d.percent ?? '')}" placeholder="% indirim"></div>`; }).join('')}</div>
+                  <span class="hint">Örn. 4+ gün %10, 8+ gün %20. Boş bırakılırsa indirim yok.</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Şubeler / Teslim Noktaları</h3><button class="btn btn-sm" id="addBranch">${I.plus} Ekle</button></div>
+              <div class="panel-body rows" id="branchRows"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Ek Hizmetler</h3><button class="btn btn-sm" id="addExtra">${I.plus} Ekle</button></div>
+              <div class="panel-body rows" id="extraRows"></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center"><button class="btn btn-primary" id="saveSettings">Ayarları Kaydet</button><p class="form-error" id="sErr"></p></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Yönetici Şifresi</h3></div>
+            <form class="panel-body" id="pwForm" style="display:flex;flex-direction:column;gap:12px" novalidate>
+              <div class="field"><label>Mevcut Şifre</label><input type="password" id="pwCur" autocomplete="current-password"></div>
+              <div class="field"><label>Yeni Şifre</label><input type="password" id="pwNew" autocomplete="new-password"><span class="hint">En az 8 karakter</span></div>
+              <div class="field"><label>Yeni Şifre (tekrar)</label><input type="password" id="pwNew2" autocomplete="new-password"></div>
+              <p class="form-error" id="pwErr"></p>
+              <button class="btn">Şifreyi Değiştir</button>
+            </form>
+          </div>
+        </div>`;
+
+      const drawRows = () => {
+        $('#branchRows').innerHTML = draft.branches.map((b, i) => `
+          <div class="row-edit with-price"><input class="input" data-b="${i}" value="${esc(b.name)}" placeholder="Şube / teslim noktası">
+            <input class="input" type="number" min="0" data-bf="${i}" value="${esc(b.fee || 0)}" title="Bu noktada alış veya teslim ücreti (${curSym()})" placeholder="Ücret">
+            <button class="btn btn-icon btn-ghost" data-rb="${i}" aria-label="Sil">${I.trash}</button></div>`).join('') || '<div class="muted">Şube yok</div>';
+        $('#extraRows').innerHTML = draft.extras.map((x, i) => `
+          <div class="row-edit with-price"><input class="input" data-xn="${i}" value="${esc(x.name)}" placeholder="Hizmet adı">
+            <input class="input" type="number" min="0" data-xp="${i}" value="${esc(x.pricePerDay)}" placeholder="${curSym()}" title="Fiyat (${curSym()})">
+            <label class="check-pill" title="İşaretliyse ücret kiralama başına bir kez alınır, değilse günlük"><input type="checkbox" data-xr="${i}" ${x.perRental ? 'checked' : ''}>tek sefer</label>
+            <button class="btn btn-icon btn-ghost" data-rx="${i}" aria-label="Sil">${I.trash}</button></div>`).join('') || '<div class="muted">Ek hizmet yok</div>';
+      };
+      drawRows();
+      $('#view').addEventListener('input', e => {
+        const t = e.target;
+        if (t.dataset.b) draft.branches[t.dataset.b].name = t.value;
+        if (t.dataset.xn) draft.extras[t.dataset.xn].name = t.value;
+        if (t.dataset.xp) draft.extras[t.dataset.xp].pricePerDay = Number(t.value);
+        if (t.dataset.bf) draft.branches[t.dataset.bf].fee = Number(t.value);
+        if (t.dataset.xr) draft.extras[t.dataset.xr].perRental = t.checked;
+      });
+      $('#view').addEventListener('click', e => {
+        const rb = e.target.closest('[data-rb]'), rx = e.target.closest('[data-rx]');
+        if (rb) { draft.branches.splice(Number(rb.dataset.rb), 1); drawRows(); }
+        if (rx) { draft.extras.splice(Number(rx.dataset.rx), 1); drawRows(); }
+      });
+      $('#addBranch').onclick = () => { draft.branches.push({ name: '' }); drawRows(); $$('[data-b]').at(-1).focus(); };
+      $('#addExtra').onclick = () => { draft.extras.push({ name: '', pricePerDay: 0 }); drawRows(); $$('[data-xn]').at(-1).focus(); };
+      $('#saveSettings').onclick = async () => {
+        $('#sErr').textContent = '';
+        if (!$('#sName').value.trim()) return void ($('#sErr').textContent = 'Şirket adı boş olamaz.');
+        try {
+          await api('/api/admin/settings', 'PUT', {
+            company: {
+              name: $('#sName').value, phone: $('#sPhone').value, email: $('#sEmail').value, whatsapp: $('#sWa').value, currency: $('#sCur').value,
+              discounts: [0, 1].map(i => ({ minDays: $(`[data-dm="${i}"]`).value, percent: $(`[data-dp="${i}"]`).value })).filter(d => d.minDays && d.percent),
+            },
+            branches: draft.branches, extras: draft.extras,
+          });
+          toast('Ayarlar kaydedildi', 'ok');
+          await refresh();
+          $('#sbName').textContent = company.name;
+        } catch (e) { $('#sErr').textContent = e.message; }
+      };
+      $('#pwForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = $('#pwErr'); err.textContent = '';
+        if ($('#pwNew').value.length < 8) return void (err.textContent = 'Yeni şifre en az 8 karakter olmalı.');
+        if ($('#pwNew').value !== $('#pwNew2').value) return void (err.textContent = 'Yeni şifreler eşleşmiyor.');
+        try {
+          await api('/api/admin/password', 'POST', { current: $('#pwCur').value, next: $('#pwNew').value });
+          e.target.reset(); toast('Şifre değiştirildi', 'ok');
+        } catch (ex) { err.textContent = ex.message; }
+      });
+    },
+  };
+
+  boot();
+})();
+
+</script>
+</body>
+</html>

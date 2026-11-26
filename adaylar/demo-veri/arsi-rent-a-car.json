@@ -1,0 +1,44 @@
+{
+  "preset": "rentacar",
+  "langs": [
+    "tr",
+    "en",
+    "ru"
+  ],
+  "name": "Arşi Rent a Car",
+  "city": "Gazimağusa",
+  "district": "Gazimağusa",
+  "phone": "+90 533 885 10 02",
+  "rating": "4,9",
+  "reviewCount": 134,
+  "address": "Birol Hostel, Barış Sk. No:3, Gazimağusa",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ar%C5%9Fi%20Rent%20a%20Car%20Gazima%C4%9Fusa",
+  "hours": [
+    [
+      {
+        "tr": "Ofis",
+        "en": "Office",
+        "ru": "Офис"
+      },
+      {
+        "tr": "7/24 açık",
+        "en": "Open 24/7",
+        "ru": "Круглосуточно"
+      }
+    ],
+    [
+      {
+        "tr": "Teslim yeri",
+        "en": "Pick-up point",
+        "ru": "Место получения"
+      },
+      {
+        "tr": "Rezervasyonda birlikte belirlenir",
+        "en": "Agreed when you reserve",
+        "ru": "Согласуется при бронировании"
+      }
+    ]
+  ],
+  "accent": "#1f5fa8",
+  "open247": true
+}

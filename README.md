@@ -10,6 +10,7 @@
 | `03-kibris-pazar-arastirmasi.md` | Döngü #2: KKTC araştırması |
 | `04-alan-adi-ve-yayin-rehberi.md` | adaonburo.com satın alma ve yayın adımları |
 | `05-tam-tarama-ve-rent-a-car.md` | Döngü #3: KKTC geneli diş + rent a car taraması, 54 nitelikli aday |
+| `rentacar-app/` | Rent a car ürünü: müşteri sitesi (TR/EN/RU, müsaitlik, toplam fiyat, rezervasyon talebi) + şifreli yönetim paneli (talepler, doluluk takvimi, araçlar, bakım, ayarlar). `npm start` ile sunuculu çalışır; `build-demo.mjs` aynı uygulamadan sunucusuz demo üretir; `node rentacar-app/test.mjs` |
 | `adaylar/` | KKTC diş klinikleri, rent a car ve emlakçı adayları, tarama verisi; `rentacar-hazirla.mjs` (rent a car demo + mesaj taslağı) |
 | `site/` | Yayınlanacak site: `build.mjs` (derle), `check.mjs` (yayın öncesi kontrol), `test-yayin.mjs` (uçtan uca test) |
 | `satis/` | Görüşme senaryosu, teklif üretici (`node satis/teklif.mjs <aday_no>`), sözleşme taslağı, müşteri bilgi formu |

@@ -1,0 +1,30 @@
+{
+  "preset": "dental",
+  "langs": [
+    "tr",
+    "en",
+    "ru"
+  ],
+  "name": "Girne Oran Diş Kliniği",
+  "city": "Girne",
+  "district": "Girne",
+  "phone": "+90 533 847 60 88",
+  "rating": "4,6",
+  "reviewCount": 22,
+  "address": "Emre Apt., Ziya Rızkı Cd. 6/1, Girne",
+  "mapsUrl": "https://www.google.com/maps/place/Girne+oran+di%C5%9F+klini%C4%9Fi",
+  "hours": [
+    [
+      {
+        "tr": "Randevu",
+        "en": "Appointments",
+        "ru": "Запись"
+      },
+      {
+        "tr": "WhatsApp veya telefon",
+        "en": "WhatsApp or phone",
+        "ru": "WhatsApp или телефон"
+      }
+    ]
+  ]
+}
