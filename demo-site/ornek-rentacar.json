@@ -1,0 +1,19 @@
+{
+  "_not": "KURGUSAL örnek veri (rent a car). Gerçek aday için işletmenin herkese açık Google profilinden doldurun.",
+  "preset": "rentacar",
+  "langs": ["en", "tr", "ru"],
+  "demoFlagText": {
+    "tr": "Örnek sayfa: kurgusal bir araç kiralama firması için hazırlanmıştır. Bilgiler ve form gerçek değildir.",
+    "en": "Sample page: made for a fictional car hire company. Details and form are not real.",
+    "ru": "Пример страницы для вымышленной компании проката. Данные и форма не настоящие."
+  },
+  "name": "Örnek Ada Rent a Car",
+  "city": "Girne",
+  "district": "Girne",
+  "phone": "+90 533 000 00 00",
+  "rating": "4,9",
+  "reviewCount": 87,
+  "address": "Örnek Cd. No:2, Girne / KKTC",
+  "mapsUrl": "#",
+  "accent": "#1f5fa8"
+}

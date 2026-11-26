@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim Paneli — Dijital Ön Büro</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1b2230; --muted:#667085; --line:#e4e7ec; --accent:#2f5bea; --ok:#1a7f3c; --warn:#b54708; --bad:#c4320a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); font-size:14px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 24px; display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:10; }
+  header h1 { font-size:16px; margin:0; flex:1; }
+  .pill { font-size:12px; padding:3px 10px; border-radius:999px; background:#ecfdf3; color:var(--ok); font-weight:600; }
+  .pill.stop { background:#fef3f2; color:var(--bad); }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); padding:7px 12px; border-radius:8px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.danger { background:var(--bad); color:#fff; border-color:var(--bad); font-weight:700; }
+  button.small { padding:4px 9px; font-size:12px; }
+  main { max-width:1280px; margin:0 auto; padding:20px 24px 60px; }
+  .banner { background:#fef3f2; border:1px solid #fecdca; color:var(--bad); padding:12px 16px; border-radius:10px; margin-bottom:16px; font-weight:600; display:none; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .kpi .l { color:var(--muted); font-size:12px; }
+  .kpi .v { font-size:22px; font-weight:700; margin-top:4px; font-variant-numeric: tabular-nums; }
+  .kpi .s { color:var(--muted); font-size:11px; margin-top:2px; }
+  .row { display:grid; grid-template-columns: 2fr 1fr; gap:12px; margin-bottom:16px; }
+  @media (max-width:900px) { .row { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h2 { font-size:14px; margin:0 0 12px; }
+  nav.tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:12px; }
+  nav.tabs button { border-radius:8px; }
+  nav.tabs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .badge { display:inline-block; min-width:18px; padding:0 6px; border-radius:9px; background:var(--warn); color:#fff; font-size:11px; margin-left:4px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  td.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .empty { color:var(--muted); padding:20px; text-align:center; }
+  form.inline { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:end; }
+  form.inline label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
+  input, select, textarea { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .st { font-size:11px; padding:2px 8px; border-radius:6px; background:#f2f4f7; white-space:nowrap; }
+  .st.kazanildi, .st.onaylandi, .st.tamamlandi, .st.ok, .st.aktif { background:#ecfdf3; color:var(--ok); }
+  .st.kaybedildi, .st.reddedildi, .st.hata, .st.elendi { background:#fef3f2; color:var(--bad); }
+  .st.onay_bekliyor, .st.bekliyor, .st.kuyrukta { background:#fffaeb; color:var(--warn); }
+  .ms { display:flex; align-items:center; gap:8px; padding:6px 0; }
+  .ms .dot { width:12px; height:12px; border-radius:50%; border:2px solid var(--line); }
+  .ms.on .dot { background:var(--ok); border-color:var(--ok); }
+  .note { color:var(--muted); font-size:12px; margin-top:8px; }
+  pre { white-space:pre-wrap; margin:6px 0 0; font-family:inherit; color:var(--muted); font-size:12px; }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:8px; display:none; }
+  svg text { font-size:10px; fill:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dijital Ön Büro — Yönetim Paneli</h1>
+  <span id="state" class="pill">Çalışıyor</span>
+  <button id="stopBtn" class="danger" onclick="toggleStop()">ACİL DURDUR</button>
+</header>
+<main>
+  <div id="banner" class="banner">Acil durdurma aktif: otomasyonlar, yeni görevler ve onay işlemleri durduruldu.</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="row">
+    <div class="card"><h2>Son 30 gün — gelir / gider (TL)</h2><div id="chart"></div></div>
+    <div class="card"><h2>Hedefler</h2><div id="milestones"></div>
+      <div class="note">USD hedefleri için kur: <input id="kur" type="number" step="0.01" style="width:80px"> <button class="small" onclick="saveKur()">Kaydet</button></div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div class="card" id="view"></div>
+</main>
+<div id="toast"></div>
+
+<script>
+const TABS = [
+  ['leads', 'Müşteri adayları'], ['approvals', 'Onay bekleyenler'], ['tasks', 'AI görevleri'],
+  ['finance', 'Gelir / gider'], ['costs', 'AI & API maliyeti'], ['opps', 'İş fırsatları'], ['autos', 'Otomasyonlar'], ['audit', 'İşlem günlüğü'],
+];
+let tab = location.hash.slice(1) || 'leads', S = null;
+const tl = (n) => (n ?? 0).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' ₺';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => new Date().toLocaleDateString('sv-SE');
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3500); }
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api' + path, { method, headers: { 'content-type': 'application/json', 'x-panel': '1' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json();
+  if (!r.ok) { toast(j.error || 'Hata'); throw new Error(j.error); }
+  return j;
+}
+const formData = (f) => Object.fromEntries(new FormData(f).entries());
+
+async function refresh() {
+  S = await api('/summary');
+  document.getElementById('state').textContent = S.stopped ? 'DURDURULDU' : 'Çalışıyor';
+  document.getElementById('state').className = 'pill' + (S.stopped ? ' stop' : '');
+  document.getElementById('banner').style.display = S.stopped ? 'block' : 'none';
+  const sb = document.getElementById('stopBtn');
+  sb.textContent = S.stopped ? 'Devam ettir' : 'ACİL DURDUR'; sb.className = S.stopped ? 'primary' : 'danger';
+  if (S.usdTry && !document.getElementById('kur').value) document.getElementById('kur').value = S.usdTry;
+  const conv = S.conversion == null ? '—' : (S.conversion * 100).toFixed(1) + '%';
+  const leadsTotal = Object.values(S.pipeline).reduce((a, b) => a + b, 0);
+  document.getElementById('kpis').innerHTML = [
+    ['Bugün gelir', tl(S.revenue.day), 'faturalı tahsilat'], ['Bu hafta', tl(S.revenue.week), ''], ['Bu ay', tl(S.revenue.month), ''],
+    ['Toplam gider', tl(S.totals.expense), S.totals.aiCostTryIncluded ? 'AI maliyeti dahil' : 'AI maliyeti hariç (kur yok)'],
+    ['Net kâr', tl(S.totals.net), ''], ['Satışlar', S.sales, 'kazanılan müşteri'], ['Dönüşüm', conv, 'kazanılan / temas edilen'],
+    ['Potansiyel müşteri', leadsTotal, 'huni: ' + tl(S.pipelineValue) + ' (tahmini)'],
+    ['Onay bekleyen', S.pendingApprovals, ''], ['Aktif / biten görev', S.activeTasks + ' / ' + S.doneTasks, ''], ['AI / API maliyeti', '$' + S.aiCostUsd, 'toplam'],
+  ].map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  document.getElementById('milestones').innerHTML = S.milestones.map((m) => `<div class="ms ${m.reached ? 'on' : ''}"><span class="dot"></span>${m.label}</div>`).join('');
+  drawChart(S.daily);
+  document.getElementById('tabs').innerHTML = TABS.map(([k, l]) =>
+    `<button class="${k === tab ? 'on' : ''}" onclick="go('${k}')">${l}${k === 'approvals' && S.pendingApprovals ? `<span class="badge">${S.pendingApprovals}</span>` : ''}</button>`).join('');
+  await views[tab]();
+}
+function go(k) { tab = k; location.hash = k; refresh(); }
+
+function drawChart(rows) {
+  const el = document.getElementById('chart');
+  if (!rows.length) { el.innerHTML = '<div class="empty">Henüz gerçek işlem yok. İlk faturalı tahsilat girildiğinde burada görünecek.</div>'; return; }
+  const days = []; for (let i = 29; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d.toLocaleDateString('sv-SE')); }
+  const map = Object.fromEntries(rows.map((r) => [r.d, r]));
+  const max = Math.max(1, ...rows.map((r) => Math.max(r.inc, r.exp)));
+  const W = 600, H = 160, bw = W / 30;
+  const bars = days.map((d, i) => { const r = map[d] || { inc: 0, exp: 0 };
+    const hi = (r.inc / max) * (H - 20), he = (r.exp / max) * (H - 20);
+    return `<rect x="${i * bw + 1}" y="${H - hi}" width="${bw / 2 - 1}" height="${hi}" fill="#2f5bea"><title>${d} gelir ${tl(r.inc)}</title></rect>
+            <rect x="${i * bw + bw / 2}" y="${H - he}" width="${bw / 2 - 1}" height="${he}" fill="#f79009"><title>${d} gider ${tl(r.exp)}</title></rect>`; }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H + 14}" width="100%">${bars}<text x="0" y="${H + 12}">${days[0]}</text><text x="${W}" y="${H + 12}" text-anchor="end">${days[29]}</text></svg>
+    <div class="note"><span style="color:#2f5bea">■</span> gelir &nbsp; <span style="color:#f79009">■</span> gider</div>`;
+}
+
+const STATUS_L = { aday: 'Aday', teklif_taslak: 'Teklif taslağı', onay_bekliyor: 'Onay bekliyor', gonderildi: 'Gönderildi', gorusme: 'Görüşme', kazanildi: 'Kazanıldı', kaybedildi: 'Kaybedildi' };
+const V = () => document.getElementById('view');
+
+const views = {
+  async leads() {
+    const leads = await api('/leads');
+    V().innerHTML = `<h2>Müşteri adayları (CRM)</h2>
+      <form class="inline" onsubmit="event.preventDefault(); addLead(this)">
+        <label>İşletme*<input name="business" required></label>
+        <label>Kategori<input name="category" placeholder="diş kliniği"></label>
+        <label>Şehir/ilçe<input name="district"></label>
+        <label>İletişim kanalı<input name="contact_channel" placeholder="işletmenin kendi formu/e-postası"></label>
+        <label>Kaynak URL<input name="source_url"></label>
+        <label>Paket<select name="package"><option value="">—</option><option value="baslangic">Başlangıç</option><option value="standart">Standart</option><option value="tam">Tam</option></select></label>
+        <label>Tahmini değer ₺<input name="est_value_try" type="number" style="width:100px"></label>
+        <label>Bulgular<input name="findings" style="width:240px"></label>
+        <button class="primary">Ekle</button>
+      </form>
+      ${leads.length ? `<table><tr><th>İşletme</th><th>Bulgular / ihtiyaç</th><th>Paket</th><th class="num">Tahmini ₺</th><th>Durum</th><th>Takip</th><th></th></tr>
+      ${leads.map((l) => `<tr>
+        <td><b>${esc(l.business)}</b><br><span class="note">${esc(l.category || '')} ${esc(l.district || '')}</span>${l.source_url ? `<br><a href="${esc(l.source_url)}" target="_blank" rel="noopener">kaynak</a>` : ''}</td>
+        <td>${esc(l.findings || '')}<pre>${esc(l.needs || '')}</pre></td>
+        <td>${esc(l.package || '—')}</td><td class="num">${tl(l.est_value_try)}</td>
+        <td><select onchange="patchLead(${l.id}, {status:this.value})">${Object.entries(STATUS_L).map(([k, v]) => `<option value="${k}" ${k === l.status ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
+        <td><input type="date" value="${esc(l.next_followup || '')}" onchange="patchLead(${l.id}, {next_followup:this.value})"></td>
+        <td><button class="small" onclick="draftOffer(${l.id})">Teklif → onaya</button> <button class="small" onclick="delLead(${l.id})">Sil</button></td>
+      </tr>`).join('')}</table>` : '<div class="empty">Henüz aday yok. Adaylar yalnızca herkese açık işletme bilgilerinden eklenir.</div>'}`;
+  },
+  async approvals() {
+    const a = await api('/approvals');
+    V().innerHTML = `<h2>Onay bekleyen işlemler</h2><div class="note" style="margin-bottom:10px">Dışarı gidecek her mesaj, teklif ve harcama burada onayınızı bekler. Onaylamak gönderim yapmaz — gönderimi siz yaparsınız.</div>
+      ${a.length ? `<table><tr><th>Tür</th><th>Başlık / içerik</th><th>Aday</th><th class="num">Tutar</th><th>Durum</th><th></th></tr>
+      ${a.map((x) => `<tr><td>${esc(x.kind)}</td><td><b>${esc(x.title)}</b><pre>${esc(x.body || '')}</pre></td><td>${esc(x.business || '')}</td>
+        <td class="num">${x.amount_try ? tl(x.amount_try) : ''}</td><td><span class="st ${x.status}">${x.status}</span></td>
+        <td>${x.status === 'bekliyor' ? `<button class="small primary" onclick="decide(${x.id},'onaylandi')">Onayla</button> <button class="small" onclick="decide(${x.id},'reddedildi')">Reddet</button>` : esc(x.decided_at || '')}</td></tr>`).join('')}</table>`
+      : '<div class="empty">Onay bekleyen işlem yok.</div>'}`;
+  },
+  async tasks() {
+    const t = await api('/tasks');
+    V().innerHTML = `<h2>AI görevleri</h2>
+      <form class="inline" onsubmit="event.preventDefault(); api('/tasks','POST',formData(this)).then(refresh)"><label>Yeni görev<input name="title" required style="width:320px"></label><button class="primary">Ekle</button></form>
+      ${t.length ? `<table><tr><th>#</th><th>Görev</th><th>Kaynak</th><th>Durum</th><th>Oluşturma</th><th></th></tr>
+      ${t.map((x) => `<tr><td>${x.id}</td><td>${esc(x.title)}${x.result ? `<pre>${esc(x.result).slice(0, 400)}</pre>` : ''}</td><td>${esc(x.source)}</td>
+        <td><span class="st ${x.status}">${x.status}</span></td><td>${esc(x.created_at)}</td>
+        <td>${['kuyrukta', 'calisiyor'].includes(x.status) ? `<button class="small" onclick="api('/tasks/${x.id}','PATCH',{status:'tamamlandi'}).then(refresh)">Tamamlandı</button>` : ''}</td></tr>`).join('')}</table>`
+      : '<div class="empty">Görev yok.</div>'}`;
+  },
+  async finance() {
+    const [t, leads] = await Promise.all([api('/transactions'), api('/leads')]);
+    V().innerHTML = `<h2>Gelir / gider</h2>
+      <div class="note" style="margin-bottom:10px">Gelir yalnızca <b>tahsil edilmiş ve faturası kesilmiş</b> tutardır; fatura no olmadan veya ileri tarihli kayıt kabul edilmez.</div>
+      <form class="inline" onsubmit="event.preventDefault(); addTx(this)">
+        <label>Tür<select name="type"><option value="gelir">Gelir</option><option value="gider">Gider</option></select></label>
+        <label>Tutar ₺<input name="amount_try" type="number" step="0.01" required style="width:110px"></label>
+        <label>Tarih<input name="date" type="date" value="${today()}" required></label>
+        <label>Açıklama<input name="description" required></label>
+        <label>Kategori<input name="category" placeholder="kurulum / bakım / alan adı"></label>
+        <label>Müşteri<select name="lead_id"><option value="">—</option>${leads.map((l) => `<option value="${l.id}">${esc(l.business)}</option>`).join('')}</select></label>
+        <label>Fatura no<input name="invoice_no"></label>
+        <button class="primary">Kaydet</button>
+      </form>
+      ${t.length ? `<table><tr><th>Tarih</th><th>Tür</th><th>Açıklama</th><th>Müşteri</th><th>Fatura</th><th class="num">Tutar</th><th></th></tr>
+      ${t.map((x) => `<tr><td>${x.date}</td><td>${x.type}</td><td>${esc(x.description)}</td><td>${esc(x.business || '')}</td><td>${esc(x.invoice_no || '')}</td>
+        <td class="num" style="color:${x.type === 'gelir' ? 'var(--ok)' : 'var(--bad)'}">${x.type === 'gelir' ? '+' : '−'}${tl(x.amount_try)}</td>
+        <td><button class="small" onclick="if(confirm('Silinsin mi?')) api('/transactions/${x.id}','DELETE').then(refresh)">Sil</button></td></tr>`).join('')}</table>`
+      : '<div class="empty">Henüz gerçek işlem yok. Gelir: 0 ₺.</div>'}`;
+  },
+  async costs() {
+    const c = await api('/costs');
+    V().innerHTML = `<h2>AI işlem ve API maliyetleri</h2>
+      <form class="inline" onsubmit="event.preventDefault(); api('/costs','POST',formData(this)).then(refresh)">
+        <label>Tarih<input name="date" type="date" value="${today()}" required></label>
+        <label>Sağlayıcı<input name="provider" required placeholder="Anthropic / Meta / ..."></label>
+        <label>Açıklama<input name="description"></label>
+        <label>USD<input name="usd" type="number" step="0.0001" required style="width:100px"></label>
+        <button class="primary">Ekle</button></form>
+      ${c.length ? `<table><tr><th>Tarih</th><th>Sağlayıcı</th><th>Açıklama</th><th class="num">USD</th></tr>${c.map((x) => `<tr><td>${x.date}</td><td>${esc(x.provider)}</td><td>${esc(x.description || '')}</td><td class="num">$${x.usd}</td></tr>`).join('')}</table>`
+      : '<div class="empty">Kayıtlı API maliyeti yok.</div>'}`;
+  },
+  async opps() {
+    const o = await api('/opportunities');
+    V().innerHTML = `<h2>İş fırsatları</h2><table><tr><th>Fırsat</th><th class="num">Puan</th><th>Durum</th><th>Not</th></tr>
+      ${o.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.score}</td><td><span class="st ${x.status}">${x.status}</span></td><td>${esc(x.note || '')}</td></tr>`).join('')}</table>
+      <div class="note">Tam puan tablosu: 01-pazar-arastirmasi.md</div>`;
+  },
+  async autos() {
+    const a = await api('/automations');
+    V().innerHTML = `<h2>Otomasyon durumu</h2><div class="note" style="margin-bottom:10px">Panel açıkken her dakika kontrol edilir. Hiçbir otomasyon dışarıya mesaj göndermez veya para harcamaz.</div>
+      <table><tr><th>Otomasyon</th><th>Aralık</th><th>Açık</th><th>Son çalışma</th><th>Sonuç</th><th></th></tr>
+      ${a.map((x) => `<tr><td><b>${esc(x.name)}</b><br><span class="note">${esc(x.description)}</span></td><td>${x.interval_min} dk</td>
+        <td><input type="checkbox" ${x.enabled ? 'checked' : ''} onchange="api('/automations/${x.id}','PATCH',{enabled:this.checked}).then(refresh)"></td>
+        <td>${esc(x.last_run || '—')}</td><td>${x.last_status ? `<span class="st ${x.last_status}">${x.last_status}</span> ` : ''}${esc(x.last_message || '')}</td>
+        <td><button class="small" onclick="api('/automations/${x.id}/run','POST').then(r=>{toast(r.message);refresh()})">Şimdi çalıştır</button></td></tr>`).join('')}</table>`;
+  },
+  async audit() {
+    const a = await api('/audit');
+    V().innerHTML = `<h2>İşlem günlüğü</h2><table><tr><th>Zaman</th><th>Kim</th><th>İşlem</th><th>Detay</th></tr>
+      ${a.map((x) => `<tr><td>${x.at}</td><td>${esc(x.actor)}</td><td>${esc(x.action)}</td><td><pre>${esc(x.detail || '')}</pre></td></tr>`).join('')}</table>`;
+  },
+};
+
+async function addLead(f) { const d = formData(f); if (!d.est_value_try) delete d.est_value_try; await api('/leads', 'POST', d); f.reset(); refresh(); }
+async function patchLead(id, body) { try { await api('/leads/' + id, 'PATCH', body); } finally { refresh(); } }
+async function delLead(id) { if (confirm('Aday silinsin mi?')) { await api('/leads/' + id, 'DELETE'); refresh(); } }
+async function addTx(f) { const d = formData(f); if (!d.lead_id) delete d.lead_id; await api('/transactions', 'POST', d); f.reset(); refresh(); }
+async function decide(id, decision) { await api(`/approvals/${id}/decide`, 'POST', { decision }); refresh(); }
+async function draftOffer(id) {
+  const body = prompt('Teklif/mesaj metni (onaya sunulacak, gönderilmeyecek):');
+  if (!body) return;
+  await api('/approvals', 'POST', { kind: 'teklif', title: 'Teklif gönderimi', body, lead_id: id, actor: 'sahip' });
+  toast('Onay kuyruğuna eklendi'); refresh();
+}
+async function toggleStop() {
+  if (!S.stopped && !confirm('Tüm otomasyonlar ve bekleyen görevler durdurulsun mu?')) return;
+  await api('/emergency-stop', 'POST', { on: !S.stopped }); refresh();
+}
+async function saveKur() { await api('/settings/usd_try', 'POST', { value: document.getElementById('kur').value }); toast('Kur kaydedildi'); refresh(); }
+
+refresh(); setInterval(refresh, 30000);
+</script>
+</body>
+</html>

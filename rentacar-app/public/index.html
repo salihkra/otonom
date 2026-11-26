@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveNow — Araç Kiralama</title>
+  <meta name="description" content="Online araç kiralama. Müsait araçları anında görün, tarihlerinizi seçin, hemen rezervasyon yapın.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Üst menü -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-mark">D</span><span id="brandName">DriveNow</span></a>
+      <nav class="nav-links">
+        <a href="#araclar">Araçlar</a>
+        <a href="#nasil">Nasıl Çalışır</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="nav-phone" id="navPhone" href="#"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span></span></a>
+    </div>
+  </header>
+
+  <!-- Hero + arama -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill">✦ Gizli ücret yok · Ücretsiz iptal</span>
+        <h1>Yolculuğunuza uygun aracı <span class="grad">saniyeler içinde</span> bulun.</h1>
+        <p>Tarihlerinizi seçin, yalnızca o tarihlerde müsait olan araçları görün ve anında rezervasyon yapın.</p>
+      </div>
+
+      <form class="search" id="searchForm" autocomplete="off">
+        <div class="field">
+          <label for="pickupBranch">Alış Noktası</label>
+          <select id="pickupBranch"></select>
+        </div>
+        <div class="field">
+          <label for="returnBranch">Teslim Noktası</label>
+          <select id="returnBranch"></select>
+        </div>
+        <div class="field">
+          <label for="startDate">Alış Tarihi</label>
+          <div class="dt">
+            <input type="date" id="startDate" required>
+            <select id="startTime"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="endDate">Teslim Tarihi</label>
+          <div class="dt">
+            <input type="date" id="endDate" required>
+            <select id="endTime"></select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-search" type="submit">
+          <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+          Müsait Araçları Bul
+        </button>
+        <p class="search-error" id="searchError" role="alert"></p>
+      </form>
+
+      <div class="hero-stats">
+        <div><strong id="statCars">–</strong><span>Araç</span></div>
+        <div><strong id="statBranches">–</strong><span>Şube</span></div>
+        <div><strong>7/24</strong><span>Yol Yardımı</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liste -->
+  <main class="container listing" id="araclar">
+    <aside class="filters" id="filters">
+      <div class="filters-head">
+        <h3>Filtreler</h3>
+        <button class="link" id="resetFilters" type="button">Temizle</button>
+        <button class="icon-btn close-filters" id="closeFilters" type="button" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="fgroup">
+        <h4>Kategori</h4>
+        <div class="chips" id="fCategory"></div>
+      </div>
+      <div class="fgroup">
+        <h4>Vites</h4>
+        <div class="chips" id="fTransmission"></div>
+      </div>
+      <div class="fgroup">
+        <h4>Yakıt</h4>
+        <div class="chips" id="fFuel"></div>
+      </div>
+      <div class="fgroup">
+        <h4>Koltuk Sayısı</h4>
+        <div class="chips" id="fSeats"></div>
+      </div>
+      <div class="fgroup">
+        <h4>Günlük Fiyat <span class="muted" id="priceLabel"></span></h4>
+        <input type="range" id="fPrice" class="range">
+        <div class="range-ends"><span id="priceMinLabel"></span><span id="priceMaxLabel"></span></div>
+      </div>
+      <div class="fgroup">
+        <h4>Marka</h4>
+        <div class="checks" id="fBrand"></div>
+      </div>
+      <button class="btn btn-primary apply-filters" id="applyFilters" type="button">Sonuçları Göster</button>
+    </aside>
+
+    <section class="results">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">Tüm Araçlar</h2>
+          <p class="muted" id="resultsSub"></p>
+        </div>
+        <div class="results-tools">
+          <button class="btn btn-ghost open-filters" id="openFilters" type="button">
+            <svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm4 6h10v2H7zm3 6h4v2h-4z"/></svg> Filtreler <span class="badge" id="filterCount"></span>
+          </button>
+          <label class="sort">
+            <span>Sırala</span>
+            <select id="sort">
+              <option value="recommended">Önerilen</option>
+              <option value="price-asc">Fiyat (Artan)</option>
+              <option value="price-desc">Fiyat (Azalan)</option>
+              <option value="year-desc">Model Yılı (Yeni)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="date-banner" id="dateBanner" hidden></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-icon">🚗</div>
+        <h3>Uygun araç bulunamadı</h3>
+        <p id="emptyText">Filtreleri değiştirmeyi veya farklı tarihler seçmeyi deneyin.</p>
+        <button class="btn btn-ghost" id="emptyReset" type="button">Filtreleri Temizle</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Nasıl çalışır -->
+  <section class="how" id="nasil">
+    <div class="container">
+      <h2>3 adımda aracınız hazır</h2>
+      <div class="how-grid">
+        <div class="how-card"><span>1</span><h3>Tarih seçin</h3><p>Alış ve teslim tarihlerinizi girin, sadece müsait araçları görün.</p></div>
+        <div class="how-card"><span>2</span><h3>Aracı seçin</h3><p>Tüm teknik özellikleri, koşulları ve toplam fiyatı önceden inceleyin.</p></div>
+        <div class="how-card"><span>3</span><h3>Rezervasyon yapın</h3><p>Bilgilerinizi bırakın, ekibimiz onaylayıp sizinle iletişime geçsin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="iletisim">
+    <div class="container footer-inner">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark">D</span><span id="footerBrand">DriveNow</span></a>
+        <p class="muted">Güvenilir, şeffaf ve hızlı araç kiralama.</p>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <p id="footerContact"></p>
+      </div>
+      <div>
+        <h4>Şubeler</h4>
+        <p id="footerBranches"></p>
+      </div>
+    </div>
+    <div class="container copyright muted">© <span id="year"></span> <span id="copyBrand"></span>. Tüm hakları saklıdır.</div>
+  </footer>
+
+  <!-- Araç detay / rezervasyon -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="icon-btn modal-close" data-close aria-label="Kapat">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="filters-overlay" id="filtersOverlay"></div>
+
+  <script src="/car-art.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

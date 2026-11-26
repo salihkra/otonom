@@ -1,0 +1,10 @@
+{
+  "_not": "Alan adı satın alındıktan sonra 'domain' ve iletişim alanlarını doldurun, sonra: node site/build.mjs",
+  "brand": "Ada Ön Büro",
+  "domain": "adaonburo.com",
+  "ownerName": "{ADINIZ}",
+  "phone": "{TELEFON}",
+  "whatsapp": "{WHATSAPP_NUMARASI_SADECE_RAKAM}",
+  "email": "{E-POSTA}",
+  "accent": "#0e7c86"
+}

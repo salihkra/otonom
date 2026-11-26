@@ -1,0 +1,11 @@
+{
+  "name": "rent-a-car",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rent a car — misafir ekranı (admin paneli sonraki adım)",
+  "scripts": {
+    "start": "node server.js",
+    "reset-data": "node -e \"require('fs').rmSync('data/db.json',{force:true})\""
+  },
+  "engines": { "node": ">=18" }
+}

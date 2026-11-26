@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="{{defaultLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}} — {{city}}</title>
+<meta name="description" content="{{name}} · {{city}}">
+<style>
+  :root { --accent: {{accent}}; --ink:#18202c; --muted:#5b6575; --line:#e4e7ec; --bg:#f5f7fa; --ok:#18794e; --busy:#c2410c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+  button, input, select, textarea { font:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .demo-flag { background:#fff4d6; color:#6b5200; text-align:center; font-size:.85rem; padding:6px 10px; }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:20; }
+  nav { display:flex; align-items:center; height:62px; gap:10px; }
+  .brand { font-weight:750; font-size:1.1rem; margin-right:auto; }
+  .links { display:flex; gap:18px; margin-right:12px; }
+  .links a { color:var(--ink); text-decoration:none; font-size:.93rem; }
+  .langs { display:flex; gap:4px; }
+  .langs button { border:1px solid #d5dae1; background:#fff; border-radius:6px; padding:4px 8px; cursor:pointer; font-size:.78rem; }
+  .langs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--accent); color:#fff; padding:11px 18px; border-radius:9px; text-decoration:none; font-weight:650; border:0; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--accent); border:1.5px solid var(--accent); }
+  .btn.sm { padding:8px 12px; font-size:.9rem; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .hero { background:linear-gradient(160deg, color-mix(in srgb, var(--accent) 14%, #fff), #fff 70%); padding:48px 0 36px; }
+  .hero h1 { font-size:clamp(1.7rem, 4vw, 2.5rem); margin:0 0 8px; line-height:1.15; }
+  .hero p { color:var(--muted); font-size:1.05rem; margin:0 0 22px; max-width:640px; }
+  .search { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; display:grid; grid-template-columns:1.2fr 1fr 1fr auto; gap:10px; box-shadow:0 8px 30px rgba(20,30,50,.08); align-items:end; }
+  .search label, .fld { display:grid; gap:4px; font-size:.8rem; color:var(--muted); font-weight:600; }
+  input, select, textarea { padding:10px 11px; border:1px solid #cfd5dd; border-radius:8px; font-size:.98rem; width:100%; background:#fff; color:var(--ink); }
+  .trust { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px; color:var(--muted); font-size:.92rem; }
+  .trust b { color:var(--ink); }
+  section { padding:44px 0; }
+  h2 { font-size:1.45rem; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 18px; font-size:.93rem; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; align-items:center; }
+  .chip { border:1px solid #d5dae1; background:#fff; border-radius:999px; padding:6px 13px; cursor:pointer; font-size:.88rem; }
+  .chip.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .toggle { display:flex; gap:6px; align-items:center; font-size:.88rem; margin-left:auto; color:var(--muted); }
+  .toggle input { width:auto; }
+  .fleet { display:grid; grid-template-columns:repeat(auto-fill, minmax(255px, 1fr)); gap:16px; }
+  .car { border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; background:#fff; transition:box-shadow .15s; }
+  .car:hover { box-shadow:0 6px 22px rgba(20,30,50,.09); }
+  .car.sel { outline:2.5px solid var(--accent); }
+  .car.off { opacity:.55; }
+  .pic { background:var(--bg); padding:14px 18px 6px; position:relative; }
+  .pic svg { width:100%; height:auto; display:block; }
+  .badge { position:absolute; top:10px; left:10px; font-size:.75rem; background:#fff; border:1px solid var(--line); border-radius:999px; padding:2px 9px; }
+  .avail { position:absolute; top:10px; right:10px; font-size:.75rem; border-radius:999px; padding:2px 9px; color:#fff; }
+  .avail.y { background:var(--ok); } .avail.n { background:var(--busy); }
+  .cbody { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .cname { font-weight:700; font-size:1.02rem; } .cname small { font-weight:400; color:var(--muted); }
+  .specs { display:flex; flex-wrap:wrap; gap:6px; }
+  .specs span { font-size:.78rem; background:var(--bg); border-radius:6px; padding:3px 7px; color:#334; }
+  .price { margin-top:auto; display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
+  .price b { font-size:1.35rem; } .price .per { color:var(--muted); font-size:.85rem; }
+  .price .tot { font-size:.82rem; color:var(--muted); }
+  .cact { display:flex; gap:8px; }
+  .cact .btn { flex:1; }
+  .note { font-size:.8rem; color:var(--muted); margin-top:12px; }
+  .bookgrid { display:grid; grid-template-columns:1.25fr 1fr; gap:24px; align-items:start; }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:18px; background:#fff; }
+  .panel h3 { margin:0 0 12px; font-size:1.05rem; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .extras label { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:.94rem; cursor:pointer; }
+  .extras input { width:auto; }
+  .extras .ep { margin-left:auto; color:var(--muted); font-size:.85rem; white-space:nowrap; }
+  .sum { display:grid; gap:6px; font-size:.95rem; }
+  .sum div { display:flex; justify-content:space-between; gap:10px; }
+  .sum .total { font-size:1.2rem; font-weight:750; border-top:1px solid var(--line); padding-top:8px; margin-top:4px; }
+  .sum .muted { color:var(--muted); font-size:.85rem; }
+  .selcar { display:flex; gap:12px; align-items:center; background:var(--bg); border-radius:10px; padding:10px; margin-bottom:12px; }
+  .selcar svg { width:96px; flex:none; }
+  .wa-preview { display:none; margin-top:14px; background:#e7f8ee; border:1px solid #b7e4c7; border-radius:12px; padding:12px; font-size:.88rem; }
+  .wa-preview pre { white-space:pre-wrap; font-family:inherit; margin:8px 0; background:#fff; border-radius:8px; padding:10px; }
+  .why { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:14px; }
+  .why div { background:var(--bg); border-radius:12px; padding:16px; font-size:.95rem; }
+  .why b { display:block; margin-bottom:4px; }
+  details { border-bottom:1px solid var(--line); padding:12px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--muted); margin:8px 0 0; }
+  .contact { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .contact table td { padding:5px 16px 5px 0; }
+  footer { background:var(--ink); color:#c9cfd8; padding:26px 0 80px; font-size:.88rem; }
+  .wa { position:fixed; right:16px; bottom:16px; background:#1fa855; color:#fff; padding:12px 18px; border-radius:999px; text-decoration:none; font-weight:650; box-shadow:0 4px 14px rgba(0,0,0,.2); z-index:30; }
+  .admin-btn { position:fixed; left:16px; bottom:16px; background:var(--ink); color:#fff; border:0; padding:11px 16px; border-radius:999px; font-weight:650; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); z-index:30; }
+  /* takvim */
+  .cal { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:16px; }
+  .month h4 { margin:0 0 6px; font-size:.95rem; text-transform:capitalize; }
+  .days { display:grid; grid-template-columns:repeat(7, 1fr); gap:3px; font-size:.8rem; text-align:center; }
+  .days .wd { color:var(--muted); font-size:.72rem; padding:2px 0; }
+  .days .d { padding:7px 0; border-radius:6px; background:#eef7f1; color:#14532d; }
+  .days .d.busy { background:#fde4d7; color:#9a3412; text-decoration:line-through; }
+  .days .d.past { background:transparent; color:#b8bec8; text-decoration:none; }
+  .days .d.rng { outline:2px solid var(--accent); outline-offset:-2px; font-weight:700; }
+  .days .d.click { cursor:pointer; }
+  .legend { display:flex; gap:14px; font-size:.8rem; color:var(--muted); margin:10px 0 0; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:4px; }
+  /* modal */
+  .modal { position:fixed; inset:0; background:rgba(15,20,30,.55); display:none; z-index:50; padding:20px; overflow:auto; }
+  .modal.on { display:block; }
+  .mbox { background:#fff; border-radius:16px; max-width:880px; margin:30px auto; padding:22px; position:relative; }
+  .mclose { position:absolute; top:12px; right:12px; border:0; background:var(--bg); border-radius:8px; padding:6px 10px; cursor:pointer; }
+  .tiers { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:8px; }
+  .tiers td { border-bottom:1px solid var(--line); padding:7px 4px; }
+  .tiers td:last-child { text-align:right; font-weight:650; }
+  .tabs { display:flex; gap:6px; margin:12px 0 16px; flex-wrap:wrap; }
+  .tabs button { border:1px solid #d5dae1; background:#fff; border-radius:8px; padding:7px 12px; cursor:pointer; }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .atable { width:100%; border-collapse:collapse; font-size:.92rem; }
+  .atable th, .atable td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  .atable input[type=number] { width:90px; padding:6px; }
+  .req { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; font-size:.92rem; }
+  .req .st { font-weight:650; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpis div { background:var(--bg); border-radius:10px; padding:10px 12px; font-size:.82rem; color:var(--muted); }
+  .kpis b { display:block; font-size:1.25rem; color:var(--ink); }
+  @media (max-width: 860px) {
+    .search { grid-template-columns:1fr 1fr; } .search .go { grid-column:1 / -1; }
+    .bookgrid, .contact { grid-template-columns:1fr; }
+    .links { display:none; }
+    .toggle { margin-left:0; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-flag"><span data-t="demoFlag"></span><!--TAKEDOWN--></div>
+<header><div class="wrap"><nav>
+  <div class="brand">{{name}}</div>
+  <div class="links"><a href="#filo" data-t="navFleet"></a><a href="#rezervasyon" data-t="navBook"></a><a href="#sss" data-t="navFaq"></a><a href="#iletisim" data-t="navContact"></a></div>
+  <div class="langs" id="langs"></div>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 data-t="headline"></h1>
+  <p data-t="tagline"></p>
+  <div class="search">
+    <label><span data-t="searchLoc"></span><select id="loc"></select></label>
+    <label><span data-t="searchFrom"></span><input type="date" id="from"></label>
+    <label><span data-t="searchTo"></span><input type="date" id="to"></label>
+    <button class="btn go" id="goBtn" data-t="searchBtn"></button>
+  </div>
+  <div class="trust" id="trust"></div>
+</div></div>
+
+<section id="filo"><div class="wrap">
+  <h2 data-t="fleetTitle"></h2>
+  <p class="sub" id="fleetSub"></p>
+  <div class="filters" id="filters"></div>
+  <div class="fleet" id="fleet"></div>
+  <p class="note" data-t="fleetNote"></p>
+</div></section>
+
+<section id="rezervasyon" style="background:var(--bg)"><div class="wrap">
+  <h2 data-t="bookTitle"></h2>
+  <p class="sub" data-t="bookSub"></p>
+  <div class="bookgrid">
+    <div class="panel">
+      <div id="selCar"></div>
+      <div class="row">
+        <label class="fld"><span data-t="searchFrom"></span><input type="date" id="from2"></label>
+        <label class="fld"><span data-t="searchTo"></span><input type="date" id="to2"></label>
+      </div>
+      <div class="row">
+        <label class="fld"><span data-t="searchLoc"></span><select id="loc2"></select></label>
+        <label class="fld"><span data-t="returnLoc"></span><select id="rloc"></select></label>
+      </div>
+      <h3 style="margin-top:14px" data-t="extrasTitle"></h3>
+      <div class="extras" id="extras"></div>
+    </div>
+    <div class="panel">
+      <h3 data-t="sumTitle"></h3>
+      <div class="sum" id="sum"></div>
+      <form id="bform" style="display:grid; gap:10px; margin-top:16px">
+        <label class="fld"><span data-t="fName"></span><input required name="ad" autocomplete="name"></label>
+        <label class="fld"><span data-t="fPhone"></span><input required name="tel" type="tel" autocomplete="tel"></label>
+        <label class="fld"><span data-t="fFlight"></span><input name="ucus"></label>
+        <label style="display:flex; gap:8px; font-size:.82rem; color:var(--muted); align-items:flex-start"><input type="checkbox" required style="width:auto; margin-top:3px"> <span data-t="consent"></span></label>
+        <button class="btn" type="submit" id="sendBtn" data-t="sendWa"></button>
+      </form>
+      <div class="wa-preview" id="waPreview"><b data-t="waPreviewTitle"></b><pre id="waText"></pre><span data-t="demoSent"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-t="whyTitle"></h2>
+  <div class="why" id="why" style="margin-top:14px"></div>
+</div></section>
+
+<section id="sss" style="background:var(--bg)"><div class="wrap">
+  <h2 data-t="faqTitle"></h2>
+  <p class="sub" data-t="faqNote"></p>
+  <div id="faq"></div>
+</div></section>
+
+<section id="iletisim"><div class="wrap contact">
+  <div>
+    <h2 data-t="contactTitle"></h2>
+    <p>{{address}}<br><a href="{{mapsUrl}}" target="_blank" rel="noopener" data-t="directions"></a></p>
+    <p><a class="btn ghost sm" href="tel:{{phoneRaw}}"><span data-t="call"></span> {{phone}}</a></p>
+  </div>
+  <div>
+    <h2 data-t="hoursTitle"></h2>
+    <table id="hours"></table>
+  </div>
+</div></section>
+
+<footer><div class="wrap">{{name}} · {{address}} · {{phone}}<br><span data-t="privacy"></span></div></footer>
+<a class="wa" href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">WhatsApp</a>
+<button class="admin-btn" id="adminBtn" data-t="adminOpen"></button>
+
+<div class="modal" id="carModal"><div class="mbox"><button class="mclose" data-close>✕</button><div id="carModalBody"></div></div></div>
+<div class="modal" id="adminModal"><div class="mbox"><button class="mclose" data-close>✕</button><div id="adminBody"></div></div></div>
+
+<script>
+const T = {{i18nJson}};
+const D = {{dataJson}};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let L = D.defaultLang, t = T[L];
+const pick = (v) => (v && typeof v === 'object' ? (v[L] ?? v[D.defaultLang] ?? '') : (v ?? ''));
+const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+const money = (n) => `${Math.round(n)} ${D.currency}`;
+
+// ---- tarih yardımcıları (yerel gün, 'YYYY-MM-DD') ----
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+const today = ymd(new Date());
+const nDays = (a, b) => Math.max(1, Math.round((parse(b) - parse(a)) / 864e5));
+const rangeDays = (a, b) => { const out = []; for (let s = a; s < b; s = addDays(s, 1)) out.push(s); return out; };
+
+// ---- durum: örnek dolu günler deterministik üretilir; yönetici değişiklikleri bu tarayıcıda saklanır ----
+const KEY = 'rac-demo:' + D.slug;
+function seeded(seed) { let x = 0; for (const c of seed) x = (x * 31 + c.charCodeAt(0)) >>> 0; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
+function initialState() {
+  const fleet = D.fleet.map((c, i) => {
+    const r = seeded(D.slug + c.id); const busy = new Set();
+    let s = addDays(today, Math.floor(r() * 4));
+    for (let k = 0; k < 6; k++) { s = addDays(s, 2 + Math.floor(r() * 9)); const len = 2 + Math.floor(r() * 5); rangeDays(s, addDays(s, len)).forEach((d) => busy.add(d)); s = addDays(s, len); }
+    return { ...c, active: true, busy: [...busy] };
+  });
+  return { fleet, requests: [] };
+}
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || initialState(); } catch { S = initialState(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+let Q = { loc: D.locations[0]?.id, rloc: D.locations[0]?.id, from: addDays(today, 3), to: addDays(today, 8), cls: 'all', autoOnly: false, car: null, extras: {} };
+
+const isFree = (car, a = Q.from, b = Q.to) => { const busy = new Set(car.busy); return rangeDays(a, b).every((d) => !busy.has(d)); };
+const tierFactor = (n) => (n >= 8 ? 0.8 : n >= 4 ? 0.9 : 1);
+const carTotal = (car, n = nDays(Q.from, Q.to)) => car.price * n * tierFactor(n);
+const locFee = () => (D.locations.find((l) => l.id === Q.loc)?.fee ?? 0) + (Q.rloc !== Q.loc ? (D.locations.find((l) => l.id === Q.rloc)?.fee ?? 0) : 0);
+
+// ---- araç çizimleri ----
+function carSvg(cls, color = '#9aa4b2') {
+  const wheel = (x) => `<circle cx="${x}" cy="62" r="11" fill="#2b313b"/><circle cx="${x}" cy="62" r="4.5" fill="#cfd5dd"/>`;
+  const glass = '#dfe9f3';
+  if (cls === 'moto') return `<svg viewBox="0 0 160 80"><circle cx="40" cy="58" r="15" fill="none" stroke="#2b313b" stroke-width="6"/><circle cx="122" cy="58" r="15" fill="none" stroke="#2b313b" stroke-width="6"/><path d="M40 58 L66 34 L98 34 L122 58" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M60 30 h30 l6 8 h-40z" fill="${color}"/><path d="M98 34 L106 18 h12" stroke="#2b313b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+  const body = {
+    eco: 'M14 60 L16 46 Q20 38 34 36 L56 34 Q66 20 82 19 L102 19 Q116 20 124 34 L140 38 Q148 40 148 50 L148 60 Z',
+    compact: 'M10 60 L12 46 Q16 38 30 36 L54 33 Q64 20 80 19 L106 19 Q118 20 126 32 L142 36 Q150 38 150 48 L150 60 Z',
+    suv: 'M10 60 L10 40 Q12 30 26 29 L46 28 Q54 14 68 13 L118 13 Q128 13 134 24 L146 30 Q152 33 152 44 L152 60 Z',
+    van: 'M8 60 L8 26 Q8 14 22 13 L118 12 Q130 12 138 24 L148 36 Q152 40 152 48 L152 60 Z',
+  }[cls] ?? '';
+  const win = {
+    eco: 'M60 34 Q68 23 82 23 L100 23 Q110 24 116 34 Z', compact: 'M58 33 Q66 23 80 23 L104 23 Q114 24 120 33 Z',
+    suv: 'M50 28 Q57 17 68 17 L116 17 Q124 17 128 28 Z', van: 'M16 28 L16 20 Q17 17 22 17 L116 16 Q125 16 131 28 Z',
+  }[cls] ?? '';
+  return `<svg viewBox="0 0 160 80"><ellipse cx="80" cy="73" rx="66" ry="4" fill="#00000014"/><path d="${body}" fill="${color}"/><path d="${win}" fill="${glass}"/>${wheel(cls === 'van' ? 36 : 40)}${wheel(cls === 'van' ? 126 : 122)}</svg>`;
+}
+
+// ---- çizim ----
+function renderTrust() {
+  const items = [];
+  if (D.rating) items.push(`Google <b>${esc(D.rating)} ★</b> · ${esc(D.reviewCount)} ${esc(t.reviews)}`);
+  items.push(esc(D.open247 ? t.trust247 : t.trustWa), esc(t.trustNoHidden), esc(t.trustLangs));
+  $('trust').innerHTML = items.map((x) => `<span>✓ ${x}</span>`).join('');
+}
+function renderFilters() {
+  const classes = ['all', ...new Set(D.fleet.map((c) => c.cls))];
+  $('filters').innerHTML = classes.map((c) => `<button class="chip ${Q.cls === c ? 'on' : ''}" data-cls="${c}">${esc(c === 'all' ? t.fAll : t['cls_' + c])}</button>`).join('')
+    + `<label class="toggle"><input type="checkbox" id="autoOnly" ${Q.autoOnly ? 'checked' : ''}> ${esc(t.fAuto)}</label>`;
+  document.querySelectorAll('[data-cls]').forEach((b) => (b.onclick = () => { Q.cls = b.dataset.cls; renderFilters(); renderFleet(); }));
+  $('autoOnly').onchange = (e) => { Q.autoOnly = e.target.checked; renderFleet(); };
+}
+function specs(c) {
+  const s = [t['gear_' + c.gear], t['fuel_' + c.fuel]];
+  if (c.cls !== 'moto') s.push(`${c.seats} ${t.seats}`, `${c.bags} ${t.bags}`, t.ac);
+  return s.map((x) => `<span>${esc(x)}</span>`).join('');
+}
+function renderFleet() {
+  const n = nDays(Q.from, Q.to);
+  $('fleetSub').textContent = fmt(t.fleetSub, { from: fmtDate(Q.from), to: fmtDate(Q.to), n });
+  const list = S.fleet.filter((c) => c.active && (Q.cls === 'all' || c.cls === Q.cls) && (!Q.autoOnly || c.gear === 'auto'))
+    .sort((a, b) => (isFree(b) - isFree(a)) || a.price - b.price);
+  $('fleet').innerHTML = list.map((c) => {
+    const free = isFree(c);
+    return `<div class="car ${Q.car === c.id ? 'sel' : ''} ${free ? '' : 'off'}">
+      <div class="pic"><span class="badge">${esc(t['cls_' + c.cls])}</span><span class="avail ${free ? 'y' : 'n'}">${esc(free ? t.avail : t.busy)}</span>${carSvg(c.cls, c.color)}</div>
+      <div class="cbody">
+        <div class="cname">${esc(c.name)} <small>${esc(t.orSimilar)}</small></div>
+        <div class="specs">${specs(c)}</div>
+        <div class="price"><div><b>${money(c.price)}</b> <span class="per">/ ${esc(t.perDay)}</span></div><div class="tot">${esc(fmt(t.totalFor, { n }))}<br><b style="font-size:1rem;color:var(--ink)">${money(carTotal(c, n))}</b></div></div>
+        <div class="cact"><button class="btn ghost sm" data-cal="${c.id}">${esc(t.details)}</button><button class="btn sm" data-pick="${c.id}" ${free ? '' : 'disabled'}>${esc(t.select)}</button></div>
+      </div></div>`;
+  }).join('') || `<p>${esc(t.noCars)}</p>`;
+  document.querySelectorAll('[data-pick]').forEach((b) => (b.onclick = () => { Q.car = b.dataset.pick; renderFleet(); renderBooking(); $('rezervasyon').scrollIntoView({ behavior: 'smooth' }); }));
+  document.querySelectorAll('[data-cal]').forEach((b) => (b.onclick = () => openCar(b.dataset.cal)));
+}
+const fmtDate = (s) => parse(s).toLocaleDateString(L, { day: 'numeric', month: 'short' });
+
+function calendar(car, months = 2, clickable = false) {
+  const busy = new Set(car.busy); const rng = new Set(rangeDays(Q.from, Q.to));
+  const wd = [...Array(7)].map((_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(L, { weekday: 'short' }));
+  let html = '<div class="cal">';
+  const start = parse(today);
+  for (let m = 0; m < months; m++) {
+    const first = new Date(start.getFullYear(), start.getMonth() + m, 1);
+    const daysIn = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const pad = (first.getDay() + 6) % 7;
+    html += `<div class="month"><h4>${first.toLocaleDateString(L, { month: 'long', year: 'numeric' })}</h4><div class="days">${wd.map((w) => `<div class="wd">${esc(w)}</div>`).join('')}${'<div></div>'.repeat(pad)}`;
+    for (let d = 1; d <= daysIn; d++) {
+      const s = ymd(new Date(first.getFullYear(), first.getMonth(), d));
+      const cls = s < today ? 'past' : busy.has(s) ? 'busy' : '';
+      html += `<div class="d ${cls} ${rng.has(s) && !clickable ? 'rng' : ''} ${clickable && s >= today ? 'click' : ''}" data-day="${s}">${d}</div>`;
+    }
+    html += '</div></div>';
+  }
+  return html + `</div><div class="legend"><span><i style="background:#eef7f1"></i>${esc(t.calFree)}</span><span><i style="background:#fde4d7"></i>${esc(t.calBusy)}</span>${clickable ? '' : `<span><i style="outline:2px solid var(--accent)"></i>${esc(t.calSel)}</span>`}</div>`;
+}
+function openCar(id) {
+  const c = S.fleet.find((x) => x.id === id);
+  $('carModalBody').innerHTML = `<div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap"><div style="width:180px">${carSvg(c.cls, c.color)}</div><div><h2>${esc(c.name)} <small style="font-weight:400;color:var(--muted)">${esc(t.orSimilar)}</small></h2><div class="specs">${specs(c)}</div></div></div>
+    <h3 style="margin-top:18px">${esc(t.calTitle)}</h3>${calendar(c, 2)}
+    <h3 style="margin-top:18px">${esc(t.tiers)}</h3>
+    <table class="tiers"><tr><td>${esc(t.tier1)}</td><td>${money(c.price)} / ${esc(t.perDay)}</td></tr><tr><td>${esc(t.tier2)}</td><td>${money(c.price * 0.9)} / ${esc(t.perDay)}</td></tr><tr><td>${esc(t.tier3)}</td><td>${money(c.price * 0.8)} / ${esc(t.perDay)}</td></tr><tr><td>${esc(t.deposit)}</td><td>${money(c.deposit)}</td></tr></table>
+    <p class="note">${esc(t.condNote)}</p>
+    <button class="btn" style="margin-top:10px" id="mPick" ${isFree(c) ? '' : 'disabled'}>${esc(isFree(c) ? t.select : t.busy)}</button>`;
+  $('mPick').onclick = () => { Q.car = id; closeModals(); renderFleet(); renderBooking(); $('rezervasyon').scrollIntoView({ behavior: 'smooth' }); };
+  $('carModal').classList.add('on');
+}
+function renderExtras() {
+  $('extras').innerHTML = D.extras.map((e) => `<label><input type="checkbox" data-ex="${e.id}" ${Q.extras[e.id] ? 'checked' : ''}> ${esc(pick(e.name))}<span class="ep">${money(e.price)} ${esc(e.perDay ? t.perDayShort : t.once)}</span></label>`).join('');
+  document.querySelectorAll('[data-ex]').forEach((b) => (b.onchange = () => { Q.extras[b.dataset.ex] = b.checked; renderBooking(); }));
+}
+function quote() {
+  const c = S.fleet.find((x) => x.id === Q.car); const n = nDays(Q.from, Q.to);
+  if (!c) return null;
+  const ex = D.extras.filter((e) => Q.extras[e.id]).map((e) => ({ e, cost: e.perDay ? e.price * n : e.price }));
+  const fee = locFee();
+  return { c, n, base: carTotal(c, n), ex, fee, total: carTotal(c, n) + ex.reduce((a, x) => a + x.cost, 0) + fee, free: isFree(c) };
+}
+function renderBooking() {
+  const q = quote();
+  $('selCar').innerHTML = q ? `<div class="selcar">${carSvg(q.c.cls, q.c.color)}<div><b>${esc(q.c.name)}</b><br><span style="color:var(--muted);font-size:.88rem">${esc(t['cls_' + q.c.cls])} · ${esc(t['gear_' + q.c.gear])}</span><br><a href="#filo" style="font-size:.85rem">${esc(t.change)}</a></div></div>` : `<div class="selcar"><span>${esc(t.chooseCar)}</span> <a href="#filo" class="btn sm" style="margin-left:auto">${esc(t.navFleet)}</a></div>`;
+  for (const [a, b] of [['from2', 'from'], ['to2', 'to']]) { $(a).value = Q[b]; $(b).value = Q[b]; }
+  $('loc2').value = Q.loc; $('loc').value = Q.loc; $('rloc').value = Q.rloc;
+  if (!q) { $('sum').innerHTML = `<div class="muted">${esc(t.chooseCar)}</div>`; $('sendBtn').disabled = true; return; }
+  const loc = (id) => pick(D.locations.find((l) => l.id === id)?.name);
+  $('sum').innerHTML = `
+    <div><span>${esc(fmtDate(Q.from))} → ${esc(fmtDate(Q.to))}</span><span>${q.n} ${esc(t.perDay)}</span></div>
+    <div><span>${esc(q.c.name)}${q.n >= 4 ? ` <span class="muted">(−${q.n >= 8 ? 20 : 10}%)</span>` : ''}</span><span>${money(q.base)}</span></div>
+    ${q.ex.map((x) => `<div><span>${esc(pick(x.e.name))}</span><span>${money(x.cost)}</span></div>`).join('')}
+    ${q.fee ? `<div><span>${esc(t.locFee)}</span><span>${money(q.fee)}</span></div>` : ''}
+    <div class="total"><span>${esc(t.sumTotal)}</span><span>${money(q.total)}</span></div>
+    <div class="muted"><span>${esc(t.deposit)}</span><span>${money(q.c.deposit)}</span></div>
+    <div class="muted"><span>${esc(loc(Q.loc))} → ${esc(loc(Q.rloc))}</span></div>
+    ${q.free ? '' : `<div style="color:var(--busy);font-weight:650">${esc(t.busyPick)}</div>`}`;
+  $('sendBtn').disabled = !q.free;
+}
+function waMessage(q, f) {
+  const loc = (id) => pick(D.locations.find((l) => l.id === id)?.name);
+  return [fmt(t.waHello, { name: D.name }), '', `🚗 ${q.c.name} (${t['cls_' + q.c.cls]})`, `📅 ${fmtDate(Q.from)} → ${fmtDate(Q.to)} (${q.n} ${t.perDay})`,
+    `📍 ${loc(Q.loc)} → ${loc(Q.rloc)}`, ...(q.ex.length ? [`➕ ${q.ex.map((x) => pick(x.e.name)).join(', ')}`] : []), `💶 ${t.sumTotal}: ${money(q.total)}`,
+    ...(f.ucus ? [`✈️ ${f.ucus}`] : []), '', `${f.ad} · ${f.tel}`].join('\n');
+}
+$('bform').onsubmit = (e) => {
+  e.preventDefault(); const q = quote(); if (!q || !q.free) return;
+  const f = Object.fromEntries(new FormData(e.target));
+  $('waText').textContent = waMessage(q, f); $('waPreview').style.display = 'block';
+  S.requests.unshift({ id: Date.now(), car: q.c.id, from: Q.from, to: Q.to, total: Math.round(q.total), name: f.ad, tel: f.tel, at: new Date().toISOString(), st: 'new' });
+  save(); e.target.reset();
+};
+
+// ---- yönetici paneli (demo) ----
+let tab = 'req', calCar = null;
+function renderAdmin() {
+  const reqs = S.requests; const newR = reqs.filter((r) => r.st === 'new').length;
+  const next30 = rangeDays(today, addDays(today, 30)); const active = S.fleet.filter((c) => c.active);
+  const occ = active.length ? Math.round(100 * active.reduce((a, c) => a + next30.filter((d) => c.busy.includes(d)).length, 0) / (active.length * 30)) : 0;
+  const head = `<h2>${esc(t.adminTitle)}</h2><p class="note">${esc(t.adminNote)}</p>
+    <div class="kpis"><div>${esc(t.kNew)}<b>${newR}</b></div><div>${esc(t.kCars)}<b>${active.length}</b></div><div>${esc(t.kOcc)}<b>%${occ}</b></div><div>${esc(t.kFreeToday)}<b>${active.filter((c) => isFree(c, today, addDays(today, 1))).length}</b></div></div>
+    <div class="tabs">${['req', 'cal', 'cars'].map((k) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${esc(t['tab_' + k])}${k === 'req' && newR ? ` (${newR})` : ''}</button>`).join('')}</div>`;
+  let body = '';
+  if (tab === 'req') {
+    body = reqs.length ? reqs.map((r) => { const c = S.fleet.find((x) => x.id === r.car);
+      return `<div class="req"><div class="st">${esc(r.name)} · ${esc(r.tel)}</div>${esc(c?.name)} · ${esc(fmtDate(r.from))} → ${esc(fmtDate(r.to))} · ${money(r.total)}<div style="margin-top:8px; display:flex; gap:8px; align-items:center">${r.st === 'new' ? `<button class="btn sm" data-ok="${r.id}">${esc(t.approve)}</button><button class="btn ghost sm" data-no="${r.id}">${esc(t.reject)}</button>` : `<span style="color:${r.st === 'ok' ? 'var(--ok)' : 'var(--muted)'}">${esc(r.st === 'ok' ? t.approved : t.rejected)}</span>`}</div></div>`; }).join('') : `<p>${esc(t.noReq)}</p>`;
+  } else if (tab === 'cal') {
+    calCar ??= S.fleet[0].id; const c = S.fleet.find((x) => x.id === calCar);
+    body = `<label class="fld" style="max-width:320px">${esc(t.colCar)}<select id="calSel">${S.fleet.map((x) => `<option value="${x.id}" ${x.id === calCar ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label><p class="note">${esc(t.calHelp)}</p>${calendar(c, 3, true)}`;
+  } else {
+    body = `<table class="atable"><tr><th>${esc(t.colCar)}</th><th>${esc(t.colClass)}</th><th>${esc(t.colPrice)} (${esc(D.currency)})</th><th>${esc(t.colActive)}</th></tr>${S.fleet.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(t['cls_' + c.cls])}</td><td><input type="number" min="1" value="${c.price}" data-price="${c.id}"></td><td><input type="checkbox" style="width:auto" data-act="${c.id}" ${c.active ? 'checked' : ''}></td></tr>`).join('')}</table>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap"><input id="newName" placeholder="${esc(t.newCarName)}" style="max-width:240px"><select id="newCls" style="max-width:180px">${['eco', 'compact', 'suv', 'van', 'moto'].map((k) => `<option value="${k}">${esc(t['cls_' + k])}</option>`).join('')}</select><button class="btn sm" id="addCar">${esc(t.addCar)}</button></div>`;
+  }
+  $('adminBody').innerHTML = head + body + `<p style="margin-top:20px"><button class="btn ghost sm" id="resetDemo">${esc(t.reset)}</button></p>`;
+  document.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { tab = b.dataset.tab; renderAdmin(); }));
+  document.querySelectorAll('[data-ok]').forEach((b) => (b.onclick = () => { const r = S.requests.find((x) => x.id == b.dataset.ok); const c = S.fleet.find((x) => x.id === r.car); c.busy = [...new Set([...c.busy, ...rangeDays(r.from, r.to)])]; r.st = 'ok'; save(); renderAdmin(); renderFleet(); renderBooking(); }));
+  document.querySelectorAll('[data-no]').forEach((b) => (b.onclick = () => { S.requests.find((x) => x.id == b.dataset.no).st = 'no'; save(); renderAdmin(); }));
+  $('calSel') && ($('calSel').onchange = (e) => { calCar = e.target.value; renderAdmin(); });
+  document.querySelectorAll('#adminBody .d.click').forEach((d) => (d.onclick = () => { const c = S.fleet.find((x) => x.id === calCar); const s = d.dataset.day; c.busy = c.busy.includes(s) ? c.busy.filter((x) => x !== s) : [...c.busy, s]; save(); renderAdmin(); renderFleet(); renderBooking(); }));
+  document.querySelectorAll('[data-price]').forEach((i) => (i.onchange = () => { S.fleet.find((x) => x.id === i.dataset.price).price = Math.max(1, +i.value || 1); save(); renderFleet(); renderBooking(); }));
+  document.querySelectorAll('[data-act]').forEach((i) => (i.onchange = () => { S.fleet.find((x) => x.id === i.dataset.act).active = i.checked; save(); renderFleet(); }));
+  $('addCar') && ($('addCar').onclick = () => { const name = $('newName').value.trim(); if (!name) return; const cls = $('newCls').value; const base = S.fleet.find((x) => x.cls === cls) ?? S.fleet[0]; S.fleet.push({ ...base, id: 'n' + Date.now(), name, cls, busy: [], active: true }); save(); renderAdmin(); renderFilters(); renderFleet(); });
+  $('resetDemo').onclick = () => { localStorage.removeItem(KEY); S = initialState(); Q.car = null; renderAll(); renderAdmin(); };
+}
+$('adminBtn').onclick = () => { renderAdmin(); $('adminModal').classList.add('on'); };
+const closeModals = () => document.querySelectorAll('.modal').forEach((m) => m.classList.remove('on'));
+document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = closeModals));
+document.querySelectorAll('.modal').forEach((m) => (m.onclick = (e) => { if (e.target === m) closeModals(); }));
+
+// ---- form alanları ----
+function setDates(from, to) {
+  if (from < today) from = today;
+  if (to <= from) to = addDays(from, 1);
+  Q.from = from; Q.to = to; renderFleet(); renderBooking();
+}
+for (const id of ['from', 'from2']) $(id).onchange = (e) => setDates(e.target.value, Q.to);
+for (const id of ['to', 'to2']) $(id).onchange = (e) => setDates(Q.from, e.target.value);
+let rlocTouched = false;
+for (const id of ['loc', 'loc2']) $(id).onchange = (e) => { Q.loc = e.target.value; if (!rlocTouched) Q.rloc = Q.loc; renderBooking(); };
+$('rloc').onchange = (e) => { Q.rloc = e.target.value; rlocTouched = true; renderBooking(); };
+$('goBtn').onclick = () => { $('filo').scrollIntoView({ behavior: 'smooth' }); };
+['from', 'to', 'from2', 'to2'].forEach((id) => ($(id).min = today));
+
+function renderAll() {
+  t = T[L]; document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t] ?? ''; });
+  const opts = D.locations.map((l) => `<option value="${l.id}">${esc(pick(l.name))}${l.fee ? ` (+${money(l.fee)})` : ''}</option>`).join('');
+  for (const id of ['loc', 'loc2', 'rloc']) $(id).innerHTML = opts;
+  $('why').innerHTML = (t.why || []).map(([h, p]) => `<div><b>${esc(h)}</b>${esc(p)}</div>`).join('');
+  $('faq').innerHTML = (t.faq || []).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('hours').innerHTML = D.hours.map(([d, h]) => `<tr><td>${esc(pick(d))}</td><td>${esc(pick(h))}</td></tr>`).join('');
+  document.querySelectorAll('#langs button').forEach((b) => b.classList.toggle('on', b.dataset.l === L));
+  renderTrust(); renderFilters(); renderFleet(); renderExtras(); renderBooking();
+  if ($('adminModal').classList.contains('on')) renderAdmin();
+}
+function setLang(l) { L = l; renderAll(); }
+$('langs').innerHTML = Object.keys(T).length > 1 ? Object.keys(T).map((l) => `<button data-l="${l}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('') : '';
+const want = (navigator.language || '').slice(0, 2);
+setLang(T[want] ? want : D.defaultLang);
+</script>
+</body>
+</html>

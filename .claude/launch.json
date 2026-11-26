@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "panel",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["panel/server.mjs"],
+      "port": 4317
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4318", "--bind", "127.0.0.1", "--directory", "site/dist"],
+      "port": 4318
+    }
+  ]
+}

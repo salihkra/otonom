@@ -1,0 +1,26 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+site/dist/
+demo-site/out/
+satis/out/
+
+# Veritabanları ve çalışma verisi (müşteri adayları, onay kuyruğu, rezervasyonlar)
+panel/data/
+rentacar-app/data/
+rentacar-app/public/uploads/
+
+# Gizli demo adresleri (bilen herkes demoyu açabilir)
+site/demo-tokens.json
+adaylar/demo-linkler.json
+
+# Gerçek işletme listeleri (depo herkese açık)
+adaylar/demo-veri/
+adaylar/kktc-dis-klinikleri.json
+adaylar/kktc-rent-a-car-ilk-tur.json
+adaylar/tarama-*.json
+
+# Yerel ayarlar
+.claude/settings.local.json
+.env*
+*.log
+adaylar/emlak-dogrulama.mjs

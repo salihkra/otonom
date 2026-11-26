@@ -1,0 +1,19 @@
+{
+  "_not": "KURGUSAL örnek veri. Gerçek aday için kopyalayıp işletmenin herkese açık Google profilinden doldurun.",
+  "preset": "dental",
+  "langs": ["en", "tr", "ru"],
+  "demoFlagText": {
+    "tr": "Örnek sayfa: kurgusal bir klinik için hazırlanmıştır. Bilgiler ve form gerçek değildir.",
+    "en": "Sample page: made for a fictional clinic. Details and form are not real.",
+    "ru": "Пример страницы для вымышленной клиники. Данные и форма не настоящие."
+  },
+  "name": "Örnek Gülüş Dental Clinic",
+  "city": "Girne",
+  "district": "Girne",
+  "phone": "+90 533 000 00 00",
+  "rating": "4,8",
+  "reviewCount": 64,
+  "address": "Örnek Cd. No:1, Girne / KKTC",
+  "mapsUrl": "#",
+  "accent": "#0e7c86"
+}
