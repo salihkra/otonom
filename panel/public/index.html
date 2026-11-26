@@ -77,7 +77,7 @@
 
 <script>
 const TABS = [
-  ['leads', 'Müşteri adayları'], ['approvals', 'Onay bekleyenler'], ['tasks', 'AI görevleri'],
+  ['leads', 'Müşteri adayları'], ['scans', 'Tarama istekleri'], ['approvals', 'Onay bekleyenler'], ['tasks', 'AI görevleri'],
   ['finance', 'Gelir / gider'], ['costs', 'AI & API maliyeti'], ['opps', 'İş fırsatları'], ['autos', 'Otomasyonlar'], ['audit', 'İşlem günlüğü'],
 ];
 let tab = location.hash.slice(1) || 'leads', S = null;
@@ -161,6 +161,26 @@ const views = {
         <td><button class="small" onclick="draftOffer(${l.id})">Teklif → onaya</button> <button class="small" onclick="delLead(${l.id})">Sil</button></td>
       </tr>`).join('')}</table>` : '<div class="empty">Henüz aday yok. Adaylar yalnızca herkese açık işletme bilgilerinden eklenir.</div>'}`;
   },
+  async scans() {
+    const sc = await api('/scans');
+    V().innerHTML = `<h2>Tarama istekleri</h2>
+      <div class="note" style="margin-bottom:10px">Sektörü ve şehirleri yazın; istek sıraya girer. Claude'a <b>"taramayı yap"</b> dediğinizde Google Haritalar'daki herkese açık listeleri tarayıcıda tarar, eler ve uygun firmaları <b>Müşteri adayları</b>na ekler. Kimseye mesaj gönderilmez; robot doğrulaması çıkarsa tarama durur.</div>
+      <form class="inline" onsubmit="event.preventDefault(); addScan(this)">
+        <label>Sektör*<input name="sector" required placeholder="oto galeri" style="width:180px"></label>
+        <label>Şehirler* (virgülle)<input name="cities" required value="Girne, Lefkoşa, Gazimağusa, İskele, Güzelyurt" style="width:300px"></label>
+        <label>Ek arama ifadeleri<input name="queries" placeholder="car dealer, ikinci el araç" style="width:200px"></label>
+        <label>En az yorum<input name="min_reviews" type="number" value="8" style="width:70px"></label>
+        <label>En az puan<input name="min_rating" type="number" step="0.1" value="4.0" style="width:70px"></label>
+        <label>Not<input name="note" placeholder="örn. sadece web sitesi olmayanlar" style="width:200px"></label>
+        <button class="primary">Sıraya ekle</button>
+      </form>
+      ${sc.length ? `<table><tr><th>#</th><th>Sektör / şehirler</th><th>Ölçüt</th><th>Durum</th><th class="num">Bulunan / eklenen</th><th>Tarih</th><th></th></tr>
+      ${sc.map((x) => `<tr><td>${x.id}</td><td><b>${esc(x.sector)}</b><br><span class="note">${esc(x.cities)}${x.queries ? ' · ' + esc(x.queries) : ''}</span>${x.note ? `<pre>${esc(x.note)}</pre>` : ''}${x.result ? `<pre>${esc(x.result)}</pre>` : ''}</td>
+        <td>≥ ${x.min_reviews} yorum · ≥ ${x.min_rating}★</td><td><span class="st ${x.status}">${x.status}</span></td>
+        <td class="num">${x.found ?? '—'} / ${x.added ?? '—'}</td><td>${esc(x.created_at)}${x.finished_at ? '<br><span class="note">' + esc(x.finished_at) + '</span>' : ''}</td>
+        <td>${x.status === 'kuyrukta' ? `<button class="small" onclick="api('/scans/${x.id}','PATCH',{status:'iptal'}).then(refresh)">İptal</button>` : ''}</td></tr>`).join('')}</table>`
+      : '<div class="empty">Henüz tarama isteği yok.</div>'}`;
+  },
   async approvals() {
     const a = await api('/approvals');
     V().innerHTML = `<h2>Onay bekleyen işlemler</h2><div class="note" style="margin-bottom:10px">Dışarı gidecek her mesaj, teklif ve harcama burada onayınızı bekler. Onaylamak gönderim yapmaz — gönderimi siz yaparsınız.</div>
@@ -235,6 +255,7 @@ const views = {
 };
 
 async function addLead(f) { const d = formData(f); if (!d.est_value_try) delete d.est_value_try; await api('/leads', 'POST', d); f.reset(); refresh(); }
+async function addScan(f) { await api('/scans', 'POST', formData(f)); toast("Sıraya eklendi. Claude'a «taramayı yap» deyin."); f.reset(); refresh(); }
 async function patchLead(id, body) { try { await api('/leads/' + id, 'PATCH', body); } finally { refresh(); } }
 async function delLead(id) { if (confirm('Aday silinsin mi?')) { await api('/leads/' + id, 'DELETE'); refresh(); } }
 async function addTx(f) { const d = formData(f); if (!d.lead_id) delete d.lead_id; await api('/transactions', 'POST', d); f.reset(); refresh(); }

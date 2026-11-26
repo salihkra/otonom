@@ -113,6 +113,33 @@ const routes = {
     return { ok: true };
   },
 
+  // --- Tarama istekleri (sahip yazar, Claude işler) ---
+  'GET /api/scans': () => db.prepare(`SELECT * FROM scan_requests ORDER BY (status IN ('kuyrukta','calisiyor')) DESC, id DESC LIMIT 100`).all(),
+  'POST /api/scans': (b) => {
+    guardStop('yeni tarama');
+    const sector = String(b.sector ?? '').trim(), cities = String(b.cities ?? '').split(',').map((c) => c.trim()).filter(Boolean);
+    if (!sector) bad('Sektör zorunlu');
+    if (!cities.length) bad('En az bir şehir yazın');
+    if (sector.length > 80 || cities.length > 10) bad('Sektör en fazla 80 karakter, şehir en fazla 10 olabilir');
+    const minR = b.min_reviews === undefined || b.min_reviews === '' ? 8 : Number(b.min_reviews);
+    const minS = b.min_rating === undefined || b.min_rating === '' ? 4 : Number(String(b.min_rating).replace(',', '.'));
+    if (!(minR >= 0) || !(minS >= 0 && minS <= 5)) bad('Yorum sayısı ≥ 0, puan 0–5 olmalı');
+    const r = db.prepare(`INSERT INTO scan_requests (sector, cities, queries, min_reviews, min_rating, note) VALUES (?,?,?,?,?,?)`)
+      .run(sector, cities.join(', '), String(b.queries ?? '').trim() || null, Math.round(minR), minS, String(b.note ?? '').trim() || null);
+    audit('sahip', 'tarama_iste', { id: Number(r.lastInsertRowid), sector, cities });
+    return { id: Number(r.lastInsertRowid) };
+  },
+  'PATCH /api/scans/:id': (b, id) => {
+    const allowed = ['kuyrukta', 'calisiyor', 'tamamlandi', 'hata', 'iptal'];
+    if (!allowed.includes(b.status)) bad('Geçersiz durum');
+    if (b.status === 'calisiyor') guardStop('tarama');
+    const fin = ['tamamlandi', 'hata', 'iptal'].includes(b.status);
+    db.prepare(`UPDATE scan_requests SET status=?, result=COALESCE(?, result), found=COALESCE(?, found), added=COALESCE(?, added), finished_at=${fin ? "datetime('now','localtime')" : 'NULL'} WHERE id=?`)
+      .run(b.status, b.result ?? null, b.found ?? null, b.added ?? null, id);
+    audit(b.actor ?? 'sahip', 'tarama_durum', { id, status: b.status });
+    return { ok: true };
+  },
+
   // --- Fırsatlar, otomasyonlar, maliyetler ---
   'GET /api/opportunities': () => db.prepare(`SELECT * FROM opportunities ORDER BY status='aktif' DESC, score DESC`).all(),
   'GET /api/automations': () => db.prepare(`SELECT * FROM automations ORDER BY id`).all(),
@@ -130,7 +157,10 @@ const routes = {
   'POST /api/emergency-stop': (b) => {
     const on = !!b.on;
     setSetting('emergency_stop', on ? '1' : '0');
-    if (on) db.prepare(`UPDATE tasks SET status='iptal', result='Acil durdurma', finished_at=datetime('now','localtime') WHERE status IN ('kuyrukta','calisiyor')`).run();
+    if (on) {
+      db.prepare(`UPDATE tasks SET status='iptal', result='Acil durdurma', finished_at=datetime('now','localtime') WHERE status IN ('kuyrukta','calisiyor')`).run();
+      db.prepare(`UPDATE scan_requests SET status='iptal', result='Acil durdurma', finished_at=datetime('now','localtime') WHERE status IN ('kuyrukta','calisiyor')`).run();
+    }
     audit('sahip', on ? 'ACIL_DURDURMA' : 'devam_et', null);
     return { stopped: on };
   },

@@ -66,6 +66,30 @@ try {
     assert.ok(tasks.every((x) => x.status !== 'kuyrukta'));
     await call('/emergency-stop', 'POST', { on: false });
   });
+  await t('tarama isteği: doğrulama, kuyruk, eleme ve panele ekleme', async () => {
+    assert.equal((await call('/scans', 'POST', { sector: '', cities: 'Girne' })).status, 400);
+    assert.equal((await call('/scans', 'POST', { sector: 'oto galeri', cities: ' , ' })).status, 400);
+    const id = (await call('/scans', 'POST', { sector: 'oto galeri', cities: 'Girne, Lefkoşa', min_reviews: '10' })).body.id;
+    const file = join(dir, 'sonuc.json');
+    const { writeFileSync } = await import('node:fs');
+    writeFileSync(file, JSON.stringify({ istek: id, ham_kayit: 6, kayitlar: [
+      { isim: 'A Galeri', sehir: 'Girne', puan: 4.8, yorum: 40, telefon: '+90 533 111 11 11', web: '' },
+      { isim: 'A Galeri', sehir: 'Girne', puan: 4.8, yorum: 40, telefon: '+90 533 111 11 11', web: '' },
+      { isim: 'B Galeri', sehir: 'Lefkoşa', puan: '4,5', yorum: 12, telefon: '+90 392 222 22 22', web: 'https://facebook.com/b' },
+      { isim: 'C Galeri', sehir: 'Girne', puan: 4.9, yorum: 80, telefon: '+90 533 3', web: 'https://c-galeri.com' },
+      { isim: 'D Galeri', sehir: 'Girne', puan: 4.9, yorum: 9, telefon: '+90 533 4', web: '' },
+      { isim: 'E Galeri', sehir: 'Girne', puan: 3.6, yorum: 50, telefon: '+90 533 5', web: '' },
+    ] }));
+    const { execFileSync } = await import('node:child_process');
+    const out = execFileSync(process.execPath, [join(here, '..', 'adaylar', 'tarama.mjs'), 'yukle', file], { env: { ...process.env, PANEL_URL: `http://127.0.0.1:${PORT}/api` }, encoding: 'utf8' });
+    assert.match(out, /Panele eklendi: 2/);
+    const s = (await call('/scans')).body.find((x) => x.id === id);
+    assert.equal(s.status, 'tamamlandi'); assert.equal(s.added, 2);
+    const leads = (await call('/leads')).body.filter((l) => l.category === 'oto galeri');
+    assert.deepEqual(leads.map((l) => l.business).sort(), ['A Galeri', 'B Galeri']);
+    assert.ok(leads.every((l) => l.status === 'aday'));
+    assert.equal((await call('/approvals')).body.filter((a) => a.status === 'bekliyor' && a.kind === 'mesaj').length, 0, 'mesaj oluşturulmamalı');
+  });
   await t('rapor otomasyonu çalışır', async () => {
     const r = await call('/automations/rapor/run', 'POST');
     assert.equal(r.status, 200); assert.match(r.body.message, /Rapor yazıldı/);

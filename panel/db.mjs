@@ -93,6 +93,23 @@ CREATE TABLE IF NOT EXISTS ai_costs (
   usd REAL NOT NULL CHECK (usd >= 0)
 );
 
+-- Sahibin yazdığı tarama istekleri. Tarama Claude tarafından herkese açık Google Haritalar
+-- listelerinden elle (tarayıcıda, oturumsuz) yapılır; CAPTCHA/engel çıkarsa durur.
+CREATE TABLE IF NOT EXISTS scan_requests (
+  id INTEGER PRIMARY KEY,
+  sector TEXT NOT NULL,          -- örn. "oto galeri"
+  cities TEXT NOT NULL,          -- virgülle: "Girne, Lefkoşa"
+  queries TEXT,                  -- ek arama ifadeleri (isteğe bağlı)
+  min_reviews INTEGER NOT NULL DEFAULT 8,
+  min_rating REAL NOT NULL DEFAULT 4.0,
+  note TEXT,
+  status TEXT NOT NULL DEFAULT 'kuyrukta' CHECK (status IN ('kuyrukta','calisiyor','tamamlandi','hata','iptal')),
+  result TEXT,
+  found INTEGER, added INTEGER,
+  created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  finished_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS audit_log (
   id INTEGER PRIMARY KEY,
   at TEXT NOT NULL DEFAULT (datetime('now','localtime')),
